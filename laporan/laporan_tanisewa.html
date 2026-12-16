@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laporan Aplikasi Sewa Alat dan Perlengkapan Pertanian (TaniSewa) - Kelompok 12</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 20mm 18mm 20mm 18mm;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Times New Roman", Georgia, serif;
+      font-size: 11.5pt;
+      line-height: 1.55;
+      color: #1c1917;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .page-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 12px 0;
+    }
+    .authors {
+      font-weight: bold;
+      font-size: 11.5pt;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    h1.report-title {
+      font-size: 17pt;
+      font-weight: bold;
+      margin: 0 0 4px 0;
+      color: #111827;
+    }
+    .subtitle-group {
+      font-size: 12pt;
+      color: #4b5563;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+    h2 {
+      font-size: 13pt;
+      font-weight: bold;
+      margin: 22px 0 8px 0;
+      color: #111827;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11.5pt;
+      font-weight: bold;
+      margin: 14px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+    }
+    ul {
+      margin: 6px 0 12px 0;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+    th, td {
+      border: 1px solid #374151;
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: bold;
+    }
+    tr {
+      break-inside: avoid;
+    }
+    figure {
+      margin: 14px 0 18px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+    figcaption {
+      font-style: italic;
+      font-size: 10pt;
+      color: #374151;
+      margin-top: 6px;
+    }
+    .diagram-box {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 10px;
+      background: #ffffff;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .screen-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0;
+      break-inside: avoid;
+    }
+    .screen-thumb {
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 4px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .screen-thumb img {
+      width: 100%;
+      max-height: 365px;
+      object-fit: contain;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+    .screen-thumb span {
+      display: block;
+      font-size: 9pt;
+      font-weight: bold;
+      margin-top: 4px;
+      color: #374151;
+    }
+    .screen-section {
+      break-inside: avoid;
+      margin: 18px 0 22px 0;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed #e5e7eb;
+    }
+    .screen-single {
+      text-align: center;
+      margin: 10px 0;
+    }
+    .screen-single img {
+      width: 245px;
+      height: auto;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 9.5pt;
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+<div class="page-container">
+
+  <div class="authors">
+    Fattah Fathurrahman (L300240016)<br />
+    Muhammad Faisal (L300240019)<br />
+    Faiz Jati Kusuma (L300240021)<br />
+    Muhammad Ferdio (L300240034)
+  </div>
+
+  <h1 class="report-title">Rancangan &amp; Implementasi Aplikasi Sewa Alat dan Perlengkapan Pertanian (TaniSewa)</h1>
+  <div class="subtitle-group">Kelompok 12 (Kelas A)</div>
+
+  <h2>1. Gambaran Umum &amp; Alur Proses Bisnis</h2>
+  <p>
+    <strong>TaniSewa</strong> adalah aplikasi mobile berbasis <strong>Flutter</strong> dengan backend <strong>PHP REST API</strong> dan basis data <strong>MySQL (XAMPP)</strong> yang menghubungkan Penyewa dengan Admin pengelola dalam proses penyewaan alat dan perlengkapan pertanian secara nyata (<em>real-time</em>). Penyewa dapat mencari alat yang tersedia dengan foto produk asli, memilih paket sewa hemat, mengelola keranjang, mengajukan sewa, mengunggah bukti pembayaran, berkonsultasi via chat, hingga melacak riwayat serta foto kondisi alat. Sementara itu, Admin mengelola data master alat dan paket sewa, memverifikasi pembayaran dan detail transaksi, mengambil foto kondisi alat secara langsung menggunakan kamera perangkat saat serah terima maupun pengembalian, memproses denda keterlambatan, serta memantau laporan pendapatan.
+  </p>
+
+  <h3>Alur Operasional Aplikasi</h3>
+  <ul>
+    <li><strong>Persiapan Master Data:</strong> Akun Admin dibuat langsung pada basis data MySQL (<code>users</code> dengan role <code>admin</code>) tanpa melalui registrasi mandiri. Admin masuk untuk mengelola data master <code>alat</code> (lengkap dengan foto produk asli, harga harian, dan stok) serta <code>paket_sewa</code>, sementara <code>kategori_alat</code> tersedia sebagai data referensi.</li>
+    <li><strong>Registrasi &amp; Sesi Login Penyewa:</strong> Calon penyewa mendaftar melalui halaman Register dengan mengisi nama lengkap, nomor HP/WhatsApp aktif, alamat, email, dan kata sandi (minimal 6 karakter), yang otomatis mendapat role <code>penyewa</code>. Sesi login dan konfigurasi URL server XAMPP disimpan lokal agar pengguna tetap masuk saat aplikasi dibuka kembali.</li>
+    <li><strong>Katalog, Keranjang, Pengajuan Sewa &amp; Pembayaran:</strong> Penyewa menelusuri katalog alat dan paket sewa, menambahkan item ke keranjang atau langsung mengajukan sewa dengan menentukan tanggal mulai, durasi/tanggal kembali, nomor HP, dan alamat pengiriman lahan. Setelah pengajuan dibuat (status awal <code>belum_bayar</code>), penyewa memilih metode pembayaran (Virtual Account BRI/BCA/Mandiri atau QRIS) dan mengunggah bukti transfer sehingga status berubah menjadi <code>menunggu_verifikasi</code>.</li>
+    <li><strong>Verifikasi Transaksi, Dokumentasi Kamera Langsung &amp; Denda Keterlambatan:</strong> Admin memeriksa detail transaksi beserta foto bukti bayar, lalu menyetujui (<code>dipesan</code>) atau menolak (<code>ditolak</code>, stok dikembalikan). Saat serah terima dan pengembalian di lapangan, Admin menggunakan kamera perangkat secara langsung untuk mengambil foto kondisi alat yang tersimpan pada <code>riwayat_kondisi</code> (<code>dipesan</code> &rarr; <code>disewa</code> &rarr; <code>dikembalikan</code>). Khusus pengembalian yang melewati batas durasi sewa, sistem otomatis menghitung <strong>Biaya Denda Keterlambatan</strong> dan mengubah status menjadi <code>menunggu_denda</code>; penyewa wajib membayar dan mengunggah bukti denda (<code>verifikasi_denda</code>) lalu diverifikasi Admin sebelum status dapat berubah menjadi <code>dikembalikan</code> (selesai) dan stok dipulihkan.</li>
+    <li><strong>Pemantauan Real-Time, Chat Konsultasi &amp; Laporan Admin:</strong> Layar Riwayat &amp; Detail Pesanan melakukan sinkronisasi otomatis secara <em>real-time</em> sehingga foto kondisi dan perubahan status langsung tampil tanpa perlu muat ulang manual. Fitur Chat Konsultasi dilengkapi penanda angka (<em>badge</em>) untuk pesan masuk yang belum dibalas dan otomatis hilang setelah dibalas. Admin juga memiliki halaman Ringkasan Admin, Detail Transaksi, dan Laporan Pendapatan.</li>
+  </ul>
+
+  <h2>2. Gambaran Proses Bisnis</h2>
+  <figure>
+    <div class="diagram-box">
+      <svg viewBox="0 0 820 390" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="0" y="0" width="820" height="390" fill="#ffffff" />
+        <!-- Header Swimlanes -->
+        <rect x="10" y="10" width="390" height="32" rx="4" fill="#d1fae5" stroke="#6ee7b7" />
+        <text x="205" y="31" text-anchor="middle" font-weight="bold" font-size="13" fill="#065f46">PENYEWA</text>
+        <rect x="410" y="10" width="400" height="32" rx="4" fill="#dbeafe" stroke="#93c5fd" />
+        <text x="610" y="31" text-anchor="middle" font-weight="bold" font-size="13" fill="#1e3a8a">ADMIN</text>
+
+        <!-- Swimlane backgrounds -->
+        <rect x="10" y="42" width="390" height="338" fill="#f0fdf4" stroke="#d1d5db" />
+        <rect x="410" y="42" width="400" height="338" fill="#eff6ff" stroke="#d1d5db" />
+
+        <!-- Penyewa Flow -->
+        <circle cx="42" cy="74" r="10" fill="#10b981" />
+        <text x="42" y="96" text-anchor="middle" font-size="10" fill="#374151">Mulai</text>
+        <line x1="52" y1="74" x2="88" y2="74" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <rect x="90" y="56" width="210" height="34" rx="6" fill="#d1fae5" stroke="#059669" />
+        <text x="195" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">Register &amp; Login</text>
+        <line x1="195" y1="90" x2="195" y2="108" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <rect x="90" y="110" width="210" height="34" rx="6" fill="#d1fae5" stroke="#059669" />
+        <text x="195" y="131" text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">Cari &amp; Pilih Alat / Paket</text>
+        <line x1="195" y1="144" x2="195" y2="162" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <rect x="90" y="164" width="210" height="34" rx="6" fill="#d1fae5" stroke="#059669" />
+        <text x="195" y="185" text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">Keranjang &amp; Ajukan Sewa</text>
+        <line x1="195" y1="198" x2="195" y2="216" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <rect x="90" y="218" width="210" height="36" rx="6" fill="#d1fae5" stroke="#059669" />
+        <text x="195" y="240" text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">Pembayaran &amp; Upload Bukti</text>
+        <line x1="195" y1="254" x2="195" y2="274" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <rect x="65" y="276" width="260" height="36" rx="6" fill="#d1fae5" stroke="#059669" />
+        <text x="195" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">Pantau Status, Kondisi &amp; Bayar Denda</text>
+        <line x1="195" y1="312" x2="195" y2="332" stroke="#374151" stroke-width="1.5" marker-end="url(#arr)" />
+
+        <rect x="90" y="334" width="210" height="32" rx="6" fill="#a7f3d0" stroke="#059669" />
+        <text x="195" y="354" text-anchor="middle" font-size="11" font-weight="600" fill="#064e3b">Chat Konsultasi (Badge Notifikasi)</text>
+
+        <!-- Admin Flow -->
+        <rect x="435" y="56" width="210" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" />
+        <text x="540" y="77" text-anchor="middle" font-size="11" font-weight="600" fill="#1e3a8a">Login &amp; Kelola Master Alat/Paket</text>
+
+        <rect x="435" y="218" width="160" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" />
+        <text x="515" y="234" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">Verifikasi Pembayaran</text>
+        <text x="515" y="247" text-anchor="middle" font-size="10" fill="#1e3a8a">&amp; Detail Transaksi</text>
+
+        <rect x="625" y="138" width="165" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" />
+        <text x="707" y="154" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">Ambil Foto Kondisi</text>
+        <text x="707" y="167" text-anchor="middle" font-size="10" fill="#1e3a8a">(Kamera Langsung)</text>
+
+        <rect x="625" y="196" width="165" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" />
+        <text x="707" y="217" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">Ubah Status: disewa</text>
+
+        <rect x="625" y="252" width="165" height="40" rx="6" fill="#fef3c7" stroke="#d97706" />
+        <text x="707" y="269" text-anchor="middle" font-size="10" font-weight="600" fill="#92400e">Pengembalian / Verifikasi</text>
+        <text x="707" y="282" text-anchor="middle" font-size="10" fill="#92400e">Denda &rarr; dikembalikan</text>
+
+        <rect x="625" y="314" width="165" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" />
+        <text x="707" y="335" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e3a8a">Laporan &amp; Ringkasan Admin</text>
+
+        <!-- Cross-lane connectors -->
+        <line x1="300" y1="236" x2="433" y2="236" stroke="#374151" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)" />
+        <polyline points="515,218 515,156 623,156" fill="none" stroke="#374151" stroke-width="1.3" marker-end="url(#arr)" />
+        <line x1="707" y1="174" x2="707" y2="194" stroke="#374151" stroke-width="1.3" marker-end="url(#arr)" />
+        <line x1="707" y1="230" x2="707" y2="250" stroke="#374151" stroke-width="1.3" marker-end="url(#arr)" />
+        <line x1="707" y1="292" x2="707" y2="312" stroke="#374151" stroke-width="1.3" marker-end="url(#arr)" />
+        <line x1="625" y1="276" x2="327" y2="292" stroke="#374151" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arr)" />
+
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#374151" />
+          </marker>
+        </defs>
+      </svg>
+    </div>
+    <figcaption>Gambar 1. Diagram Alur Proses Bisnis Aplikasi TaniSewa (Kelompok 12)</figcaption>
+  </figure>
+
+  <h2>3. Persona Pengguna</h2>
+  <p>Perancangan antarmuka dan batasan hak akses pada sistem mengacu pada dua persona pengguna berikut:</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 18%;">Aspek Persona</th>
+        <th style="width: 41%;">Persona 1: Faiz Jati (Penyewa)</th>
+        <th style="width: 41%;">Persona 2: Fatur Ceper (Admin)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Role di Sistem</strong></td>
+        <td><code>penyewa</code> (mendaftar mandiri lewat halaman Register)</td>
+        <td><code>admin</code> (akun dibuat langsung di database MySQL)</td>
+      </tr>
+      <tr>
+        <td><strong>Profil Singkat</strong></td>
+        <td>Kelompok tani atau petani langsung yang membutuhkan penyewaan alat tani untuk kebutuhan pengolahan tanah, irigasi, maupun panen.</td>
+        <td>Pengelola operasional gudang penyewaan yang bertanggung jawab menjaga ketersediaan stok, paket sewa, verifikasi pembayaran, dan kondisi fisik alat.</td>
+      </tr>
+      <tr>
+        <td><strong>Tujuan &amp; Kebutuhan</strong></td>
+        <td>Mencari alat dengan foto nyata dan melihat tarif/stok secara <em>real-time</em>, mengajukan sewa melalui keranjang atau langsung, memantau kondisi alat, membayar sewa/denda, dan berkonsultasi via chat.</td>
+        <td>Mengelola katalog alat &amp; paket sewa (CRUD + foto), memverifikasi pembayaran sewa &amp; denda pada Detail Transaksi, mendokumentasikan foto kondisi via kamera langsung, serta memantau laporan pendapatan.</td>
+      </tr>
+      <tr>
+        <td><strong>Hak Akses</strong></td>
+        <td>Mengakses Katalog, Detail Alat, Keranjang, Ajukan Sewa, Pembayaran (Sewa &amp; Denda), Chat Konsultasi, Riwayat &amp; Detail Pesanan miliknya sendiri, serta Profil.</td>
+        <td>Akses penuh untuk CRUD Master Alat &amp; Paket, melihat seluruh transaksi, Detail Transaksi Admin, Verifikasi Pembayaran &amp; Denda, Kamera Kondisi Alat, Chat seluruh penyewa, dan Laporan Pendapatan.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>4. Analisis Use Case</h2>
+  <p>Diagram dan rincian berikut menggambarkan interaksi antara aktor Penyewa dan Admin beserta pembagian hak akses pada sistem TaniSewa:</p>
+  <figure>
+    <div class="diagram-box">
+      <svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+        <rect x="0" y="0" width="800" height="380" fill="#ffffff" />
+        <rect x="175" y="16" width="450" height="348" rx="14" fill="#fffaf8" stroke="#374151" stroke-width="1.8" />
+        <text x="400" y="42" text-anchor="middle" font-size="14" font-weight="bold" fill="#7e2400">Aplikasi TaniSewa (Flutter + XAMPP)</text>
+
+        <!-- Actor Penyewa -->
+        <circle cx="70" cy="155" r="22" fill="#d1fae5" stroke="#059669" stroke-width="2" />
+        <line x1="70" y1="177" x2="70" y2="225" stroke="#059669" stroke-width="2.5" />
+        <line x1="45" y1="195" x2="95" y2="195" stroke="#059669" stroke-width="2.5" />
+        <line x1="70" y1="225" x2="50" y2="255" stroke="#059669" stroke-width="2.5" />
+        <line x1="70" y1="225" x2="90" y2="255" stroke="#059669" stroke-width="2.5" />
+        <text x="70" y="276" text-anchor="middle" font-weight="bold" font-size="12" fill="#111827">Penyewa</text>
+
+        <!-- Actor Admin -->
+        <circle cx="730" cy="155" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2" />
+        <line x1="730" y1="177" x2="730" y2="225" stroke="#2563eb" stroke-width="2.5" />
+        <line x1="705" y1="195" x2="755" y2="195" stroke="#2563eb" stroke-width="2.5" />
+        <line x1="730" y1="225" x2="710" y2="255" stroke="#2563eb" stroke-width="2.5" />
+        <line x1="730" y1="225" x2="750" y2="255" stroke="#2563eb" stroke-width="2.5" />
+        <text x="730" y="276" text-anchor="middle" font-weight="bold" font-size="12" fill="#111827">Admin</text>
+
+        <!-- Left column use cases -->
+        <ellipse cx="290" cy="78" rx="95" ry="19" fill="#fee2e2" stroke="#374151" />
+        <text x="290" y="82" text-anchor="middle" font-size="11" font-weight="600">Register &amp; Login</text>
+
+        <ellipse cx="290" cy="126" rx="95" ry="19" fill="#dcfce7" stroke="#374151" />
+        <text x="290" y="130" text-anchor="middle" font-size="11" font-weight="600">Cari &amp; Lihat Alat/Paket</text>
+
+        <ellipse cx="290" cy="174" rx="95" ry="19" fill="#ffedd5" stroke="#374151" />
+        <text x="290" y="178" text-anchor="middle" font-size="11" font-weight="600">Keranjang &amp; Ajukan Sewa</text>
+
+        <ellipse cx="290" cy="222" rx="95" ry="19" fill="#e0f2fe" stroke="#374151" />
+        <text x="290" y="226" text-anchor="middle" font-size="11" font-weight="600">Upload Bukti Sewa &amp; Denda</text>
+
+        <ellipse cx="290" cy="270" rx="95" ry="19" fill="#ffedd5" stroke="#374151" />
+        <text x="290" y="274" text-anchor="middle" font-size="11" font-weight="600">Chat Konsultasi (Badge)</text>
+
+        <ellipse cx="290" cy="318" rx="95" ry="19" fill="#dcfce7" stroke="#374151" />
+        <text x="290" y="322" text-anchor="middle" font-size="11" font-weight="600">Riwayat &amp; Kondisi Real-Time</text>
+
+        <!-- Right column use cases -->
+        <ellipse cx="510" cy="78" rx="95" ry="19" fill="#dcfce7" stroke="#374151" />
+        <text x="510" y="82" text-anchor="middle" font-size="11" font-weight="600">Kelola Master Alat &amp; Paket</text>
+
+        <ellipse cx="510" cy="134" rx="95" ry="21" fill="#e0f2fe" stroke="#374151" />
+        <text x="510" y="132" text-anchor="middle" font-size="10.5" font-weight="600">Detail Transaksi &amp;</text>
+        <text x="510" y="144" text-anchor="middle" font-size="10.5" font-weight="600">Verifikasi Bayar / Denda</text>
+
+        <ellipse cx="510" cy="192" rx="95" ry="19" fill="#ffedd5" stroke="#374151" />
+        <text x="510" y="196" text-anchor="middle" font-size="11" font-weight="600">Foto Kondisi (Kamera Asli)</text>
+
+        <ellipse cx="510" cy="248" rx="95" ry="21" fill="#fee2e2" stroke="#374151" />
+        <text x="510" y="246" text-anchor="middle" font-size="10.5" font-weight="600">Ubah Status (dipesan &rarr;</text>
+        <text x="510" y="258" text-anchor="middle" font-size="10.5" font-weight="600">disewa &rarr; denda/selesai)</text>
+
+        <ellipse cx="510" cy="306" rx="95" ry="21" fill="#fce7f3" stroke="#374151" />
+        <text x="510" y="304" text-anchor="middle" font-size="10.5" font-weight="600">Chat, Ringkasan &amp;</text>
+        <text x="510" y="316" text-anchor="middle" font-size="10.5" font-weight="600">Laporan Pendapatan</text>
+
+        <!-- Connections Penyewa -->
+        <line x1="95" y1="185" x2="195" y2="78" stroke="#374151" stroke-width="1.2" />
+        <line x1="95" y1="188" x2="195" y2="126" stroke="#374151" stroke-width="1.2" />
+        <line x1="95" y1="192" x2="195" y2="174" stroke="#374151" stroke-width="1.2" />
+        <line x1="95" y1="198" x2="195" y2="222" stroke="#374151" stroke-width="1.2" />
+        <line x1="95" y1="204" x2="195" y2="270" stroke="#374151" stroke-width="1.2" />
+        <line x1="95" y1="210" x2="195" y2="318" stroke="#374151" stroke-width="1.2" />
+
+        <!-- Connections Admin -->
+        <line x1="705" y1="185" x2="605" y2="78" stroke="#374151" stroke-width="1.2" />
+        <line x1="705" y1="188" x2="605" y2="134" stroke="#374151" stroke-width="1.2" />
+        <line x1="705" y1="193" x2="605" y2="192" stroke="#374151" stroke-width="1.2" />
+        <line x1="705" y1="198" x2="605" y2="248" stroke="#374151" stroke-width="1.2" />
+        <line x1="705" y1="204" x2="605" y2="306" stroke="#374151" stroke-width="1.2" />
+      </svg>
+    </div>
+    <figcaption>Gambar 2. Use Case Diagram Aplikasi TaniSewa</figcaption>
+  </figure>
+
+  <h3>Daftar &amp; Rincian Use Case</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 10%;">Kode</th>
+        <th style="width: 22%;">Nama Use Case</th>
+        <th style="width: 14%;">Aktor</th>
+        <th>Deskripsi Alur Utama &amp; Validasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>UC-01</strong></td>
+        <td>Register Akun</td>
+        <td>Penyewa</td>
+        <td>Calon penyewa mengisi nama lengkap, nomor HP/WhatsApp, alamat, email, dan password (min. 6 karakter). Sistem memvalidasi input kosong/format email dan menyimpan akun dengan role <code>penyewa</code> ke MySQL.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-02</strong></td>
+        <td>Login, Profil &amp; Logout</td>
+        <td>Penyewa, Admin</td>
+        <td>Pengguna masuk memakai email dan password (dengan opsi pengaturan URL server XAMPP). Sesi tersimpan lokal hingga pengguna menekan tombol Keluar pada halaman Profil.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-03</strong></td>
+        <td>Cari &amp; Lihat Alat/Paket</td>
+        <td>Penyewa, Admin</td>
+        <td>Menampilkan daftar alat dan paket sewa beserta foto produk asli, kategori, harga harian, dan stok <em>real-time</em>. Pencarian dan chip filter kategori menyaring daftar secara instan.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-04</strong></td>
+        <td>Kelola Data Alat</td>
+        <td>Admin</td>
+        <td>Admin menambah, mengubah, mengunggah foto produk, dan menghapus master data alat dengan validasi nama, kategori, harga &gt; 0, dan stok &ge; 0.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-05</strong></td>
+        <td>Kelola Paket Sewa</td>
+        <td>Admin</td>
+        <td>Admin menambah, mengubah, dan menghapus master data paket sewa (nama paket, kategori, durasi hari, harga paket, deskripsi, dan foto).</td>
+      </tr>
+      <tr>
+        <td><strong>UC-06</strong></td>
+        <td>Ajukan Sewa &amp; Pembayaran</td>
+        <td>Penyewa</td>
+        <td>Penyewa mengisi jadwal sewa (tanggal mulai &amp; rencana kembali), nomor HP, dan alamat lahan, meninjau total tagihan, mengajukan transaksi (<code>belum_bayar</code>), lalu memilih metode bayar (VA/QRIS) dan mengunggah bukti pembayaran (<code>menunggu_verifikasi</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>UC-07</strong></td>
+        <td>Detail Transaksi &amp; Verifikasi Pembayaran</td>
+        <td>Admin</td>
+        <td>Admin membuka halaman Detail Transaksi untuk memeriksa rincian item, lokasi penyewa, serta foto bukti bayar, lalu menyetujui (<code>dipesan</code>) atau menolak (<code>ditolak</code> &amp; stok dikembalikan).</td>
+      </tr>
+      <tr>
+        <td><strong>UC-08</strong></td>
+        <td>Kamera Kondisi, Ubah Status &amp; Denda</td>
+        <td>Admin, Penyewa</td>
+        <td>Admin memotret kondisi alat langsung dengan kamera perangkat saat serah terima (<code>disewa</code>) dan pengembalian. Jika pengembalian terlambat, status menjadi <code>menunggu_denda</code>; penyewa wajib bayar &amp; unggah bukti denda (<code>verifikasi_denda</code>) lalu diverifikasi Admin hingga status menjadi <code>dikembalikan</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-09</strong></td>
+        <td>Kelola Keranjang Sewa</td>
+        <td>Penyewa</td>
+        <td>Penyewa menambahkan satu atau lebih alat/paket ke dalam keranjang, mengatur jumlah unit, memilih item yang di-checkout, dan meninjau subtotal harian.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-10</strong></td>
+        <td>Lihat Riwayat &amp; Kondisi Real-Time</td>
+        <td>Penyewa, Admin</td>
+        <td>Penyewa memantau status transaksi, rincian biaya sewa &amp; denda keterlambatan, serta perbandingan foto kondisi awal dan akhir yang ter-update otomatis secara <em>real-time</em>.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-11</strong></td>
+        <td>Chat Konsultasi Admin</td>
+        <td>Penyewa, Admin</td>
+        <td>Penyewa berkonsultasi langsung dengan Admin disertai quick-reply. Ikon chat menampilkan badge angka pesan masuk yang belum dibalas dan otomatis hilang setelah dibalas.</td>
+      </tr>
+      <tr>
+        <td><strong>UC-12</strong></td>
+        <td>Ringkasan &amp; Laporan Pendapatan</td>
+        <td>Admin</td>
+        <td>Menampilkan total master alat, paket sewa, rekap jumlah transaksi per status, antrean verifikasi/kamera, serta laporan omzet bulanan dan item terlaris.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>5. Entity Relationship Diagram (ERD)</h2>
+  <p>Basis data <code>tanisewa_db</code> pada MySQL (XAMPP) dirancang menggunakan 8 tabel utama yang saling berelasi untuk mendukung transaksi multi-item, log foto kondisi, denda keterlambatan, dan chat konsultasi:</p>
+
+  <figure>
+    <div class="diagram-box">
+      <svg viewBox="0 0 820 380" xmlns="http://www.w3.org/2000/svg" font-family="Consolas, monospace" font-size="10">
+        <rect x="0" y="0" width="820" height="380" fill="#ffffff" />
+
+        <!-- users -->
+        <rect x="15" y="15" width="155" height="120" fill="#fff" stroke="#374151" />
+        <rect x="15" y="15" width="155" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="92" y="30" text-anchor="middle" font-weight="bold" font-family="Segoe UI">users</text>
+        <text x="22" y="50">PK id_user INT</text>
+        <text x="22" y="65">nama VARCHAR(100)</text>
+        <text x="22" y="80">email VARCHAR(120)</text>
+        <text x="22" y="95">password VARCHAR(255)</text>
+        <text x="22" y="110">role ENUM(admin,penyewa)</text>
+        <text x="22" y="125">no_hp, alamat</text>
+
+        <!-- kategori_alat -->
+        <rect x="215" y="15" width="160" height="70" fill="#fff" stroke="#374151" />
+        <rect x="215" y="15" width="160" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="295" y="30" text-anchor="middle" font-weight="bold" font-family="Segoe UI">kategori_alat</text>
+        <text x="222" y="50">PK id_kategori INT</text>
+        <text x="222" y="68">nama_kategori VARCHAR</text>
+
+        <!-- alat -->
+        <rect x="425" y="15" width="175" height="125" fill="#fff" stroke="#374151" />
+        <rect x="425" y="15" width="175" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="512" y="30" text-anchor="middle" font-weight="bold" font-family="Segoe UI">alat</text>
+        <text x="432" y="50">PK id_alat INT</text>
+        <text x="432" y="65">FK id_kategori INT</text>
+        <text x="432" y="80">nama_alat VARCHAR</text>
+        <text x="432" y="95">harga_sewa DECIMAL</text>
+        <text x="432" y="110">stok INT</text>
+        <text x="432" y="125">gambar, deskripsi</text>
+
+        <!-- paket_sewa -->
+        <rect x="640" y="15" width="165" height="125" fill="#fff" stroke="#374151" />
+        <rect x="640" y="15" width="165" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="722" y="30" text-anchor="middle" font-weight="bold" font-family="Segoe UI">paket_sewa</text>
+        <text x="647" y="50">PK id_paket INT</text>
+        <text x="647" y="65">FK id_kategori INT</text>
+        <text x="647" y="80">nama_paket VARCHAR</text>
+        <text x="647" y="95">durasi_hari INT</text>
+        <text x="647" y="110">harga_paket DECIMAL</text>
+        <text x="647" y="125">gambar, deskripsi</text>
+
+        <!-- transaksi_sewa -->
+        <rect x="15" y="185" width="200" height="180" fill="#fff" stroke="#374151" />
+        <rect x="15" y="185" width="200" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="115" y="200" text-anchor="middle" font-weight="bold" font-family="Segoe UI">transaksi_sewa</text>
+        <text x="22" y="220">PK id_transaksi INT</text>
+        <text x="22" y="235">FK id_user INT</text>
+        <text x="22" y="250">tanggal_sewa DATE</text>
+        <text x="22" y="265">durasi_hari INT</text>
+        <text x="22" y="280">total_harga DECIMAL</text>
+        <text x="22" y="295">status ENUM(9 nilai)</text>
+        <text x="22" y="310">metode_bayar, bukti_bayar</text>
+        <text x="22" y="325">denda_nominal DECIMAL</text>
+        <text x="22" y="340">bukti_denda VARCHAR</text>
+        <text x="22" y="355">waktu_bayar, alamat</text>
+
+        <!-- detail_transaksi -->
+        <rect x="260" y="210" width="165" height="125" fill="#fff" stroke="#374151" />
+        <rect x="260" y="210" width="165" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="342" y="225" text-anchor="middle" font-weight="bold" font-family="Segoe UI">detail_transaksi</text>
+        <text x="267" y="245">PK id_detail INT</text>
+        <text x="267" y="260">FK id_transaksi INT</text>
+        <text x="267" y="275">FK id_alat INT (null)</text>
+        <text x="267" y="290">FK id_paket INT (null)</text>
+        <text x="267" y="305">jumlah INT</text>
+        <text x="267" y="320">subtotal DECIMAL</text>
+
+        <!-- riwayat_kondisi -->
+        <rect x="460" y="210" width="175" height="135" fill="#fff" stroke="#374151" />
+        <rect x="460" y="210" width="175" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="547" y="225" text-anchor="middle" font-weight="bold" font-family="Segoe UI">riwayat_kondisi</text>
+        <text x="467" y="245">PK id_riwayat INT</text>
+        <text x="467" y="260">FK id_transaksi INT</text>
+        <text x="467" y="275">FK id_alat INT (null)</text>
+        <text x="467" y="290">status_kondisi VARCHAR</text>
+        <text x="467" y="305">foto_kondisi VARCHAR</text>
+        <text x="467" y="320">catatan TEXT</text>
+        <text x="467" y="335">waktu DATETIME</text>
+
+        <!-- pesan_chat -->
+        <rect x="660" y="210" width="145" height="125" fill="#fff" stroke="#374151" />
+        <rect x="660" y="210" width="145" height="22" fill="#e5e7eb" stroke="#374151" />
+        <text x="732" y="225" text-anchor="middle" font-weight="bold" font-family="Segoe UI">pesan_chat</text>
+        <text x="667" y="245">PK id_chat INT</text>
+        <text x="667" y="260">FK id_pengirim INT</text>
+        <text x="667" y="275">FK id_penerima INT</text>
+        <text x="667" y="290">pesan TEXT</text>
+        <text x="667" y="305">waktu DATETIME</text>
+
+        <!-- Lines -->
+        <line x1="92" y1="135" x2="92" y2="185" stroke="#4b5563" stroke-width="1.3" />
+        <line x1="375" y1="50" x2="425" y2="50" stroke="#4b5563" stroke-width="1.3" />
+        <line x1="215" y1="265" x2="260" y2="265" stroke="#4b5563" stroke-width="1.3" />
+        <line x1="485" y1="140" x2="380" y2="210" stroke="#4b5563" stroke-width="1.3" />
+        <line x1="700" y1="140" x2="405" y2="210" stroke="#4b5563" stroke-width="1.3" />
+        <line x1="540" y1="140" x2="540" y2="210" stroke="#4b5563" stroke-width="1.3" />
+        <polyline points="215,200 547,200 547,210" fill="none" stroke="#4b5563" stroke-width="1.3" />
+        <polyline points="170,115 200,115 200,165 732,165 732,210" fill="none" stroke="#4b5563" stroke-width="1.3" />
+      </svg>
+    </div>
+    <figcaption>Gambar 3. Entity Relationship Diagram (ERD) Basis Data TaniSewa</figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 20%;">Nama Tabel</th>
+        <th style="width: 20%;">Kategori Data</th>
+        <th>Atribut &amp; Keterangan Relasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>users</code></td>
+        <td>Autentikasi &amp; Role</td>
+        <td><code>id_user</code> (PK), <code>nama</code>, <code>email</code>, <code>password</code>, <code>role</code> (<code>'admin'</code> atau <code>'penyewa'</code>), <code>no_hp</code>, <code>alamat</code>.</td>
+      </tr>
+      <tr>
+        <td><code>kategori_alat</code></td>
+        <td>Data Referensi</td>
+        <td><code>id_kategori</code> (PK) dan <code>nama_kategori</code> sebagai referensi filter katalog.</td>
+      </tr>
+      <tr>
+        <td><code>alat</code></td>
+        <td>Data Master 1</td>
+        <td><code>id_alat</code> (PK), <code>id_kategori</code> (FK), <code>nama_alat</code>, <code>harga_sewa</code>, <code>stok</code>, <code>gambar</code>, <code>deskripsi</code>. Dikelola penuh oleh Admin.</td>
+      </tr>
+      <tr>
+        <td><code>paket_sewa</code></td>
+        <td>Data Master 2</td>
+        <td><code>id_paket</code> (PK), <code>id_kategori</code> (FK), <code>nama_paket</code>, <code>durasi_hari</code>, <code>harga_paket</code>, <code>gambar</code>, <code>deskripsi</code>. Dikelola penuh oleh Admin.</td>
+      </tr>
+      <tr>
+        <td><code>transaksi_sewa</code></td>
+        <td>Transaksi Utama</td>
+        <td><code>id_transaksi</code> (PK), <code>id_user</code> (FK), <code>tanggal_sewa</code>, <code>durasi_hari</code>, <code>total_harga</code>, <code>status</code> ENUM (<code>belum_bayar</code>, <code>menunggu_verifikasi</code>, <code>dipesan</code>, <code>disewa</code>, <code>menunggu_denda</code>, <code>verifikasi_denda</code>, <code>dikembalikan</code>, <code>ditolak</code>, <code>dibatalkan</code>), <code>metode_bayar</code>, <code>bukti_bayar</code>, <code>denda_nominal</code>, <code>bukti_denda</code>, <code>waktu_bayar</code>.</td>
+      </tr>
+      <tr>
+        <td><code>detail_transaksi</code></td>
+        <td>Detail Item Sewa</td>
+        <td><code>id_detail</code> (PK), <code>id_transaksi</code> (FK), <code>id_alat</code> (FK, nullable), <code>id_paket</code> (FK, nullable), <code>jumlah</code>, <code>subtotal</code>. Memungkinkan 1 transaksi memuat banyak alat/paket.</td>
+      </tr>
+      <tr>
+        <td><code>riwayat_kondisi</code></td>
+        <td>Log Inspeksi Foto</td>
+        <td><code>id_riwayat</code> (PK), <code>id_transaksi</code> (FK), <code>id_alat</code> (FK), <code>status_kondisi</code>, <code>foto_kondisi</code>, <code>catatan</code>, <code>waktu</code>. Menyimpan dokumentasi foto kondisi awal dan akhir secara terpisah.</td>
+      </tr>
+      <tr>
+        <td><code>pesan_chat</code></td>
+        <td>Konsultasi Admin</td>
+        <td><code>id_chat</code> (PK), <code>id_pengirim</code> (FK &rarr; <code>users</code>), <code>id_penerima</code> (FK &rarr; <code>users</code>), <code>pesan</code>, <code>waktu</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>6. Pemetaan Requirement Wajib (F1–F6 &amp; T1–T4)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 12%;">Kode</th>
+        <th style="width: 24%;">Requirement</th>
+        <th>Implementasi pada Sistem Nyata</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>F1 &amp; T4</strong></td>
+        <td>Autentikasi &amp; Sesi Login</td>
+        <td>Register khusus penyewa, Login &amp; Logout untuk kedua role terhubung ke <code>auth.php</code>, serta penyimpanan sesi lokal agar tetap login saat aplikasi dibuka kembali.</td>
+      </tr>
+      <tr>
+        <td><strong>F2</strong></td>
+        <td>Kelola Data</td>
+        <td>CRUD penuh untuk master Alat dan Paket Sewa (termasuk foto produk nyata) oleh Admin melalui <code>katalog.php</code>, serta filter data referensi Kategori Alat.</td>
+      </tr>
+      <tr>
+        <td><strong>F3</strong></td>
+        <td>Transaksi Utama</td>
+        <td>Pengajuan sewa &amp; upload bukti bayar oleh Penyewa, verifikasi Admin, serah terima (<code>disewa</code>), hingga pengembalian (<code>dikembalikan</code>) beserta gerbang pembayaran denda jika terlambat.</td>
+      </tr>
+      <tr>
+        <td><strong>F4</strong></td>
+        <td>Pencarian</td>
+        <td>Kolom pencarian <em>real-time</em> dan chip filter kategori pada layar Katalog Alat.</td>
+      </tr>
+      <tr>
+        <td><strong>F5</strong></td>
+        <td>Ringkasan &amp; Laporan Admin</td>
+        <td>Layar Ringkasan Admin dan Laporan Pendapatan yang menampilkan total master alat, paket sewa, jumlah transaksi per status, antrean verifikasi, dan omzet bulanan.</td>
+      </tr>
+      <tr>
+        <td><strong>F6</strong></td>
+        <td>Fitur Perangkat</td>
+        <td>Pengambilan foto kondisi alat secara langsung menggunakan Kamera perangkat (atau galeri) yang disimpan ke server XAMPP dan tampil <em>real-time</em> pada riwayat penyewa.</td>
+      </tr>
+      <tr>
+        <td><strong>T1 &amp; T3</strong></td>
+        <td>Jumlah Layar, Validasi &amp; Empty State</td>
+        <td>Terdiri dari 15+ layar lengkap (Auth, Penyewa, dan Admin) dengan tampilan tema terang konsisten, <em>empty state</em>, serta validasi input pada seluruh form.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+
+  <h2>7. Tampilan Antarmuka Aplikasi Nyata (Screenshot)</h2>
+  <p>
+    Antarmuka aplikasi TaniSewa dibangun menggunakan <strong>Flutter Material 3</strong> dengan tema terang (Light Mode) yang bersih dan mudah dibaca di lapangan, serta terhubung langsung ke REST API XAMPP. Berikut adalah ringkasan tangkapan layar asli dari aplikasi yang telah dibuat:
+  </p>
+
+  <figure>
+    <div class="screen-grid">
+      <div class="screen-thumb"><img src="screenshots/01_login.png" alt="Login" /><span>1. Masuk (Login)</span></div>
+      <div class="screen-thumb"><img src="screenshots/02_register.png" alt="Register" /><span>2. Daftar Penyewa</span></div>
+      <div class="screen-thumb"><img src="screenshots/03_katalog.png" alt="Katalog" /><span>3. Katalog Alat &amp; Paket</span></div>
+      <div class="screen-thumb"><img src="screenshots/04_detail_alat.png" alt="Detail Alat" /><span>4. Detail Alat</span></div>
+      <div class="screen-thumb"><img src="screenshots/05_ajukan_sewa.png" alt="Ajukan Sewa" /><span>5. Ajukan Sewa</span></div>
+      <div class="screen-thumb"><img src="screenshots/06_pembayaran_denda.png" alt="Pembayaran Denda" /><span>6. Pembayaran Denda</span></div>
+    </div>
+    <figcaption>Gambar 4. Tangkapan Layar Aplikasi Nyata Layar 1–6 (Auth, Katalog, Pengajuan Sewa, dan Pembayaran)</figcaption>
+  </figure>
+
+  <figure>
+    <div class="screen-grid">
+      <div class="screen-thumb"><img src="screenshots/07_riwayat_sewa.png" alt="Riwayat Sewa" /><span>7. Riwayat &amp; Foto Kondisi</span></div>
+      <div class="screen-thumb"><img src="screenshots/08_detail_pesanan.png" alt="Detail Pesanan" /><span>8. Detail Pesanan &amp; Denda</span></div>
+      <div class="screen-thumb"><img src="screenshots/09_chat_konsultasi.png" alt="Chat Konsultasi" /><span>9. Chat Konsultasi Admin</span></div>
+      <div class="screen-thumb"><img src="screenshots/10_ringkasan_admin.png" alt="Ringkasan Admin" /><span>10. Ringkasan Admin</span></div>
+      <div class="screen-thumb"><img src="screenshots/11_detail_transaksi_admin.png" alt="Detail Transaksi Admin" /><span>11. Detail Transaksi Admin</span></div>
+      <div class="screen-thumb"><img src="screenshots/12_kelola_master.png" alt="Kelola Master" /><span>12. Kelola Master Data</span></div>
+    </div>
+    <figcaption>Gambar 5. Tangkapan Layar Aplikasi Nyata Layar 7–12 (Riwayat Real-Time, Chat, Panel Admin, Detail Transaksi, dan Master Data)</figcaption>
+  </figure>
+
+  <div class="page-break"></div>
+
+  <h2>8. Alur Utama Antar Layar</h2>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/01_login.png" alt="Halaman Login" /></div>
+    <figure><figcaption>Gambar 6. Halaman Masuk (Login) aplikasi TaniSewa.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Halaman ini berfungsi sebagai gerbang autentikasi pengguna yang sudah terdaftar, baik penyewa maupun admin gudang. Pengguna memasukkan email dan kata sandi dengan opsi <em>"Tetap masuk"</em> agar sesi tersimpan secara lokal. Tersedia pula tombol pengaturan koneksi server XAMPP pada pojok kanan atas untuk menghubungkan aplikasi ke API lokal.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/02_register.png" alt="Halaman Daftar Penyewa" /></div>
+    <figure><figcaption>Gambar 7. Halaman Daftar Penyewa.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Calon penyewa dapat melakukan registrasi mandiri pada halaman ini dengan mengisi nama lengkap, nomor HP/WhatsApp aktif, alamat lengkap pengiriman, email, dan kata sandi baru (minimal 6 karakter). Data langsung disimpan ke tabel <code>users</code> pada MySQL dengan role otomatis <code>penyewa</code>.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/03_katalog.png" alt="Halaman Katalog Alat" /></div>
+    <figure><figcaption>Gambar 8. Halaman Katalog Alat dan Paket Sewa.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Halaman utama penyewa menampilkan kolom pencarian, filter kategori (Pengolahan Tanah, Irigasi, Panen, Perawatan), daftar Paket Sewa Hemat, serta grid Alat Pertanian Satuan lengkap dengan foto produk nyata, jumlah stok <em>real-time</em>, dan tarif sewa harian. Pada pojok kanan atas terdapat ikon Chat yang menampilkan penanda angka (<em>badge</em> <code>1</code>) jika terdapat pesan masuk yang belum dibalas.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/04_detail_alat.png" alt="Halaman Detail Alat" /></div>
+    <figure><figcaption>Gambar 9. Halaman Detail Alat Pertanian.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Ketika penyewa memilih salah satu alat pada katalog, halaman ini menampilkan foto alat berukuran besar, informasi stok tersedia, deskripsi spesifikasi lengkap, serta tombol aksi cepat untuk berkonsultasi via Chat Admin, memasukkan item ke Keranjang Sewa, atau langsung menekan tombol <em>"Ajukan Sewa"</em>.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/05_ajukan_sewa.png" alt="Halaman Ajukan Sewa" /></div>
+    <figure><figcaption>Gambar 10. Halaman Pengajuan Sewa.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Penyewa menentukan tanggal mulai sewa, tanggal rencana kembali, nomor HP, serta alamat pengiriman lahan. Sistem menghitung durasi hari dan total biaya sewa secara otomatis sebelum pengajuan dikirim ke server XAMPP.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/06_pembayaran_denda.png" alt="Halaman Pembayaran" /></div>
+    <figure><figcaption>Gambar 11. Halaman Pembayaran Sewa / Pembayaran Denda Keterlambatan.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Halaman ini digunakan penyewa untuk memilih metode pembayaran (Virtual Account BRI/BCA/Mandiri atau QRIS) serta mengunggah foto bukti transfer dari kamera atau galeri. Apabila pengembalian alat terlambat dan berstatus <code>menunggu_denda</code>, halaman ini otomatis menampilkan rincian biaya sewa dasar (lunas) dan total tagihan denda keterlambatan yang wajib dibayar agar pesanan dapat diselesaikan.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/07_riwayat_sewa.png" alt="Halaman Riwayat Sewa" /></div>
+    <figure><figcaption>Gambar 12. Halaman Riwayat Sewa dan Perbandingan Foto Kondisi Real-Time.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Penyewa memantau status pesanan secara <em>real-time</em> (<code>dipesan</code>, <code>disewa</code>, <code>menunggu_denda</code>, hingga <code>dikembalikan</code>) beserta perbandingan foto kondisi awal saat serah terima dan foto akhir saat pengembalian. Jika terdapat denda keterlambatan, kartu pesanan menampilkan nominal denda beserta tombol langsung untuk membayar denda.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/08_detail_pesanan.png" alt="Halaman Detail Pesanan User" /></div>
+    <figure><figcaption>Gambar 13. Halaman Detail Pesanan Penyewa (Rincian Sewa &amp; Denda).</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Menampilkan tahapan penyewaan, rincian item yang disewa, total biaya sewa, serta rincian <strong>Biaya Denda Keterlambatan</strong> dan <strong>Total Keseluruhan (Sewa + Denda)</strong> secara transparan beserta tombol <em>"Bayar Denda"</em> bila masih tertunggak.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/09_chat_konsultasi.png" alt="Halaman Chat Konsultasi" /></div>
+    <figure><figcaption>Gambar 14. Halaman Chat Konsultasi Admin.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Menyediakan komunikasi dua arah antara penyewa dan Admin Gudang lengkap dengan tombol <em>quick reply</em>. Saat pesan dibalas, penanda angka (<em>badge</em>) pada ikon chat otomatis hilang karena status percakapan sudah ditanggapi.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/10_ringkasan_admin.png" alt="Halaman Ringkasan Admin" /></div>
+    <figure><figcaption>Gambar 15. Halaman Ringkasan dan Panel Admin.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Menjadi dashboard utama Admin untuk memantau total alat, transaksi aktif, rekap status pesanan (<em>dipesan</em>, <em>disewa</em>, <em>dikembalikan</em>), jumlah pesanan terlambat, akses cepat ke Kelola Master Data dan Laporan Pendapatan, serta antrean verifikasi pembayaran dan pengambilan foto kondisi.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/11_detail_transaksi_admin.png" alt="Halaman Detail Transaksi Admin" /></div>
+    <figure><figcaption>Gambar 16. Halaman Detail Transaksi Admin.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Memudahkan Admin meninjau seluruh informasi penyewa, alamat lahan, rincian item, <strong>Biaya Denda Keterlambatan</strong>, foto bukti pembayaran sewa dan bukti pembayaran denda (dapat diperbesar), riwayat foto kondisi alat, serta tombol aksi persetujuan.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/12_kelola_master.png" alt="Halaman Kelola Master Data" /></div>
+    <figure><figcaption>Gambar 17. Halaman Kelola Data Master Alat dan Paket Sewa.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Berfungsi untuk manajemen inventaris (CRUD data master alat dan paket sewa) oleh Admin, lengkap dengan foto produk asli, pengaturan kategori, tarif sewa harian, dan pembaruan stok gudang.</p>
+  </div>
+
+  <div class="screen-section">
+    <div class="screen-single"><img src="screenshots/13_kamera_kondisi.png" alt="Halaman Kamera Kondisi Alat" /></div>
+    <figure><figcaption>Gambar 18. Halaman Foto Kondisi Alat (Kamera Langsung).</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Fitur dokumentasi lapangan tempat Admin mengambil foto langsung dari kamera perangkat, memilih kelayakan kondisi (<em>Baik</em>, <em>Lecet Ringan</em>, <em>Rusak</em>, atau <em>Perlu Servis</em>), dan menambahkan catatan petugas saat memajukan status transaksi.</p>
+  </div>
+
+  <div class="screen-section" style="border-bottom: none;">
+    <div class="screen-single"><img src="screenshots/14_laporan_admin.png" alt="Halaman Laporan Admin" /></div>
+    <figure><figcaption>Gambar 19. Halaman Laporan Pendapatan &amp; Rekapitulasi Admin.</figcaption></figure>
+    <p><strong>Penjelasan:</strong> Menyajikan ringkasan total pendapatan, total transaksi, daftar alat/paket yang paling sering disewa, dan rekapitulasi omzet bulanan dari database MySQL.</p>
+  </div>
+
+</div>
+</body>
+</html>

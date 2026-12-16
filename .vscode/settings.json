@@ -1,0 +1,9 @@
+{
+  "php.validate.executablePath": "C:\\xampp\\php\\php.exe",
+  "dart.flutterSdkPath": "C:\\src\\flutter",
+  "editor.formatOnSave": true,
+  "files.exclude": {
+    "**/.dart_tool": true,
+    "**/build": true
+  }
+}

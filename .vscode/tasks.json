@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "XAMPP: Start Apache & MySQL",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$m = Get-Process mysqld -ErrorAction SilentlyContinue; if (-not $m) { Start-Process 'C:\\xampp\\mysql\\bin\\mysqld.exe' -ArgumentList '--defaults-file=C:\\xampp\\mysql\\bin\\my.ini' -WindowStyle Hidden }; $a = Get-Process httpd -ErrorAction SilentlyContinue; if (-not $a) { Start-Process 'C:\\xampp\\apache\\bin\\httpd.exe' -WorkingDirectory 'C:\\xampp\\apache' -WindowStyle Hidden }; Start-Sleep -Seconds 2; Get-Process mysqld, httpd | Select-Object ProcessName, Id"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "XAMPP: Sync PHP API ke htdocs",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "New-Item -ItemType Directory -Force -Path 'C:\\xampp\\htdocs\\tanisewa_api\\uploads\\master', 'C:\\xampp\\htdocs\\tanisewa_api\\uploads\\bukti_bayar', 'C:\\xampp\\htdocs\\tanisewa_api\\uploads\\kondisi' | Out-Null; Copy-Item -Path '${workspaceFolder}\\backend_xampp\\tanisewa_api\\*' -Destination 'C:\\xampp\\htdocs\\tanisewa_api\\' -Recurse -Force; Copy-Item -Path '${workspaceFolder}\\backend_xampp\\tanisewa_api\\.htaccess' -Destination 'C:\\xampp\\htdocs\\tanisewa_api\\.htaccess' -Force; Copy-Item -Path '${workspaceFolder}\\assets\\images\\*' -Destination 'C:\\xampp\\htdocs\\tanisewa_api\\uploads\\master\\' -Force; Write-Host 'Sync API ke C:\\xampp\\htdocs\\tanisewa_api berhasil!'"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "XAMPP: Import / Reset Database tanisewa_db.sql",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "Get-Content '${workspaceFolder}\\database\\tanisewa_db.sql' -Raw | C:\\xampp\\mysql\\bin\\mysql.exe -u root; Write-Host 'Database tanisewa_db berhasil diimpor ke MySQL XAMPP!'"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
