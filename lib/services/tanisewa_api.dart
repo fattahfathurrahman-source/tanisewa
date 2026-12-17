@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/tanisewa_models.dart';
+import 'supabase_backend.dart';
 
 class ApiException implements Exception {
   final String message;
@@ -28,11 +29,21 @@ class TaniSewaApiClient {
         _http = httpClient ?? http.Client();
 
   static String defaultBaseUrl() {
+    if (kIsWeb &&
+        Uri.base.host.isNotEmpty &&
+        Uri.base.host != 'localhost' &&
+        Uri.base.host != '127.0.0.1') {
+      return SupabaseBackend.defaultUrl;
+    }
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2/tanisewa_api';
     }
     return 'http://localhost/tanisewa_api';
   }
+
+  bool get _useSupabase => SupabaseBackend.isSupabaseUrl(_baseUrl);
+  SupabaseBackend get _sb =>
+      SupabaseBackend(baseUrl: _baseUrl, httpClient: _http);
 
   static String _normalizeBaseUrl(String raw) {
     var trimmed = raw.trim();
@@ -151,7 +162,8 @@ class TaniSewaApiClient {
   }
 
   // Healthcheck
-  Future<Map<String, dynamic>> checkHealth() => _get('index.php');
+  Future<Map<String, dynamic>> checkHealth() =>
+      _useSupabase ? _sb.checkHealth() : _get('index.php');
 
   // Auth
   Future<({String token, AppUser user})> login({
@@ -159,6 +171,15 @@ class TaniSewaApiClient {
     required String password,
     String? expectedRole,
   }) async {
+    if (_useSupabase) {
+      final res = await _sb.login(
+        email: email,
+        password: password,
+        expectedRole: expectedRole,
+      );
+      authToken = res.token;
+      return res;
+    }
     final res = await _post('auth.php?action=login', {
       'email': email,
       'password': password,
@@ -179,6 +200,17 @@ class TaniSewaApiClient {
     required String noHp,
     String? alamat,
   }) async {
+    if (_useSupabase) {
+      final res = await _sb.register(
+        nama: nama,
+        email: email,
+        password: password,
+        noHp: noHp,
+        alamat: alamat,
+      );
+      authToken = res.token;
+      return res;
+    }
     final res = await _post('auth.php?action=register', {
       'nama': nama,
       'email': email,
@@ -195,6 +227,7 @@ class TaniSewaApiClient {
   }
 
   Future<AppUser> fetchMe() async {
+    if (_useSupabase) return _sb.fetchMe(authToken);
     final res = await _get('auth.php?action=me');
     return AppUser.fromJson(res['user'] as Map<String, dynamic>);
   }
@@ -204,6 +237,14 @@ class TaniSewaApiClient {
     required String noHp,
     required String alamat,
   }) async {
+    if (_useSupabase) {
+      return _sb.updateProfile(
+        authToken: authToken,
+        nama: nama,
+        noHp: noHp,
+        alamat: alamat,
+      );
+    }
     final res = await _post('auth.php?action=update_profile', {
       'nama': nama,
       'no_hp': noHp,
@@ -216,6 +257,13 @@ class TaniSewaApiClient {
     required String currentPassword,
     required String newPassword,
   }) async {
+    if (_useSupabase) {
+      return _sb.changePassword(
+        authToken: authToken,
+        currentPassword: currentPassword,
+        newPassword: newPassword,
+      );
+    }
     await _post('auth.php?action=change_password', {
       'current_password': currentPassword,
       'new_password': newPassword,
@@ -223,9 +271,11 @@ class TaniSewaApiClient {
   }
 
   Future<void> logout() async {
-    try {
-      await _post('auth.php?action=logout', {});
-    } catch (_) {}
+    if (!_useSupabase) {
+      try {
+        await _post('auth.php?action=logout', {});
+      } catch (_) {}
+    }
     authToken = null;
   }
 
@@ -236,6 +286,7 @@ class TaniSewaApiClient {
         List<CatalogItem> alat,
         List<CatalogItem> paket,
       })> fetchKatalog() async {
+    if (_useSupabase) return _sb.fetchKatalog();
     final res = await _get('katalog.php');
     final kategori = (res['kategori'] as List<dynamic>? ?? [])
         .map((e) => KategoriAlat.fromJson(e as Map<String, dynamic>))
@@ -258,6 +309,17 @@ class TaniSewaApiClient {
     required String deskripsi,
     String? gambar,
   }) async {
+    if (_useSupabase) {
+      return _sb.saveAlat(
+        idAlat: idAlat,
+        idKategori: idKategori,
+        namaAlat: namaAlat,
+        hargaSewa: hargaSewa,
+        stok: stok,
+        deskripsi: deskripsi,
+        gambar: gambar,
+      );
+    }
     await _post('katalog.php?action=save_alat', {
       'id_alat': ?idAlat,
       'id_kategori': idKategori,
@@ -270,6 +332,7 @@ class TaniSewaApiClient {
   }
 
   Future<void> deleteAlat(int idAlat) async {
+    if (_useSupabase) return _sb.deleteAlat(idAlat);
     await _post('katalog.php?action=delete_alat', {'id_alat': idAlat});
   }
 
@@ -282,6 +345,17 @@ class TaniSewaApiClient {
     required String deskripsi,
     String? gambar,
   }) async {
+    if (_useSupabase) {
+      return _sb.savePaket(
+        idPaket: idPaket,
+        idKategori: idKategori,
+        namaPaket: namaPaket,
+        durasiHari: durasiHari,
+        hargaPaket: hargaPaket,
+        deskripsi: deskripsi,
+        gambar: gambar,
+      );
+    }
     await _post('katalog.php?action=save_paket', {
       'id_paket': ?idPaket,
       'id_kategori': ?idKategori,
@@ -294,11 +368,13 @@ class TaniSewaApiClient {
   }
 
   Future<void> deletePaket(int idPaket) async {
+    if (_useSupabase) return _sb.deletePaket(idPaket);
     await _post('katalog.php?action=delete_paket', {'id_paket': idPaket});
   }
 
   // Transaksi Sewa, Bukti Bayar & Riwayat Kondisi
   Future<List<RentalTransaction>> fetchTransaksi() async {
+    if (_useSupabase) return _sb.fetchTransaksi(authToken);
     final res = await _get('transaksi.php');
     return (res['transaksi'] as List<dynamic>? ?? [])
         .map((e) => RentalTransaction.fromJson(e as Map<String, dynamic>))
@@ -312,6 +388,16 @@ class TaniSewaApiClient {
     required String alamatPengiriman,
     required List<Map<String, dynamic>> items,
   }) async {
+    if (_useSupabase) {
+      return _sb.createTransaksi(
+        authToken: authToken,
+        tanggalSewaIso: tanggalSewaIso,
+        durasiHari: durasiHari,
+        noHpPenyewa: noHpPenyewa,
+        alamatPengiriman: alamatPengiriman,
+        items: items,
+      );
+    }
     final res = await _post('transaksi.php?action=create', {
       'tanggal_sewa': tanggalSewaIso,
       'durasi_hari': durasiHari,
@@ -329,6 +415,13 @@ class TaniSewaApiClient {
     required String metodeBayar,
     required String buktiBase64,
   }) async {
+    if (_useSupabase) {
+      return _sb.uploadBuktiPembayaran(
+        idTransaksi: idTransaksi,
+        metodeBayar: metodeBayar,
+        buktiBase64: buktiBase64,
+      );
+    }
     await _post('transaksi.php?action=upload_bukti', {
       'id_transaksi': idTransaksi,
       'metode_bayar': metodeBayar,
@@ -340,6 +433,12 @@ class TaniSewaApiClient {
     required int idTransaksi,
     required String keputusan,
   }) async {
+    if (_useSupabase) {
+      return _sb.verifikasiPembayaran(
+        idTransaksi: idTransaksi,
+        keputusan: keputusan,
+      );
+    }
     await _post('transaksi.php?action=verifikasi_pembayaran', {
       'id_transaksi': idTransaksi,
       'keputusan': keputusan,
@@ -351,6 +450,13 @@ class TaniSewaApiClient {
     required String metodeBayar,
     required String buktiBase64,
   }) async {
+    if (_useSupabase) {
+      return _sb.uploadBuktiDenda(
+        idTransaksi: idTransaksi,
+        metodeBayar: metodeBayar,
+        buktiBase64: buktiBase64,
+      );
+    }
     await _post('transaksi.php?action=upload_bukti_denda', {
       'id_transaksi': idTransaksi,
       'metode_bayar': metodeBayar,
@@ -362,6 +468,12 @@ class TaniSewaApiClient {
     required int idTransaksi,
     required String keputusan,
   }) async {
+    if (_useSupabase) {
+      return _sb.verifikasiDenda(
+        idTransaksi: idTransaksi,
+        keputusan: keputusan,
+      );
+    }
     await _post('transaksi.php?action=verifikasi_denda', {
       'id_transaksi': idTransaksi,
       'keputusan': keputusan,
@@ -374,6 +486,14 @@ class TaniSewaApiClient {
     required String catatan,
     required String fotoBase64,
   }) async {
+    if (_useSupabase) {
+      return _sb.updateKondisiAlat(
+        idTransaksi: idTransaksi,
+        statusKondisi: statusKondisi,
+        catatan: catatan,
+        fotoBase64: fotoBase64,
+      );
+    }
     await _post('transaksi.php?action=update_kondisi', {
       'id_transaksi': idTransaksi,
       'status_kondisi': statusKondisi,
@@ -383,12 +503,14 @@ class TaniSewaApiClient {
   }
 
   Future<void> cancelTransaksi(int idTransaksi) async {
+    if (_useSupabase) return _sb.cancelTransaksi(idTransaksi);
     await _post('transaksi.php?action=cancel', {
       'id_transaksi': idTransaksi,
     });
   }
 
   Future<LaporanPendapatan> fetchLaporan() async {
+    if (_useSupabase) return _sb.fetchLaporan();
     final res = await _get('transaksi.php?action=laporan');
     return LaporanPendapatan.fromJson(
       res['laporan'] as Map<String, dynamic>,
@@ -397,12 +519,14 @@ class TaniSewaApiClient {
 
   // Chat Konsultasi (`pesan_chat`) & Unreplied Count Badge
   Future<int> fetchUnrepliedChatCount() async {
+    if (_useSupabase) return _sb.fetchUnrepliedChatCount(authToken);
     final res = await _get('chat.php?action=unread_count');
     return (res['unreplied_count'] as num?)?.toInt() ?? 0;
   }
 
   Future<({int unrepliedTotal, List<ChatThreadSummary> threads})>
       fetchChatThreads() async {
+    if (_useSupabase) return _sb.fetchChatThreads(authToken);
     final res = await _get('chat.php?action=threads');
     final threads = (res['threads'] as List<dynamic>? ?? [])
         .map((e) => ChatThreadSummary.fromJson(e as Map<String, dynamic>))
@@ -418,6 +542,12 @@ class TaniSewaApiClient {
         AppUser? partner,
         List<ChatMessage> messages,
       })> fetchChatMessages({int? partnerId}) async {
+    if (_useSupabase) {
+      return _sb.fetchChatMessages(
+        authToken: authToken,
+        partnerId: partnerId,
+      );
+    }
     final query = partnerId != null && partnerId > 0
         ? 'chat.php?partner_id=$partnerId'
         : 'chat.php';
@@ -437,6 +567,13 @@ class TaniSewaApiClient {
     required String pesan,
     int? idPenerima,
   }) async {
+    if (_useSupabase) {
+      return _sb.sendChatMessage(
+        authToken: authToken,
+        pesan: pesan,
+        idPenerima: idPenerima,
+      );
+    }
     await _post('chat.php', {
       'pesan': pesan,
       'id_penerima': ?idPenerima,
