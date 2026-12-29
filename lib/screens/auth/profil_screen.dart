@@ -49,9 +49,10 @@ class _ProfilScreenState extends State<ProfilScreen> {
     super.dispose();
   }
 
+  /// Menyimpan perubahan nama, nomor HP, dan alamat profil ke database.
   Future<void> _simpanProfil(TaniSewaState state) async {
     try {
-      await state.updateProfile(
+      await state.updateProfile( // Kirim data profil terbaru ke server
         name: _namaCtrl.text.trim(),
         phone: _hpCtrl.text.trim(),
         address: _alamatCtrl.text.trim(),
@@ -68,8 +69,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
     }
   }
 
+  /// Memvalidasi password lama dan memperbarui password baru user.
   Future<void> _ubahPassword(TaniSewaState state) async {
-    if (_oldPassCtrl.text.isEmpty || _newPassCtrl.text.length < 6) {
+    if (_oldPassCtrl.text.isEmpty || _newPassCtrl.text.length < 6) { // Cek password lama tidak kosong & baru min. 6 karakter
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -80,12 +82,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
       return;
     }
     try {
-      await state.changePassword(
+      await state.changePassword( // Kirim permintaan ganti password ke API
         currentPassword: _oldPassCtrl.text,
         newPassword: _newPassCtrl.text,
       );
-      _oldPassCtrl.clear();
-      _newPassCtrl.clear();
+      _oldPassCtrl.clear(); // Kosongkan kembali kolom password lama
+      _newPassCtrl.clear(); // Kosongkan kembali kolom password baru
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Password akun berhasil diperbarui.')),

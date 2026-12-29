@@ -13,10 +13,10 @@ import 'state/tanisewa_state.dart';
 import 'theme/tanisewa_theme.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final state = TaniSewaState();
-  await state.initialize();
-  runApp(TaniSewaApp(state: state));
+  WidgetsFlutterBinding.ensureInitialized(); // Siapkan binding Flutter sebelum akses penyimpanan lokal
+  final state = TaniSewaState(); // Buat instance state global aplikasi
+  await state.initialize(); // Muat sesi login & URL server yang tersimpan
+  runApp(TaniSewaApp(state: state)); // Jalankan widget root TaniSewaApp
 }
 
 class TaniSewaApp extends StatelessWidget {
@@ -25,22 +25,22 @@ class TaniSewaApp extends StatelessWidget {
   const TaniSewaApp({super.key, required this.state});
 
   String get _initialRoute {
-    final user = state.currentUser;
-    if (user == null) return TaniSewaRoutes.login;
-    return user.role == UserRole.admin
+    final user = state.currentUser; // Cek apakah sudah ada user yang login
+    if (user == null) return TaniSewaRoutes.login; // Jika belum login, buka halaman Login
+    return user.role == UserRole.admin // Arahkan halaman awal sesuai role (Admin atau Penyewa)
         ? TaniSewaRoutes.admin
         : TaniSewaRoutes.katalog;
   }
 
   @override
   Widget build(BuildContext context) {
-    return TaniSewaScope(
+    return TaniSewaScope( // Sebarkan TaniSewaState ke seluruh halaman di bawahnya
       state: state,
       child: MaterialApp(
-        title: 'TaniSewa — Penyewaan Alat Pertanian',
-        debugShowCheckedModeBanner: false,
-        theme: TaniSewaTheme.light(),
-        initialRoute: _initialRoute,
+        title: 'TaniSewa — Penyewaan Alat Pertanian', // Judul aplikasi
+        debugShowCheckedModeBanner: false, // Hilangkan pita DEBUG di pojok kanan atas
+        theme: TaniSewaTheme.light(), // Pakai tema terang TaniSewa
+        initialRoute: _initialRoute, // Tentukan rute halaman pertama saat aplikasi dibuka
             routes: {
               // Auth & Profile
               TaniSewaRoutes.login: (_) => const LoginScreen(),

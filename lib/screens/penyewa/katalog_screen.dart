@@ -25,13 +25,14 @@ class _KatalogScreenState extends State<KatalogScreen> {
     super.dispose();
   }
 
+  /// Menyaring item katalog berdasarkan chip kategori dan kata kunci pencarian.
   bool _matchesFilter(CatalogItem item) {
-    final matchesCat =
+    final matchesCat = // Cek apakah kategori item cocok dengan chip yang dipilih
         _selectedCategory == 'Semua' || item.category == _selectedCategory;
     if (!matchesCat) return false;
-    final q = _searchQuery.trim().toLowerCase();
-    if (q.isEmpty) return true;
-    return item.name.toLowerCase().contains(q) ||
+    final q = _searchQuery.trim().toLowerCase(); // Ubah kata kunci jadi huruf kecil agar pencarian tidak sensitif huruf besar/kecil
+    if (q.isEmpty) return true; // Jika kotak pencarian kosong, tampilkan semua item kategori tersebut
+    return item.name.toLowerCase().contains(q) || // Cocokkan kata kunci ke nama, kategori, atau deskripsi alat
         item.shortName.toLowerCase().contains(q) ||
         item.category.toLowerCase().contains(q) ||
         item.description.toLowerCase().contains(q);

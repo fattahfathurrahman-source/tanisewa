@@ -629,6 +629,7 @@ class _DashedBorderPainter extends CustomPainter {
 }
 
 /// Detail Pesanan Penyewa (`/riwayat/detail`) with live real-time photo & status sync!
+/// Halaman detail pesanan penyewa (status real-time, biaya denda, & foto kondisi).
 class DetailPesananScreen extends StatefulWidget {
   const DetailPesananScreen({super.key});
 
@@ -1159,6 +1160,7 @@ class _DetailPesananScreenState extends State<DetailPesananScreen> {
 
 /// Real 2-Way Chat Konsultasi (`/chat`) backed by MySQL `pesan_chat`
 /// with automatic 2-second real-time sync and unreplied badge per tenant!
+/// Halaman chat konsultasi langsung antara Penyewa dan Admin.
 class ChatAdminScreen extends StatefulWidget {
   const ChatAdminScreen({super.key});
 

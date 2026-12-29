@@ -426,22 +426,22 @@ class RentalTransaction {
 
   /// Number of days overdue if status is still `disewa` past `endDate`.
   int get overdueDays {
-    if (status != TxStatus.disewa) return 0;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final due = DateTime(endDate.year, endDate.month, endDate.day);
-    final diff = today.difference(due).inDays;
-    return diff > 0 ? diff : 0;
+    if (status != TxStatus.disewa) return 0; // Hanya hitung telat jika status masih disewa
+    final now = DateTime.now(); // Ambil waktu sekarang
+    final today = DateTime(now.year, now.month, now.day); // Tanggal hari ini tanpa jam
+    final due = DateTime(endDate.year, endDate.month, endDate.day); // Tanggal batas pengembalian
+    final diff = today.difference(due).inDays; // Hitung selisih hari lewat jatuh tempo
+    return diff > 0 ? diff : 0; // Jika negatif/0 berarti belum terlambat
   }
 
-  bool get isOverdue => overdueDays > 0;
+  bool get isOverdue => overdueDays > 0; // Bernilai true jika sudah melewati tanggal kembali
 
   /// Daily rate across all items, used to estimate overdue penalty (100% daily rate/day).
   int get estimatedLateFee {
-    if (overdueDays <= 0) return 0;
-    final dailyRate =
+    if (overdueDays <= 0) return 0; // Tidak ada denda jika belum telat
+    final dailyRate = // Hitung tarif sewa rata-rata per hari
         durationDays > 0 ? (totalAmount / durationDays).round() : totalAmount;
-    return dailyRate * overdueDays;
+    return dailyRate * overdueDays; // Estimasi denda = tarif harian x jumlah hari telat
   }
 
   /// Effective penalty fee: finalized `dendaNominal` when stored in DB, or live estimate while overdue.

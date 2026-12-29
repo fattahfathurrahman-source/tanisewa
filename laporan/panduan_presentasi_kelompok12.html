@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Panduan Presentasi, Penugasan & Prediksi Pertanyaan Dosen — TaniSewa (Kelompok 12)</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 16mm 15mm 16mm 15mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.5;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .cover-banner {
+      background: linear-gradient(135deg, #7e2400 0%, #9e3b16 100%);
+      color: #ffffff;
+      padding: 20px 22px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .cover-banner h1 {
+      margin: 0 0 6px 0;
+      font-size: 16.5pt;
+      line-height: 1.25;
+    }
+    .cover-banner p {
+      margin: 0;
+      font-size: 10pt;
+      color: #ffedd5;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #7e2400;
+      border-bottom: 2px solid #f3ded8;
+      padding-bottom: 4px;
+      margin: 18px 0 10px 0;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #111827;
+      margin: 12px 0 6px 0;
+      page-break-after: avoid;
+    }
+    p { margin: 0 0 8px 0; }
+    ul, ol { margin: 4px 0 10px 0; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+    .concept-card {
+      background: #fff8f6;
+      border: 1px solid #dec0b7;
+      border-left: 4px solid #7e2400;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+    .member-header {
+      background: #fff1ed;
+      border: 1px solid #dec0b7;
+      border-left: 5px solid #7e2400;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      page-break-after: avoid;
+    }
+    .member-header .name {
+      font-size: 12.5pt;
+      font-weight: bold;
+      color: #7e2400;
+    }
+    .member-header .role {
+      font-size: 9.8pt;
+      color: #57423b;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 12px 0;
+      font-size: 9.3pt;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 6px 8px;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f9e4de;
+      color: #241916;
+      font-weight: 700;
+    }
+    tr { break-inside: avoid; }
+    .qa-box {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      background: #fafafa;
+      break-inside: avoid;
+    }
+    .qa-q {
+      font-weight: 700;
+      color: #7e2400;
+      margin-bottom: 4px;
+    }
+    .qa-a {
+      margin-bottom: 6px;
+    }
+    pre {
+      background: #1e1b18;
+      color: #f8fafc;
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 8.5pt;
+      line-height: 1.4;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 6px 0 2px 0;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9pt;
+      background: #f3f4f6;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #7e2400;
+    }
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .page-break { page-break-before: always; }
+    .badge {
+      display: inline-block;
+      background: #7e2400;
+      color: #fff;
+      font-size: 8.2pt;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="cover-banner">
+    <h1>Panduan Presentasi, Penugasan Kode &amp; Prediksi Tanya Jawab Dosen</h1>
+    <p>Aplikasi Sewa Alat &amp; Perlengkapan Pertanian (<strong>TaniSewa</strong>) &bull; Kelompok 12 (Kelas A)</p>
+  </div>
+
+  <h2>Bagian 1: Penjelasan Konsep Penting (Wajib Paham Semua Anggota)</h2>
+
+  <div class="concept-card">
+    <h3>1. Apa yang dimaksud dengan Analisis Model (Model Data)?</h3>
+    <p>
+      <strong>Analisis Model</strong> adalah proses merancang struktur objek data di dalam kode program agar sesuai dengan tabel di database. Di TaniSewa, seluruh model berada di file <code>lib/models/tanisewa_models.dart</code>.
+      Kegunaannya adalah mengubah data mentah JSON dari server (PHP/Supabase) menjadi objek Dart yang aman, terstruktur, dan punya logika perhitungan sendiri.
+    </p>
+    <ul>
+      <li><code>AppUser</code>: merepresentasikan pengguna (<code>admin</code> atau <code>penyewa</code>).</li>
+      <li><code>CatalogItem</code>: merepresentasikan item yang disewakan (alat satuan atau paket sewa).</li>
+      <li><code>TxStatus</code>: <code>enum</code> 9 status transaksi (<code>belum_bayar</code>, <code>menunggu_verifikasi</code>, <code>dipesan</code>, <code>disewa</code>, <code>menunggu_denda</code>, <code>verifikasi_denda</code>, <code>dikembalikan</code>, <code>ditolak</code>, <code>dibatalkan</code>).</li>
+      <li><code>RentalTransaction</code>: objek transaksi utama yang juga menghitung <code>overdueDays</code> (jumlah hari terlambat) dan <code>effectiveLateFee</code> (biaya denda keterlambatan).</li>
+      <li><code>RiwayatKondisiEntry</code>: log dokumentasi foto kondisi awal (serah terima) dan akhir (pengembalian).</li>
+    </ul>
+  </div>
+
+  <div class="concept-card">
+    <h3>2. Apa yang dimaksud dengan Use Case?</h3>
+    <p>
+      <strong>Use Case</strong> adalah daftar skenario interaksi antara <strong>aktor (pengguna)</strong> dengan <strong>sistem</strong> untuk mencapai tujuan tertentu. Di TaniSewa ada 2 aktor: <strong>Penyewa</strong> dan <strong>Admin</strong>, dengan 12 Use Case utama:
+    </p>
+    <ul>
+      <li><strong>UC-01 &amp; UC-02:</strong> Register Akun Penyewa, Login &amp; Logout (tersimpan sesinya).</li>
+      <li><strong>UC-03, UC-04, UC-05:</strong> Cari &amp; Lihat Alat/Paket, serta Kelola Master Alat &amp; Paket (CRUD oleh Admin).</li>
+      <li><strong>UC-06 &amp; UC-07:</strong> Ajukan Sewa &amp; Upload Bukti Bayar oleh Penyewa, serta Detail Transaksi &amp; Verifikasi Pembayaran oleh Admin.</li>
+      <li><strong>UC-08:</strong> Kamera Kondisi Langsung, Ubah Status (<code>dipesan &rarr; disewa &rarr; dikembalikan</code>), dan gerbang wajib bayar denda (<code>menunggu_denda &rarr; verifikasi_denda</code>) jika terlambat.</li>
+      <li><strong>UC-09, UC-10, UC-11, UC-12:</strong> Kelola Keranjang, Lihat Riwayat &amp; Foto Kondisi Real-Time, Chat Konsultasi (dengan badge angka pesan belum dibalas), serta Ringkasan &amp; Laporan Pendapatan Admin.</li>
+    </ul>
+  </div>
+
+  <div class="concept-card">
+    <h3>3. Apa yang dimaksud dengan ERD, State Management, &amp; Arsitektur Hosting?</h3>
+    <ul>
+      <li><strong>ERD (Entity Relationship Diagram):</strong> Peta relasi 8 tabel database (<code>users</code>, <code>kategori_alat</code>, <code>alat</code>, <code>paket_sewa</code>, <code>transaksi_sewa</code>, <code>detail_transaksi</code>, <code>riwayat_kondisi</code>, <code>pesan_chat</code>) yang dihubungkan lewat Primary Key (PK) dan Foreign Key (FK).</li>
+      <li><strong>State Management (<code>TaniSewaState</code>):</strong> Pusat penyimpan data aktif di memori aplikasi Flutter memakai <code>ChangeNotifier</code>. Saat data berubah, <code>notifyListeners()</code> memperbarui seluruh layar secara otomatis.</li>
+      <li><strong>Arsitektur Hybrid Hosting:</strong> Tampilan Web di-host di <strong>GitHub Pages</strong> (<em>Static Web Hosting</em>), sedangkan database online 24 jam memakai <strong>Supabase PostgreSQL + REST API</strong> (di lokal VS Code tetap bisa memakai <strong>XAMPP PHP + MySQL</strong>).</li>
+    </ul>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>Bagian 2: Pembagian Tugas, Daftar Kode &amp; Prediksi Pertanyaan Dosen</h2>
+
+  <!-- ANGGOTA 1 -->
+  <div class="member-header">
+    <div class="name">1. Fattah Fathurrahman (L300240016)</div>
+    <div class="role">Bagian: Arsitektur Aplikasi, Autentikasi, State Management, API Client (XAMPP &amp; Supabase), &amp; Hosting</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 30%;">File Kode Program</th>
+        <th>Kegunaan &amp; Fungsi Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>lib/main.dart</code></td>
+        <td>Titik awal aplikasi (<code>main()</code>), membungkus aplikasi dengan <code>TaniSewaScope</code>, memasang tema terang <code>TaniSewaTheme.light()</code>, dan mendaftarkan seluruh rute halaman.</td>
+      </tr>
+      <tr>
+        <td><code>lib/routes/tanisewa_routes.dart</code></td>
+        <td>Menyimpan konstanta nama rute (<code>/login</code>, <code>/katalog</code>, <code>/admin</code>, dll) agar navigasi antar halaman konsisten.</td>
+      </tr>
+      <tr>
+        <td><code>lib/state/tanisewa_state.dart</code></td>
+        <td>Mengelola data global (<code>currentUser</code>, <code>catalog</code>, <code>cart</code>, <code>transactions</code>, <code>unrepliedChatCount</code>), menyimpan sesi login di penyimpanan lokal, dan menjalankan <em>polling</em> real-time tiap 2,5 detik.</td>
+      </tr>
+      <tr>
+        <td><code>lib/services/tanisewa_api.dart</code></td>
+        <td>Jembatan HTTP (<code>GET</code>/<code>POST</code>) ke backend. Otomatis mengarahkan ke <strong>Supabase</strong> saat dibuka dari GitHub Pages, atau ke <strong>XAMPP</strong> saat di <code>localhost</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lib/services/supabase_backend.dart</code></td>
+        <td>Adapter yang menerjemahkan operasi Login, Register, Katalog, Transaksi, Denda, Laporan, dan Chat ke REST API Supabase PostgreSQL.</td>
+      </tr>
+      <tr>
+        <td><code>lib/screens/auth/auth_screens.dart</code> &amp; <code>profil_screen.dart</code></td>
+        <td>Halaman Login (dengan tombol setting Server), Register penyewa baru, serta Profil untuk ubah data akun, ganti password, dan Logout.</td>
+      </tr>
+      <tr>
+        <td><code>.github/workflows/deploy-pages.yml</code></td>
+        <td>Script GitHub Actions untuk otomatis mem-build Flutter Web dan deploy ke GitHub Pages setiap kali ada <code>git push</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q1</span> "Bagaimana caranya aplikasi tetap login saat ditutup, dan bagaimana data bisa update otomatis tanpa refresh?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Token sesi disimpan ke penyimpanan lokal lewat <code>_storage.write(_sessionKey, ...)</code> dan dibaca ulang di <code>initialize()</code>. Untuk pembaruan otomatis tanpa refresh, <code>_startRealtimeSync()</code> menjalankan <code>Timer.periodic</code> tiap 2,5 detik.</div>
+    <pre><code>// File: lib/state/tanisewa_state.dart
+void _startRealtimeSync() {
+  _stopRealtimeSync();
+  if (!enableRealtimePolling || _currentUser == null) return;
+  _realtimeTimer = Timer.periodic(
+    const Duration(milliseconds: 2500),
+    (_) => unawaited(_pollRealtimeSilent()),
+  );
+}</code></pre>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q2</span> "Kenapa aplikasi di GitHub Pages bisa konek ke Supabase, tapi di VS Code masih bisa pakai XAMPP?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Di <code>defaultBaseUrl()</code> pada <code>tanisewa_api.dart</code>, kami mengecek apakah aplikasi berjalan di web publik (bukan <code>localhost</code>). Jika iya, otomatis memakai URL Supabase; jika di localhost/emulator, memakai XAMPP.</div>
+    <pre><code>// File: lib/services/tanisewa_api.dart
+static String defaultBaseUrl() {
+  if (kIsWeb &&
+      Uri.base.host.isNotEmpty &&
+      Uri.base.host != 'localhost' &&
+      Uri.base.host != '127.0.0.1') {
+    return SupabaseBackend.defaultUrl;
+  }
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    return 'http://10.0.2.2/tanisewa_api';
+  }
+  return 'http://localhost/tanisewa_api';
+}</code></pre>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ANGGOTA 2 -->
+  <div class="member-header">
+    <div class="name">2. Muhammad Faisal (L300240019)</div>
+    <div class="role">Bagian: Database ERD (MySQL &amp; PostgreSQL), Analisis Model Dart, &amp; Backend REST API (PHP)</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 32%;">File Kode Program</th>
+        <th>Kegunaan &amp; Fungsi Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>database/tanisewa_db.sql</code> &amp; <code>tanisewa_supabase.sql</code></td>
+        <td>Skema 8 tabel database (MySQL &amp; PostgreSQL) lengkap dengan relasi Foreign Key, 9 status ENUM, kolom denda, dan data awal (Admin, Penyewa, alat, paket).</td>
+      </tr>
+      <tr>
+        <td><code>lib/models/tanisewa_models.dart</code></td>
+        <td><strong>Analisis Model:</strong> Definisi class <code>AppUser</code>, <code>CatalogItem</code>, <code>TxStatus</code>, <code>OrderItemSnapshot</code>, <code>RiwayatKondisiEntry</code>, dan <code>RentalTransaction</code> beserta parser JSON dan rumus denda.</td>
+      </tr>
+      <tr>
+        <td><code>backend_xampp/tanisewa_api/config.php</code></td>
+        <td>Koneksi database PDO, header CORS, dan helper respon JSON (<code>jsonResponse</code>, <code>jsonError</code>, <code>requireAuth</code>).</td>
+      </tr>
+      <tr>
+        <td><code>backend_xampp/tanisewa_api/auth.php</code> &amp; <code>katalog.php</code></td>
+        <td>Endpoint autentikasi (login/register/profil) dan endpoint katalog + CRUD master alat &amp; paket sewa oleh Admin.</td>
+      </tr>
+      <tr>
+        <td><code>backend_xampp/tanisewa_api/transaksi.php</code></td>
+        <td>Logika inti transaksi: buat pesanan + potong stok, upload bukti bayar, verifikasi, update foto kondisi + hitung denda (<code>menunggu_denda</code>), verifikasi denda (<code>dikembalikan</code>), &amp; laporan.</td>
+      </tr>
+      <tr>
+        <td><code>backend_xampp/tanisewa_api/chat.php</code> &amp; <code>media.php</code></td>
+        <td>Endpoint chat konsultasi + hitung <code>unreplied_count</code> (pesan belum dibalas), serta <code>media.php</code> untuk mengirim gambar dari folder <code>uploads/</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q1</span> "Bagaimana alur kode saat pengembalian terlambat sehingga user wajib bayar denda dulu sebelum status selesai?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Saat Admin mengirim foto pengembalian di <code>transaksi.php</code> (<code>update_kondisi</code>), sistem menghitung <code>late_days</code>. Jika <code>late_days &gt; 0</code>, denda dihitung dari tarif harian dikali hari keterlambatan, status diubah ke <code>menunggu_denda</code>, dan stok alat belum dikembalikan sampai Admin menyetujui bukti denda di <code>verifikasi_denda</code>.</div>
+    <pre><code>// File: backend_xampp/tanisewa_api/transaksi.php
+if ($currentStatus === 'disewa') {
+    $lateDays = (int)($tx['late_days'] ?? 0);
+    if ($lateDays > 0) {
+        $dailyRate = (float)$tx['total_harga'] / max(1, (int)$tx['durasi_hari']);
+        $dendaNominal = round($dailyRate * $lateDays, 0);
+        $nextStatus = 'menunggu_denda';
+        $stageLabel = 'Pengembalian Terlambat ' . $lateDays . ' Hari (' . $statusKondisi . ')';
+    } else {
+        $nextStatus = 'dikembalikan';
+        $stageLabel = 'Pengembalian (' . $statusKondisi . ')';
+    }
+}</code></pre>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q2</span> "Bagaimana kode menghitung badge angka pesan masuk yang belum dibalas pada ikon Chat?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Di <code>chat.php</code> fungsi <code>countUnrepliedInPair()</code> mencari ID chat terakhir yang kita kirim ke lawan bicara, lalu menghitung jumlah pesan dari lawan bicara setelah ID tersebut. Begitu kita membalas, jumlahnya otomatis menjadi <code>0</code>.</div>
+    <pre><code>// File: backend_xampp/tanisewa_api/chat.php
+$lastReplyStmt = $pdo->prepare(
+    'SELECT COALESCE(MAX(id_chat), 0) FROM pesan_chat WHERE id_pengirim = ? AND id_penerima = ?'
+);
+$lastReplyStmt->execute([$viewerId, $partnerId]);
+$lastMyChatId = (int)$lastReplyStmt->fetchColumn();
+
+$incomingStmt = $pdo->prepare(
+    'SELECT COUNT(*) FROM pesan_chat WHERE id_pengirim = ? AND id_penerima = ? AND id_chat > ?'
+);
+$incomingStmt->execute([$partnerId, $viewerId, $lastMyChatId]);
+return (int)$incomingStmt->fetchColumn();</code></pre>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ANGGOTA 3 -->
+  <div class="member-header">
+    <div class="name">3. Faiz Jati Kusuma (L300240021)</div>
+    <div class="role">Bagian: Seluruh Tampilan &amp; Alur Penyewa (Katalog, Keranjang, Sewa, Pembayaran, Riwayat, Chat) + Tema UI</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">File Kode Program</th>
+        <th>Kegunaan &amp; Fungsi Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>lib/screens/penyewa/katalog_screen.dart</code></td>
+        <td>Menampilkan Paket Sewa &amp; Alat Tersedia dengan foto produk asli, pencarian teks, filter kategori, badge chat, serta halaman <code>DetailAlatScreen</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lib/screens/penyewa/keranjang_checkout_screens.dart</code></td>
+        <td>Mengelola <code>KeranjangScreen</code>, <code>AjukanSewaScreen</code> (pilih tanggal sewa &amp; hitung total biaya), <code>PembayaranScreen</code> (bayar sewa maupun bayar denda), dan <code>PembayaranBerhasilScreen</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lib/screens/penyewa/riwayat_chat_screens.dart</code></td>
+        <td>Menampilkan <code>RiwayatScreen</code> &amp; <code>DetailPesananScreen</code> (status real-time, foto kondisi awal vs akhir, rincian biaya denda, tombol Bayar Denda) serta <code>ChatAdminScreen</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lib/widgets/tanisewa_widgets.dart</code></td>
+        <td>Komponen UI yang dipakai ulang di seluruh aplikasi: <code>TaniSewaTopBar</code>, <code>TaniSewaBadge</code>, <code>TaniSewaStatusStepper</code>, <code>TaniSewaSmartImage</code>, dan tombol standar.</td>
+      </tr>
+      <tr>
+        <td><code>lib/theme/tanisewa_theme.dart</code></td>
+        <td>Mengatur palet warna tema terang (<code>TaniSewaColors</code>), gaya teks, spasi, dan formatter Rupiah/tanggal (<code>TaniSewaFormatters</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q1</span> "Bagaimana cara filter dan pencarian di Katalog bekerja?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Di <code>KatalogScreen</code>, method <code>_matchesFilter(item)</code> mencocokkan kategori chip yang dipilih (<code>_selectedCategory</code>) sekaligus mencocokkan kata kunci pencarian pada nama, kategori, dan deskripsi alat secara instan.</div>
+    <pre><code>// File: lib/screens/penyewa/katalog_screen.dart
+bool _matchesFilter(CatalogItem item) {
+  final matchesCat =
+      _selectedCategory == 'Semua' || item.category == _selectedCategory;
+  if (!matchesCat) return false;
+  final q = _searchQuery.trim().toLowerCase();
+  if (q.isEmpty) return true;
+  return item.name.toLowerCase().contains(q) ||
+      item.category.toLowerCase().contains(q) ||
+      item.description.toLowerCase().contains(q);
+}</code></pre>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q2</span> "Bagaimana halaman Pembayaran bisa dipakai untuk bayar sewa biasa sekaligus bayar denda?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Di <code>PembayaranScreen</code>, kami mengecek status transaksi. Jika statusnya <code>TxStatus.menungguDenda</code>, maka <code>isPenaltyPayment</code> bernilai <code>true</code>, nominal tagihan memakai <code>tx.effectiveLateFee</code>, dan tombol kirim memanggil <code>state.uploadBuktiDenda(...)</code>.</div>
+    <pre><code>// File: lib/screens/penyewa/keranjang_checkout_screens.dart
+final isPenaltyPayment = tx.status == TxStatus.menungguDenda;
+final payableAmount = isPenaltyPayment ? tx.effectiveLateFee : tx.totalAmount;
+
+if (isPenaltyPayment) {
+  await state.uploadBuktiDenda(
+    idTransaksi: tx.idTransaksi,
+    metodeBayar: _metode == 'qris' ? 'QRIS' : 'BRI Virtual Account',
+    buktiBase64: _buktiDataUri!,
+  );
+} else {
+  await state.uploadBuktiPembayaran(...);
+}</code></pre>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- ANGGOTA 4 -->
+  <div class="member-header">
+    <div class="name">4. Muhammad Ferdio (L300240034)</div>
+    <div class="role">Bagian: Seluruh Tampilan &amp; Alur Admin (Ringkasan, Master Data, Detail Transaksi, Kamera, Verifikasi, Laporan)</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">File Kode Program</th>
+        <th>Kegunaan &amp; Fungsi Utama</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>lib/screens/admin/admin_screens.dart</code></td>
+        <td>Mencakup <code>RingkasanAdminScreen</code> (statistik &amp; antrean), <code>MasterDataScreen</code> &amp; <code>FormMasterDataScreen</code> (CRUD alat/paket + foto), <code>AdminDetailTransaksiScreen</code> (verifikasi bayar &amp; denda), dan <code>KameraUbahStatusScreen</code>.</td>
+      </tr>
+      <tr>
+        <td><code>lib/screens/admin/laporan_screen.dart</code></td>
+        <td>Halaman <code>LaporanAdminScreen</code> untuk menampilkan total omzet terverifikasi, pendapatan bulan ini, jumlah keterlambatan, item terlaris, dan salin CSV.</td>
+      </tr>
+      <tr>
+        <td><code>lib/services/photo_picker.dart</code> (+ <code>_io.dart</code>, <code>_web.dart</code>)</td>
+        <td>Menangani pengambilan foto langsung dari kamera perangkat (<code>openLiveCameraCapture</code>) maupun galeri (<code>pickSystemImageDataUri</code>) lalu mengubahnya ke Base64.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q1</span> "Bagaimana cara kerja tombol Kamera agar langsung membuka kamera asli perangkat, bukan galeri?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Saat Admin menekan tombol <strong>Kamera</strong>, aplikasi memanggil <code>openLiveCameraCapture(context)</code> (atau <code>preferCamera: true</code>) di <code>photo_picker.dart</code> yang membuka viewfinder kamera langsung (WebRTC di browser / kamera native di Android/Windows), lalu mengembalikan foto berformat Base64.</div>
+    <pre><code>// File: lib/services/photo_picker.dart
+Future&lt;String?&gt; pickSystemImageDataUri({bool preferCamera = false}) =>
+    pickPlatformImageDataUri(preferCamera: preferCamera);
+
+Future&lt;String?&gt; openLiveCameraCapture(BuildContext context) =>
+    openPlatformLiveCamera(context);</code></pre>
+  </div>
+
+  <div class="qa-box">
+    <div class="qa-q"><span class="badge">Q2</span> "Bagaimana logika tombol aksi di halaman Detail Transaksi Admin saat memverifikasi pembayaran vs memverifikasi denda?"</div>
+    <div class="qa-a"><strong>Jawaban:</strong> Di <code>AdminDetailTransaksiScreen</code>, method <code>_decidePayment()</code> mengecek apakah statusnya <code>TxStatus.verifikasiDenda</code>. Jika ya, memanggil <code>state.verifikasiDendaAdmin(...)</code> sehingga saat disetujui status langsung berubah menjadi <code>dikembalikan</code> (selesai) dan stok alat dipulihkan.</div>
+    <pre><code>// File: lib/screens/admin/admin_screens.dart
+final isPenalty = tx.status == TxStatus.verifikasiDenda;
+if (isPenalty) {
+  await state.verifikasiDendaAdmin(
+    idTransaksi: tx.idTransaksi,
+    setujui: setujui,
+  );
+} else {
+  await state.verifikasiPembayaranAdmin(
+    idTransaksi: tx.idTransaksi,
+    setujui: setujui,
+  );
+}</code></pre>
+  </div>
+
+</div>
+</body>
+</html>

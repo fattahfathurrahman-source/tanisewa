@@ -29,25 +29,26 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  /// Memvalidasi input form login lalu mengirim email & password ke server.
   Future<void> _submitLogin({String? expectedRole}) async {
-    final email = _emailCtrl.text.trim();
-    final password = _passwordCtrl.text;
+    final email = _emailCtrl.text.trim(); // Ambil email dan hapus spasi berlebih
+    final password = _passwordCtrl.text; // Ambil password yang diketik user
     if (email.isEmpty || password.isEmpty) {
-      setState(() => _errorMsg = 'Email dan password wajib diisi.');
+      setState(() => _errorMsg = 'Email dan password wajib diisi.'); // Tampilkan pesan error jika kosong
       return;
     }
 
-    setState(() => _errorMsg = null);
-    final state = TaniSewaScope.of(context);
+    setState(() => _errorMsg = null); // Reset pesan error sebelum request ke server
+    final state = TaniSewaScope.of(context); // Ambil state global aplikasi
     try {
-      final user = await state.login(
+      final user = await state.login( // Kirim kredensial login ke API (XAMPP / Supabase)
         email: email,
         password: password,
-        expectedRole: expectedRole,
-        remember: _remember,
+        expectedRole: expectedRole, // Pastikan role akun sesuai tombol (Penyewa / Admin)
+        remember: _remember, // Simpan sesi agar tetap login saat aplikasi dibuka lagi
       );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(
+      Navigator.pushReplacementNamed( // Arahkan ke halaman utama sesuai role user
         context,
         user.role == UserRole.admin
             ? TaniSewaRoutes.admin
@@ -55,7 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     } on ApiException catch (e) {
       if (!mounted) return;
-      setState(() => _errorMsg = e.message);
+      setState(() => _errorMsg = e.message); // Tampilkan pesan gagal dari server
     } catch (e) {
       if (!mounted) return;
       setState(() => _errorMsg = e.toString());
@@ -375,10 +376,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    setState(() => _errorMsg = null);
-    final state = TaniSewaScope.of(context);
+    setState(() => _errorMsg = null); // Bersihkan pesan error sebelumnya
+    final state = TaniSewaScope.of(context); // Ambil state global aplikasi
     try {
-      await state.registerPenyewa(
+      await state.registerPenyewa( // Daftarkan akun baru ke database dengan role penyewa
         name: nama,
         email: email,
         phone: hp,

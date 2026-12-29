@@ -363,6 +363,7 @@ try {
     }
 
     // 4. Admin mengambil foto kondisi & memajukan status bertahap (dipesan -> disewa -> dikembalikan)
+    // 4. Admin mengambil foto kondisi alat & memajukan status sewa (otomatis hitung denda jika terlambat)
     if ($action === 'update_kondisi') {
         if ($user['role'] !== 'admin') {
             jsonError('Hanya Admin yang dapat mengunggah foto kondisi & mengubah status sewa.', 403);
@@ -388,18 +389,18 @@ try {
 
         $currentStatus = (string)$tx['status'];
         $dendaNominal = 0.0;
-        if ($currentStatus === 'dipesan') {
+        if ($currentStatus === 'dipesan') { // Jika baru serah terima awal, status naik ke disewa
             $nextStatus = 'disewa';
             $stageLabel = 'Serah Terima (' . $statusKondisi . ')';
-        } elseif ($currentStatus === 'disewa') {
-            $lateDays = (int)($tx['late_days'] ?? 0);
+        } elseif ($currentStatus === 'disewa') { // Jika pengembalian alat, cek apakah melewati jatuh tempo
+            $lateDays = (int)($tx['late_days'] ?? 0); // Hitung selisih hari keterlambatan
             if ($lateDays > 0) {
-                $dailyRate = (float)$tx['total_harga'] / max(1, (int)$tx['durasi_hari']);
-                $dendaNominal = round($dailyRate * $lateDays, 0);
-                $nextStatus = 'menunggu_denda';
+                $dailyRate = (float)$tx['total_harga'] / max(1, (int)$tx['durasi_hari']); // Tarif sewa per hari
+                $dendaNominal = round($dailyRate * $lateDays, 0); // Total denda = tarif harian x hari terlambat
+                $nextStatus = 'menunggu_denda'; // Wajib bayar denda dulu sebelum status bisa selesai
                 $stageLabel = 'Pengembalian Terlambat ' . $lateDays . ' Hari (' . $statusKondisi . ')';
             } else {
-                $nextStatus = 'dikembalikan';
+                $nextStatus = 'dikembalikan'; // Tepat waktu -> langsung selesai & stok akan dikembalikan
                 $stageLabel = 'Pengembalian (' . $statusKondisi . ')';
             }
         } else {

@@ -509,15 +509,16 @@ class _AjukanSewaScreenState extends State<AjukanSewaScreen> {
     });
   }
 
+  /// Memvalidasi form pengajuan sewa lalu menyimpan transaksi baru ke database.
   Future<void> _submitOrder() async {
     final state = TaniSewaScope.of(context);
-    if (state.pendingCheckoutItems.isEmpty) {
+    if (state.pendingCheckoutItems.isEmpty) { // Tolak jika belum ada item yang dipilih
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Tidak ada item yang dipilih untuk disewa.')),
       );
       return;
     }
-    if (_phoneCtrl.text.trim().isEmpty || _addressCtrl.text.trim().isEmpty) {
+    if (_phoneCtrl.text.trim().isEmpty || _addressCtrl.text.trim().isEmpty) { // Wajib isi nomor HP & alamat lahan
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Mohon lengkapi Nomor HP dan Alamat Lahan / Pengiriman.'),
@@ -527,14 +528,14 @@ class _AjukanSewaScreenState extends State<AjukanSewaScreen> {
     }
 
     try {
-      await state.submitRentalOrder(
+      await state.submitRentalOrder( // Kirim pengajuan sewa ke server & potong stok alat
         startDate: _tglSewa,
         endDate: _tglKembali,
         phone: _phoneCtrl.text,
         address: _addressCtrl.text,
       );
       if (!mounted) return;
-      Navigator.pushReplacementNamed(context, TaniSewaRoutes.pembayaran);
+      Navigator.pushReplacementNamed(context, TaniSewaRoutes.pembayaran); // Lanjut ke halaman Pembayaran
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -877,23 +878,23 @@ class _PembayaranScreenState extends State<PembayaranScreen> {
     }
 
     final state = TaniSewaScope.of(context);
-    final isPenaltyPayment = tx.status == TxStatus.menungguDenda;
+    final isPenaltyPayment = tx.status == TxStatus.menungguDenda; // Cek apakah pembayaran ini untuk melunasi denda keterlambatan
     try {
       if (isPenaltyPayment) {
-        await state.uploadBuktiDenda(
+        await state.uploadBuktiDenda( // Jika status menunggu_denda, unggah bukti bayar denda
           idTransaksi: tx.idTransaksi,
           metodeBayar: _metode == 'qris' ? 'QRIS' : 'BRI Virtual Account',
           buktiBase64: _buktiDataUri!,
         );
       } else {
-        await state.uploadBuktiPembayaran(
+        await state.uploadBuktiPembayaran( // Jika sewa awal, unggah bukti pembayaran sewa
           idTransaksi: tx.idTransaksi,
           metodeBayar: _metode == 'qris' ? 'QRIS' : 'BRI Virtual Account',
           buktiBase64: _buktiDataUri!,
         );
       }
       if (!mounted) return;
-      Navigator.pushReplacementNamed(
+      Navigator.pushReplacementNamed( // Buka halaman konfirmasi pembayaran berhasil diunggah
         context,
         TaniSewaRoutes.pembayaranSukses,
       );

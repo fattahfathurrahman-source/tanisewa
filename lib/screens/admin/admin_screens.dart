@@ -395,15 +395,15 @@ class _AdminVerificationCard extends StatelessWidget {
     TaniSewaState state, {
     required bool setujui,
   }) async {
-    final isPenalty = tx.status == TxStatus.verifikasiDenda;
+    final isPenalty = tx.status == TxStatus.verifikasiDenda; // Cek apakah Admin sedang memverifikasi bukti denda
     try {
       if (isPenalty) {
-        await state.verifikasiDendaAdmin(
+        await state.verifikasiDendaAdmin( // Setujui/Tolak bukti denda (jika disetujui -> status dikembalikan & stok pulih)
           idTransaksi: tx.idTransaksi,
           setujui: setujui,
         );
       } else {
-        await state.verifikasiPembayaranAdmin(
+        await state.verifikasiPembayaranAdmin( // Setujui/Tolak bukti bayar awal (jika disetujui -> status dipesan)
           idTransaksi: tx.idTransaksi,
           setujui: setujui,
         );
@@ -679,20 +679,21 @@ class _AdminDetailTransaksiScreenState
     super.dispose();
   }
 
+  /// Memproses keputusan Admin (Setujui / Tolak) untuk pembayaran sewa atau denda.
   Future<void> _decidePayment(
     TaniSewaState state,
     RentalTransaction tx, {
     required bool setujui,
   }) async {
-    final isPenalty = tx.status == TxStatus.verifikasiDenda;
+    final isPenalty = tx.status == TxStatus.verifikasiDenda; // Cek apakah Admin sedang memverifikasi bukti denda
     try {
       if (isPenalty) {
-        await state.verifikasiDendaAdmin(
+        await state.verifikasiDendaAdmin( // Setujui/Tolak bukti denda (jika disetujui -> status dikembalikan & stok pulih)
           idTransaksi: tx.idTransaksi,
           setujui: setujui,
         );
       } else {
-        await state.verifikasiPembayaranAdmin(
+        await state.verifikasiPembayaranAdmin( // Setujui/Tolak bukti bayar awal (jika disetujui -> status dipesan)
           idTransaksi: tx.idTransaksi,
           setujui: setujui,
         );
@@ -2301,8 +2302,9 @@ class _KameraUbahStatusScreenState extends State<KameraUbahStatusScreen> {
     }
   }
 
+  /// Mengirim foto kondisi alat dari kamera dan memajukan status transaksi.
   Future<void> _submitKondisi(RentalTransaction tx) async {
-    if (_capturedDataUri == null || _capturedDataUri!.isEmpty) {
+    if (_capturedDataUri == null || _capturedDataUri!.isEmpty) { // Wajib ambil foto kondisi sebelum simpan
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -2314,11 +2316,11 @@ class _KameraUbahStatusScreenState extends State<KameraUbahStatusScreen> {
     }
 
     final state = TaniSewaScope.of(context);
-    final nextStage = tx.status.nextRentalStage;
+    final nextStage = tx.status.nextRentalStage; // Tentukan tahap status berikutnya (disewa / dikembalikan)
     if (nextStage == null) return;
 
     try {
-      await state.advanceTransactionWithPhoto(
+      await state.advanceTransactionWithPhoto( // Simpan foto ke riwayat_kondisi & majukan status (atau tagih denda jika telat)
         idTransaksi: tx.idTransaksi,
         fotoBase64: _capturedDataUri!,
         conditionLabel: _kondisi,
@@ -2332,7 +2334,7 @@ class _KameraUbahStatusScreenState extends State<KameraUbahStatusScreen> {
           ),
         ),
       );
-      Navigator.pop(context);
+      Navigator.pop(context); // Kembali ke halaman sebelumnya setelah tersimpan
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
