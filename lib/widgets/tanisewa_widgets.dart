@@ -1,148 +1,148 @@
-import 'dart:async';
-import 'dart:convert';
+import 'dart:async'; // Import pustaka/modul dart:async
+import 'dart:convert'; // Import pustaka/modul dart:convert
 
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/material.dart'; // Import pustaka/modul package:flutter/material.dart
+import 'package:flutter/services.dart'; // Import pustaka/modul package:flutter/services.dart
 
-import '../models/tanisewa_models.dart';
-import '../routes/tanisewa_routes.dart';
-import '../services/photo_picker.dart';
-import '../services/tanisewa_api.dart';
-import '../state/tanisewa_state.dart';
-import '../theme/tanisewa_theme.dart';
+import '../models/tanisewa_models.dart'; // Import pustaka/modul ../models/tanisewa_models.dart
+import '../routes/tanisewa_routes.dart'; // Import pustaka/modul ../routes/tanisewa_routes.dart
+import '../services/photo_picker.dart'; // Import pustaka/modul ../services/photo_picker.dart
+import '../services/tanisewa_api.dart'; // Import pustaka/modul ../services/tanisewa_api.dart
+import '../state/tanisewa_state.dart'; // Import pustaka/modul ../state/tanisewa_state.dart
+import '../theme/tanisewa_theme.dart'; // Import pustaka/modul ../theme/tanisewa_theme.dart
 
 /// Responsive mobile viewport shell (`430px` centered frame on desktop/web,
 /// full-bleed native screen on mobile devices).
-class TaniSewaMobileShell extends StatefulWidget {
-  final Widget? header;
-  final Widget body;
-  final Widget? bottomBar;
-  final bool centerVertically;
+class TaniSewaMobileShell extends StatefulWidget { // Definisi class TaniSewaMobileShell
+  final Widget? header; // Inisialisasi nilai variabel
+  final Widget body; // Inisialisasi nilai variabel
+  final Widget? bottomBar; // Inisialisasi nilai variabel
+  final bool centerVertically; // Inisialisasi nilai variabel
 
-  const TaniSewaMobileShell({
-    super.key,
-    this.header,
-    required this.body,
-    this.bottomBar,
-    this.centerVertically = false,
+  const TaniSewaMobileShell({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    this.header, // Parameter properti yang diterima oleh class ini
+    required this.body, // Parameter properti yang diterima oleh class ini
+    this.bottomBar, // Parameter properti yang diterima oleh class ini
+    this.centerVertically = false, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  State<TaniSewaMobileShell> createState() => _TaniSewaMobileShellState();
+  @override // Menimpa (override) method bawaan class induk
+  State<TaniSewaMobileShell> createState() => _TaniSewaMobileShellState(); // Eksekusi pernyataan/properti program
 }
 
-class _TaniSewaMobileShellState extends State<TaniSewaMobileShell> {
-  String? _liveBannerText;
-  Timer? _bannerTimer;
+class _TaniSewaMobileShellState extends State<TaniSewaMobileShell> { // Definisi class _TaniSewaMobileShellState
+  String? _liveBannerText; // Eksekusi pernyataan/properti program
+  Timer? _bannerTimer; // Eksekusi pernyataan/properti program
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final scope = context.dependOnInheritedWidgetOfExactType<TaniSewaScope>();
-    final pending = scope?.notifier?.consumeNotification();
-    if (pending != null) {
-      _bannerTimer?.cancel();
-      _liveBannerText = pending;
-      _bannerTimer = Timer(const Duration(seconds: 4), () {
-        if (mounted && _liveBannerText == pending) {
-          setState(() => _liveBannerText = null);
+  @override // Menimpa (override) method bawaan class induk
+  void didChangeDependencies() { // Eksekusi pernyataan/properti program
+    super.didChangeDependencies(); // Eksekusi pernyataan/properti program
+    final scope = context.dependOnInheritedWidgetOfExactType<TaniSewaScope>(); // Inisialisasi nilai scope
+    final pending = scope?.notifier?.consumeNotification(); // Inisialisasi nilai pending
+    if (pending != null) { // Pengecekan kondisi percabangan
+      _bannerTimer?.cancel(); // Eksekusi pernyataan/properti program
+      _liveBannerText = pending; // Eksekusi pernyataan/properti program
+      _bannerTimer = Timer(const Duration(seconds: 4), () { // Eksekusi pernyataan/properti program
+        if (mounted && _liveBannerText == pending) { // Pengecekan kondisi percabangan
+          setState(() => _liveBannerText = null); // Perbarui state lokal dan gambar ulang tampilan layar
         }
       });
     }
   }
 
-  @override
-  void dispose() {
-    _bannerTimer?.cancel();
-    super.dispose();
+  @override // Menimpa (override) method bawaan class induk
+  void dispose() { // Membersihkan controller/timer saat halaman ditutup
+    _bannerTimer?.cancel(); // Eksekusi pernyataan/properti program
+    super.dispose(); // Jalankan pembersihan bawaan State
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: TaniSewaColors.surfaceDim,
-      body: LayoutBuilder(
-        builder: (context, constraints) {
-          final isWide = constraints.maxWidth > 500;
-          final content = ColoredBox(
-            color: TaniSewaColors.surface,
-            child: SafeArea(
-              child: Column(
-                children: [
-                  ?widget.header,
-                  if (_liveBannerText != null)
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: TaniSewaSpacing.pageMargin,
-                        vertical: 8,
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return Scaffold( // Kembalikan struktur halaman Scaffold
+      backgroundColor: TaniSewaColors.surfaceDim, // Eksekusi pernyataan/properti program
+      body: LayoutBuilder( // Eksekusi pernyataan/properti program
+        builder: (context, constraints) { // Eksekusi pernyataan/properti program
+          final isWide = constraints.maxWidth > 500; // Inisialisasi nilai isWide
+          final content = ColoredBox( // Inisialisasi nilai content
+            color: TaniSewaColors.surface, // Pengaturan warna elemen
+            child: SafeArea( // Widget anak di dalam pembungkus ini
+              child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+                children: [ // Daftar widget anak di dalam tata letak ini
+                  ?widget.header, // Eksekusi pernyataan/properti program
+                  if (_liveBannerText != null) // Pengecekan kondisi percabangan
+                    Container( // Wadah pembungkus dengan padding, warna latar, atau border
+                      width: double.infinity, // Pengaturan ukuran lebar/tinggi elemen
+                      padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+                        horizontal: TaniSewaSpacing.pageMargin, // Eksekusi pernyataan/properti program
+                        vertical: 8, // Eksekusi pernyataan/properti program
                       ),
-                      color: TaniSewaColors.tertiaryContainer,
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.notifications_active_rounded,
-                            size: 18,
-                            color: TaniSewaColors.onTertiaryContainer,
+                      color: TaniSewaColors.tertiaryContainer, // Pengaturan warna elemen
+                      child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                        children: [ // Daftar widget anak di dalam tata letak ini
+                          Icon( // Tampilkan ikon Material di layar
+                            Icons.notifications_active_rounded, // Eksekusi pernyataan/properti program
+                            size: 18, // Eksekusi pernyataan/properti program
+                            color: TaniSewaColors.onTertiaryContainer, // Pengaturan warna elemen
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              _liveBannerText!,
-                              style: TaniSewaTextStyles.labelSm.copyWith(
-                                color: TaniSewaColors.onTertiaryContainer,
+                          const SizedBox(width: 8), // Inisialisasi nilai variabel
+                          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                            child: Text( // Tampilkan widget teks di layar
+                              _liveBannerText!, // Eksekusi pernyataan/properti program
+                              style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                                color: TaniSewaColors.onTertiaryContainer, // Pengaturan warna elemen
                               ),
                             ),
                           ),
-                          InkWell(
-                            onTap: () => setState(() => _liveBannerText = null),
-                            child: Icon(
-                              Icons.close_rounded,
-                              size: 16,
-                              color: TaniSewaColors.onTertiaryContainer,
+                          InkWell( // Eksekusi pernyataan/properti program
+                            onTap: () => setState(() => _liveBannerText = null), // Perbarui state lokal dan gambar ulang tampilan layar
+                            child: Icon( // Tampilkan ikon Material di layar
+                              Icons.close_rounded, // Eksekusi pernyataan/properti program
+                              size: 16, // Eksekusi pernyataan/properti program
+                              color: TaniSewaColors.onTertiaryContainer, // Pengaturan warna elemen
                             ),
                           ),
                         ],
                       ),
                     ),
-                  Expanded(
-                    child: widget.centerVertically
-                        ? Center(
-                            child: SingleChildScrollView(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: TaniSewaSpacing.pageMargin,
-                                vertical: TaniSewaSpacing.gutterXl,
+                  Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                    child: widget.centerVertically // Widget anak di dalam pembungkus ini
+                        ? Center( // Eksekusi pernyataan/properti program
+                            child: SingleChildScrollView( // Widget anak di dalam pembungkus ini
+                              padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+                                horizontal: TaniSewaSpacing.pageMargin, // Eksekusi pernyataan/properti program
+                                vertical: TaniSewaSpacing.gutterXl, // Eksekusi pernyataan/properti program
                               ),
-                              child: widget.body,
+                              child: widget.body, // Widget anak di dalam pembungkus ini
                             ),
                           )
-                        : widget.body,
+                        : widget.body, // Eksekusi pernyataan/properti program
                   ),
-                  ?widget.bottomBar,
+                  ?widget.bottomBar, // Eksekusi pernyataan/properti program
                 ],
               ),
             ),
           );
 
-          if (!isWide) return content;
+          if (!isWide) return content; // Pengecekan kondisi percabangan
 
-          return Center(
-            child: Container(
-              constraints: const BoxConstraints(maxWidth: 430),
-              decoration: BoxDecoration(
-                color: TaniSewaColors.surface,
-                border: Border.symmetric(
-                  vertical: BorderSide(color: TaniSewaColors.outlineVariant),
+          return Center( // Kembalikan hasil widget/nilai dari fungsi ini
+            child: Container( // Wadah pembungkus dengan padding, warna latar, atau border
+              constraints: const BoxConstraints(maxWidth: 430), // Eksekusi pernyataan/properti program
+              decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+                color: TaniSewaColors.surface, // Pengaturan warna elemen
+                border: Border.symmetric( // Garis tepi pembungkus
+                  vertical: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 24,
-                    offset: const Offset(0, 4),
+                boxShadow: [ // Eksekusi pernyataan/properti program
+                  BoxShadow( // Eksekusi pernyataan/properti program
+                    color: Colors.black.withValues(alpha: 0.06), // Pengaturan warna elemen
+                    blurRadius: 24, // Eksekusi pernyataan/properti program
+                    offset: const Offset(0, 4), // Eksekusi pernyataan/properti program
                   ),
                 ],
               ),
-              child: content,
+              child: content, // Widget anak di dalam pembungkus ini
             ),
           );
         },
@@ -152,76 +152,76 @@ class _TaniSewaMobileShellState extends State<TaniSewaMobileShell> {
 }
 
 /// Brand logo matching the Stitch leaf vector + `TaniSewa` display title.
-class TaniSewaBrandLogo extends StatelessWidget {
-  const TaniSewaBrandLogo({super.key});
+class TaniSewaBrandLogo extends StatelessWidget { // Definisi class TaniSewaBrandLogo
+  const TaniSewaBrandLogo({super.key}); // Inisialisasi nilai variabel
 
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: BoxDecoration(
-            color: TaniSewaColors.primary,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: TaniSewaColors.primary.withValues(alpha: 0.18),
-                blurRadius: 6,
-                offset: const Offset(0, 2),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return Row( // Kembalikan hasil widget/nilai dari fungsi ini
+      mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
+      children: [ // Daftar widget anak di dalam tata letak ini
+        Container( // Wadah pembungkus dengan padding, warna latar, atau border
+          width: 44, // Pengaturan ukuran lebar/tinggi elemen
+          height: 44, // Pengaturan ukuran lebar/tinggi elemen
+          decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+            color: TaniSewaColors.primary, // Pengaturan warna elemen
+            borderRadius: BorderRadius.circular(12), // Pembulatan sudut kotak
+            boxShadow: [ // Eksekusi pernyataan/properti program
+              BoxShadow( // Eksekusi pernyataan/properti program
+                color: TaniSewaColors.primary.withValues(alpha: 0.18), // Pengaturan warna elemen
+                blurRadius: 6, // Eksekusi pernyataan/properti program
+                offset: const Offset(0, 2), // Eksekusi pernyataan/properti program
               ),
             ],
           ),
-          alignment: Alignment.center,
-          child: CustomPaint(
-            size: const Size(24, 24),
-            painter: _LeafLogoPainter(),
+          alignment: Alignment.center, // Eksekusi pernyataan/properti program
+          child: CustomPaint( // Widget anak di dalam pembungkus ini
+            size: const Size(24, 24), // Eksekusi pernyataan/properti program
+            painter: _LeafLogoPainter(), // Eksekusi pernyataan/properti program
           ),
         ),
-        const SizedBox(width: TaniSewaSpacing.gutterSm),
-        Text(
-          'TaniSewa',
-          style: TaniSewaTextStyles.displayLgMobile,
+        const SizedBox(width: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+        Text( // Tampilkan widget teks di layar
+          'TaniSewa', // Eksekusi pernyataan/properti program
+          style: TaniSewaTextStyles.displayLgMobile, // Pengaturan gaya huruf, ukuran, dan warna teks
         ),
       ],
     );
   }
 }
 
-class _LeafLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = TaniSewaColors.onPrimary
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.0
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
+class _LeafLogoPainter extends CustomPainter { // Definisi class _LeafLogoPainter
+  @override // Menimpa (override) method bawaan class induk
+  void paint(Canvas canvas, Size size) { // Eksekusi pernyataan/properti program
+    final paint = Paint() // Inisialisasi nilai paint
+      ..color = TaniSewaColors.onPrimary // Eksekusi pernyataan/properti program
+      ..style = PaintingStyle.stroke // Eksekusi pernyataan/properti program
+      ..strokeWidth = 2.0 // Eksekusi pernyataan/properti program
+      ..strokeCap = StrokeCap.round // Eksekusi pernyataan/properti program
+      ..strokeJoin = StrokeJoin.round; // Eksekusi pernyataan/properti program
 
-    final sx = size.width / 24.0;
-    final sy = size.height / 24.0;
+    final sx = size.width / 24.0; // Inisialisasi nilai sx
+    final sy = size.height / 24.0; // Inisialisasi nilai sy
 
-    final leaf = Path()
-      ..moveTo(11 * sx, 20 * sy)
-      ..cubicTo(6.5 * sx, 20 * sy, 4 * sx, 16.5 * sy, 4 * sx, 12.5 * sy)
-      ..cubicTo(4 * sx, 8.8 * sy, 6.5 * sx, 6.7 * sy, 9.8 * sx, 6.1 * sy)
-      ..cubicTo(15.5 * sx, 5 * sy, 17 * sx, 4.48 * sy, 19 * sx, 2 * sy)
-      ..cubicTo(20 * sx, 4 * sy, 21 * sx, 6.18 * sy, 21 * sx, 10 * sy)
-      ..cubicTo(21 * sx, 15.5 * sy, 16.22 * sx, 20 * sy, 11 * sx, 20 * sy);
+    final leaf = Path() // Inisialisasi nilai leaf
+      ..moveTo(11 * sx, 20 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(6.5 * sx, 20 * sy, 4 * sx, 16.5 * sy, 4 * sx, 12.5 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(4 * sx, 8.8 * sy, 6.5 * sx, 6.7 * sy, 9.8 * sx, 6.1 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(15.5 * sx, 5 * sy, 17 * sx, 4.48 * sy, 19 * sx, 2 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(20 * sx, 4 * sy, 21 * sx, 6.18 * sy, 21 * sx, 10 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(21 * sx, 15.5 * sy, 16.22 * sx, 20 * sy, 11 * sx, 20 * sy); // Eksekusi pernyataan/properti program
 
-    final stem = Path()
-      ..moveTo(2 * sx, 21 * sy)
-      ..cubicTo(2 * sx, 18 * sy, 3.85 * sx, 15.64 * sy, 7.08 * sx, 15 * sy)
-      ..cubicTo(9.5 * sx, 14.52 * sy, 12 * sx, 13 * sy, 13 * sx, 12 * sy);
+    final stem = Path() // Inisialisasi nilai stem
+      ..moveTo(2 * sx, 21 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(2 * sx, 18 * sy, 3.85 * sx, 15.64 * sy, 7.08 * sx, 15 * sy) // Eksekusi pernyataan/properti program
+      ..cubicTo(9.5 * sx, 14.52 * sy, 12 * sx, 13 * sy, 13 * sx, 12 * sy); // Eksekusi pernyataan/properti program
 
-    canvas.drawPath(leaf, paint);
-    canvas.drawPath(stem, paint);
+    canvas.drawPath(leaf, paint); // Eksekusi pernyataan/properti program
+    canvas.drawPath(stem, paint); // Eksekusi pernyataan/properti program
   }
 
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  @override // Menimpa (override) method bawaan class induk
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false; // Eksekusi pernyataan/properti program
 }
 
 /// CORS-proof, memory-cached real photo renderer.
@@ -229,280 +229,280 @@ class _LeafLogoPainter extends CustomPainter {
 /// - Fetches dynamic XAMPP uploads (`uploads/bukti_bayar/...`, `uploads/kondisi/...`, `uploads/master/alat_...`)
 ///   via `media.php` bytes into an in-memory cache so real-time 2.5s polling never flickers.
 /// - Uses real category photograph fallback if a custom product was saved without an image.
-class TaniSewaSmartImage extends StatefulWidget {
-  final String source;
-  final String? fallbackCategory;
-  final double? width;
-  final double? height;
-  final double borderRadius;
-  final BoxFit fit;
-  final bool showBorder;
+class TaniSewaSmartImage extends StatefulWidget { // Definisi class TaniSewaSmartImage
+  final String source; // Inisialisasi nilai variabel
+  final String? fallbackCategory; // Inisialisasi nilai variabel
+  final double? width; // Inisialisasi nilai variabel
+  final double? height; // Inisialisasi nilai variabel
+  final double borderRadius; // Inisialisasi nilai variabel
+  final BoxFit fit; // Inisialisasi nilai variabel
+  final bool showBorder; // Inisialisasi nilai variabel
 
-  const TaniSewaSmartImage({
-    super.key,
-    required this.source,
-    this.fallbackCategory,
-    this.width,
-    this.height,
-    this.borderRadius = 0,
-    this.fit = BoxFit.cover,
-    this.showBorder = false,
+  const TaniSewaSmartImage({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.source, // Parameter properti yang diterima oleh class ini
+    this.fallbackCategory, // Parameter properti yang diterima oleh class ini
+    this.width, // Parameter properti yang diterima oleh class ini
+    this.height, // Parameter properti yang diterima oleh class ini
+    this.borderRadius = 0, // Parameter properti yang diterima oleh class ini
+    this.fit = BoxFit.cover, // Parameter properti yang diterima oleh class ini
+    this.showBorder = false, // Parameter properti yang diterima oleh class ini
   });
 
-  static final Map<String, Uint8List> _byteCache = {};
+  static final Map<String, Uint8List> _byteCache = {}; // Eksekusi pernyataan/properti program
 
-  static String categoryFallbackAsset(String? category) {
-    final lower = (category ?? '').toLowerCase();
-    if (lower.contains('irigasi')) return TaniSewaAssets.pompaAir;
-    if (lower.contains('panen')) return TaniSewaAssets.perontokPadi;
-    if (lower.contains('perawatan')) return TaniSewaAssets.sprayer;
-    return TaniSewaAssets.traktor;
+  static String categoryFallbackAsset(String? category) { // Eksekusi pernyataan/properti program
+    final lower = (category ?? '').toLowerCase(); // Inisialisasi nilai lower
+    if (lower.contains('irigasi')) return TaniSewaAssets.pompaAir; // Pengecekan kondisi percabangan
+    if (lower.contains('panen')) return TaniSewaAssets.perontokPadi; // Pengecekan kondisi percabangan
+    if (lower.contains('perawatan')) return TaniSewaAssets.sprayer; // Pengecekan kondisi percabangan
+    return TaniSewaAssets.traktor; // Kembalikan hasil widget/nilai dari fungsi ini
   }
 
-  @override
-  State<TaniSewaSmartImage> createState() => _TaniSewaSmartImageState();
+  @override // Menimpa (override) method bawaan class induk
+  State<TaniSewaSmartImage> createState() => _TaniSewaSmartImageState(); // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
 }
 
-class _TaniSewaSmartImageState extends State<TaniSewaSmartImage> {
-  Uint8List? _networkBytes;
-  bool _loadingNetwork = false;
-  String? _loadedUrl;
+class _TaniSewaSmartImageState extends State<TaniSewaSmartImage> { // Definisi class _TaniSewaSmartImageState
+  Uint8List? _networkBytes; // Eksekusi pernyataan/properti program
+  bool _loadingNetwork = false; // Eksekusi pernyataan/properti program
+  String? _loadedUrl; // Eksekusi pernyataan/properti program
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _ensureLoaded();
+  @override // Menimpa (override) method bawaan class induk
+  void didChangeDependencies() { // Eksekusi pernyataan/properti program
+    super.didChangeDependencies(); // Eksekusi pernyataan/properti program
+    _ensureLoaded(); // Eksekusi pernyataan/properti program
   }
 
-  @override
-  void didUpdateWidget(covariant TaniSewaSmartImage oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.source != widget.source) {
-      _ensureLoaded();
+  @override // Menimpa (override) method bawaan class induk
+  void didUpdateWidget(covariant TaniSewaSmartImage oldWidget) { // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
+    super.didUpdateWidget(oldWidget); // Eksekusi pernyataan/properti program
+    if (oldWidget.source != widget.source) { // Pengecekan kondisi percabangan
+      _ensureLoaded(); // Eksekusi pernyataan/properti program
     }
   }
 
-  Uint8List? _decodeDataUri(String uri) {
-    final comma = uri.indexOf(',');
-    if (comma < 0) return null;
-    try {
-      return base64Decode(uri.substring(comma + 1));
-    } catch (_) {
-      return null;
+  Uint8List? _decodeDataUri(String uri) { // Eksekusi pernyataan/properti program
+    final comma = uri.indexOf(','); // Inisialisasi nilai comma
+    if (comma < 0) return null; // Pengecekan kondisi percabangan
+    try { // Blok eksekusi yang dijaga agar error bisa ditangani
+      return base64Decode(uri.substring(comma + 1)); // Kembalikan hasil widget/nilai dari fungsi ini
+    } catch (_) { // Tangani error jika proses di dalam try gagal
+      return null; // Kembalikan hasil widget/nilai dari fungsi ini
     }
   }
 
-  void _ensureLoaded() {
-    final raw = widget.source.trim();
-    if (raw.isEmpty ||
-        raw.startsWith('data:image') ||
-        raw.startsWith('assets/') ||
-        TaniSewaAssets.matchBundledAsset(raw) != null) {
-      return;
+  void _ensureLoaded() { // Eksekusi pernyataan/properti program
+    final raw = widget.source.trim(); // Inisialisasi nilai raw
+    if (raw.isEmpty || // Pengecekan kondisi percabangan
+        raw.startsWith('data:image') || // Eksekusi pernyataan/properti program
+        raw.startsWith('assets/') || // Eksekusi pernyataan/properti program
+        TaniSewaAssets.matchBundledAsset(raw) != null) { // Eksekusi pernyataan/properti program
+      return; // Eksekusi pernyataan/properti program
     }
 
-    final scope = context.dependOnInheritedWidgetOfExactType<TaniSewaScope>();
-    final TaniSewaApiClient? api = scope?.notifier?.api;
-    final resolvedUrl = api != null ? api.resolveMediaUrl(raw) : raw;
-    if (resolvedUrl.isEmpty || !resolvedUrl.startsWith('http')) return;
+    final scope = context.dependOnInheritedWidgetOfExactType<TaniSewaScope>(); // Inisialisasi nilai scope
+    final TaniSewaApiClient? api = scope?.notifier?.api; // Inisialisasi nilai api
+    final resolvedUrl = api != null ? api.resolveMediaUrl(raw) : raw; // Inisialisasi nilai resolvedUrl
+    if (resolvedUrl.isEmpty || !resolvedUrl.startsWith('http')) return; // Pengecekan kondisi percabangan
 
-    final cached = TaniSewaSmartImage._byteCache[resolvedUrl];
-    if (cached != null) {
-      if (_networkBytes != cached || _loadedUrl != resolvedUrl) {
-        setState(() {
-          _networkBytes = cached;
-          _loadedUrl = resolvedUrl;
-          _loadingNetwork = false;
+    final cached = TaniSewaSmartImage._byteCache[resolvedUrl]; // Inisialisasi nilai cached
+    if (cached != null) { // Pengecekan kondisi percabangan
+      if (_networkBytes != cached || _loadedUrl != resolvedUrl) { // Pengecekan kondisi percabangan
+        setState(() { // Perbarui state lokal dan gambar ulang tampilan layar
+          _networkBytes = cached; // Eksekusi pernyataan/properti program
+          _loadedUrl = resolvedUrl; // Eksekusi pernyataan/properti program
+          _loadingNetwork = false; // Eksekusi pernyataan/properti program
         });
       }
-      return;
+      return; // Eksekusi pernyataan/properti program
     }
 
-    if (_loadingNetwork && _loadedUrl == resolvedUrl) return;
-    _loadedUrl = resolvedUrl;
-    _loadingNetwork = true;
+    if (_loadingNetwork && _loadedUrl == resolvedUrl) return; // Pengecekan kondisi percabangan
+    _loadedUrl = resolvedUrl; // Eksekusi pernyataan/properti program
+    _loadingNetwork = true; // Eksekusi pernyataan/properti program
 
-    final client = api ?? TaniSewaApiClient();
-    client.fetchImageBytes(resolvedUrl).then((bytes) {
-      if (!mounted || _loadedUrl != resolvedUrl) return;
-      if (bytes != null && bytes.isNotEmpty) {
-        TaniSewaSmartImage._byteCache[resolvedUrl] = bytes;
+    final client = api ?? TaniSewaApiClient(); // Inisialisasi nilai client
+    client.fetchImageBytes(resolvedUrl).then((bytes) { // Eksekusi pernyataan/properti program
+      if (!mounted || _loadedUrl != resolvedUrl) return; // Pengecekan kondisi percabangan
+      if (bytes != null && bytes.isNotEmpty) { // Pengecekan kondisi percabangan
+        TaniSewaSmartImage._byteCache[resolvedUrl] = bytes; // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
       }
-      setState(() {
-        _networkBytes = bytes;
-        _loadingNetwork = false;
+      setState(() { // Perbarui state lokal dan gambar ulang tampilan layar
+        _networkBytes = bytes; // Eksekusi pernyataan/properti program
+        _loadingNetwork = false; // Eksekusi pernyataan/properti program
       });
     });
   }
 
-  Widget _buildRealFallback() {
-    final fallbackAsset =
-        TaniSewaSmartImage.categoryFallbackAsset(widget.fallbackCategory);
-    return Image.asset(
-      fallbackAsset,
-      width: widget.width,
-      height: widget.height,
-      fit: widget.fit,
-      gaplessPlayback: true,
+  Widget _buildRealFallback() { // Fungsi pembangun komponen UI
+    final fallbackAsset = // Inisialisasi nilai fallbackAsset
+        TaniSewaSmartImage.categoryFallbackAsset(widget.fallbackCategory); // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
+    return Image.asset( // Kembalikan hasil widget/nilai dari fungsi ini
+      fallbackAsset, // Eksekusi pernyataan/properti program
+      width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+      height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+      fit: widget.fit, // Eksekusi pernyataan/properti program
+      gaplessPlayback: true, // Eksekusi pernyataan/properti program
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final raw = widget.source.trim();
-    final matchedBundled = TaniSewaAssets.matchBundledAsset(raw);
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final raw = widget.source.trim(); // Inisialisasi nilai raw
+    final matchedBundled = TaniSewaAssets.matchBundledAsset(raw); // Inisialisasi nilai matchedBundled
 
-    Widget img;
-    if (matchedBundled != null) {
-      img = Image.asset(
-        matchedBundled,
-        width: widget.width,
-        height: widget.height,
-        fit: widget.fit,
-        gaplessPlayback: true,
-        errorBuilder: (_, _, _) => _buildRealFallback(),
+    Widget img; // Fungsi pembangun komponen UI
+    if (matchedBundled != null) { // Pengecekan kondisi percabangan
+      img = Image.asset( // Eksekusi pernyataan/properti program
+        matchedBundled, // Eksekusi pernyataan/properti program
+        width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+        height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+        fit: widget.fit, // Eksekusi pernyataan/properti program
+        gaplessPlayback: true, // Eksekusi pernyataan/properti program
+        errorBuilder: (_, _, _) => _buildRealFallback(), // Eksekusi pernyataan/properti program
       );
-    } else if (raw.startsWith('assets/')) {
-      img = Image.asset(
-        raw,
-        width: widget.width,
-        height: widget.height,
-        fit: widget.fit,
-        gaplessPlayback: true,
-        errorBuilder: (_, _, _) => _buildRealFallback(),
+    } else if (raw.startsWith('assets/')) { // Pengecekan kondisi percabangan
+      img = Image.asset( // Eksekusi pernyataan/properti program
+        raw, // Eksekusi pernyataan/properti program
+        width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+        height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+        fit: widget.fit, // Eksekusi pernyataan/properti program
+        gaplessPlayback: true, // Eksekusi pernyataan/properti program
+        errorBuilder: (_, _, _) => _buildRealFallback(), // Eksekusi pernyataan/properti program
       );
-    } else if (raw.startsWith('data:image')) {
-      final bytes = _decodeDataUri(raw);
-      img = bytes != null
-          ? Image.memory(
-              bytes,
-              width: widget.width,
-              height: widget.height,
-              fit: widget.fit,
-              gaplessPlayback: true,
-              errorBuilder: (_, _, _) => _buildRealFallback(),
+    } else if (raw.startsWith('data:image')) { // Pengecekan kondisi percabangan
+      final bytes = _decodeDataUri(raw); // Inisialisasi nilai bytes
+      img = bytes != null // Eksekusi pernyataan/properti program
+          ? Image.memory( // Eksekusi pernyataan/properti program
+              bytes, // Eksekusi pernyataan/properti program
+              width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+              height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+              fit: widget.fit, // Eksekusi pernyataan/properti program
+              gaplessPlayback: true, // Eksekusi pernyataan/properti program
+              errorBuilder: (_, _, _) => _buildRealFallback(), // Eksekusi pernyataan/properti program
             )
-          : _buildRealFallback();
-    } else if (_networkBytes != null) {
-      img = Image.memory(
-        _networkBytes!,
-        width: widget.width,
-        height: widget.height,
-        fit: widget.fit,
-        gaplessPlayback: true,
-        errorBuilder: (_, _, _) => _buildRealFallback(),
+          : _buildRealFallback(); // Eksekusi pernyataan/properti program
+    } else if (_networkBytes != null) { // Pengecekan kondisi percabangan
+      img = Image.memory( // Eksekusi pernyataan/properti program
+        _networkBytes!, // Eksekusi pernyataan/properti program
+        width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+        height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+        fit: widget.fit, // Eksekusi pernyataan/properti program
+        gaplessPlayback: true, // Eksekusi pernyataan/properti program
+        errorBuilder: (_, _, _) => _buildRealFallback(), // Eksekusi pernyataan/properti program
       );
-    } else if (_loadingNetwork) {
-      img = Container(
-        width: widget.width,
-        height: widget.height,
-        color: TaniSewaColors.surfaceContainerLow,
-        alignment: Alignment.center,
-        child: SizedBox(
-          width: 20,
-          height: 20,
-          child: CircularProgressIndicator(
-            strokeWidth: 2,
-            color: TaniSewaColors.primary,
+    } else if (_loadingNetwork) { // Pengecekan kondisi percabangan
+      img = Container( // Wadah pembungkus dengan padding, warna latar, atau border
+        width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+        height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+        color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
+        alignment: Alignment.center, // Eksekusi pernyataan/properti program
+        child: SizedBox( // Beri jarak/ukuran spasi tetap antar elemen
+          width: 20, // Pengaturan ukuran lebar/tinggi elemen
+          height: 20, // Pengaturan ukuran lebar/tinggi elemen
+          child: CircularProgressIndicator( // Widget anak di dalam pembungkus ini
+            strokeWidth: 2, // Eksekusi pernyataan/properti program
+            color: TaniSewaColors.primary, // Pengaturan warna elemen
           ),
         ),
       );
-    } else {
-      img = _buildRealFallback();
+    } else { // Cabang alternatif jika kondisi di atas tidak terpenuhi
+      img = _buildRealFallback(); // Eksekusi pernyataan/properti program
     }
 
-    Widget clipped = ClipRRect(
-      borderRadius: BorderRadius.circular(widget.borderRadius),
-      child: img,
+    Widget clipped = ClipRRect( // Fungsi pembangun komponen UI
+      borderRadius: BorderRadius.circular(widget.borderRadius), // Pembulatan sudut kotak
+      child: img, // Widget anak di dalam pembungkus ini
     );
 
-    if (widget.showBorder) {
-      clipped = Container(
-        width: widget.width,
-        height: widget.height,
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(widget.borderRadius),
-          border: Border.all(color: TaniSewaColors.outlineVariant),
+    if (widget.showBorder) { // Pengecekan kondisi percabangan
+      clipped = Container( // Wadah pembungkus dengan padding, warna latar, atau border
+        width: widget.width, // Pengaturan ukuran lebar/tinggi elemen
+        height: widget.height, // Pengaturan ukuran lebar/tinggi elemen
+        decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+          borderRadius: BorderRadius.circular(widget.borderRadius), // Pembulatan sudut kotak
+          border: Border.all(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(
-            widget.borderRadius > 1 ? widget.borderRadius - 1 : 0,
+        child: ClipRRect( // Widget anak di dalam pembungkus ini
+          borderRadius: BorderRadius.circular( // Pembulatan sudut kotak
+            widget.borderRadius > 1 ? widget.borderRadius - 1 : 0, // Eksekusi pernyataan/properti program
           ),
-          child: img,
+          child: img, // Widget anak di dalam pembungkus ini
         ),
       );
     }
 
-    return clipped;
+    return clipped; // Kembalikan hasil widget/nilai dari fungsi ini
   }
 }
 
-class TaniSewaCircleIconButton extends StatelessWidget {
-  final IconData icon;
-  final VoidCallback onTap;
-  final String tooltip;
-  final Color? iconColor;
-  final int badgeCount;
+class TaniSewaCircleIconButton extends StatelessWidget { // Definisi class TaniSewaCircleIconButton
+  final IconData icon; // Inisialisasi nilai variabel
+  final VoidCallback onTap; // Inisialisasi nilai variabel
+  final String tooltip; // Inisialisasi nilai variabel
+  final Color? iconColor; // Inisialisasi nilai variabel
+  final int badgeCount; // Inisialisasi nilai variabel
 
-  const TaniSewaCircleIconButton({
-    super.key,
-    required this.icon,
-    required this.onTap,
-    required this.tooltip,
-    this.iconColor,
-    this.badgeCount = 0,
+  const TaniSewaCircleIconButton({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.icon, // Parameter properti yang diterima oleh class ini
+    required this.onTap, // Parameter properti yang diterima oleh class ini
+    required this.tooltip, // Parameter properti yang diterima oleh class ini
+    this.iconColor, // Parameter properti yang diterima oleh class ini
+    this.badgeCount = 0, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final effectiveColor = iconColor ?? TaniSewaColors.onSurface;
-    final button = Tooltip(
-      message: tooltip,
-      child: Material(
-        color: TaniSewaColors.surfaceContainerLow,
-        shape: const CircleBorder(),
-        child: InkWell(
-          customBorder: const CircleBorder(),
-          onTap: onTap,
-          child: SizedBox(
-            width: 40,
-            height: 40,
-            child: Icon(icon, size: 20, color: effectiveColor),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final effectiveColor = iconColor ?? TaniSewaColors.onSurface; // Inisialisasi nilai effectiveColor
+    final button = Tooltip( // Inisialisasi nilai button
+      message: tooltip, // Eksekusi pernyataan/properti program
+      child: Material( // Widget anak di dalam pembungkus ini
+        color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
+        shape: const CircleBorder(), // Eksekusi pernyataan/properti program
+        child: InkWell( // Widget anak di dalam pembungkus ini
+          customBorder: const CircleBorder(), // Eksekusi pernyataan/properti program
+          onTap: onTap, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+          child: SizedBox( // Beri jarak/ukuran spasi tetap antar elemen
+            width: 40, // Pengaturan ukuran lebar/tinggi elemen
+            height: 40, // Pengaturan ukuran lebar/tinggi elemen
+            child: Icon(icon, size: 20, color: effectiveColor), // Tampilkan ikon Material di layar
           ),
         ),
       ),
     );
 
-    if (badgeCount <= 0) return button;
+    if (badgeCount <= 0) return button; // Pengecekan kondisi percabangan
 
-    final badgeText = badgeCount > 99 ? '99+' : '$badgeCount';
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        button,
-        Positioned(
-          top: -2,
-          right: -2,
-          child: IgnorePointer(
-            child: Container(
-              constraints: const BoxConstraints(minWidth: 18, minHeight: 18),
-              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-              decoration: BoxDecoration(
-                color: TaniSewaColors.error,
-                borderRadius: BorderRadius.circular(TaniSewaRadius.full),
-                border: Border.all(
-                  color: TaniSewaColors.surfaceContainerLowest,
-                  width: 1.5,
+    final badgeText = badgeCount > 99 ? '99+' : '$badgeCount'; // Inisialisasi nilai badgeText
+    return Stack( // Kembalikan hasil widget/nilai dari fungsi ini
+      clipBehavior: Clip.none, // Eksekusi pernyataan/properti program
+      children: [ // Daftar widget anak di dalam tata letak ini
+        button, // Eksekusi pernyataan/properti program
+        Positioned( // Eksekusi pernyataan/properti program
+          top: -2, // Eksekusi pernyataan/properti program
+          right: -2, // Eksekusi pernyataan/properti program
+          child: IgnorePointer( // Widget anak di dalam pembungkus ini
+            child: Container( // Wadah pembungkus dengan padding, warna latar, atau border
+              constraints: const BoxConstraints(minWidth: 18, minHeight: 18), // Eksekusi pernyataan/properti program
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1), // Pengaturan jarak isi di dalam elemen
+              decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+                color: TaniSewaColors.error, // Pengaturan warna elemen
+                borderRadius: BorderRadius.circular(TaniSewaRadius.full), // Pembulatan sudut kotak
+                border: Border.all( // Garis tepi pembungkus
+                  color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+                  width: 1.5, // Pengaturan ukuran lebar/tinggi elemen
                 ),
               ),
-              alignment: Alignment.center,
-              child: Text(
-                badgeText,
-                style: TaniSewaTextStyles.labelSm.copyWith(
-                  fontSize: 10,
-                  height: 1.1,
-                  color: TaniSewaColors.onError,
-                  fontFeatures: TaniSewaTextStyles.tabular,
+              alignment: Alignment.center, // Eksekusi pernyataan/properti program
+              child: Text( // Tampilkan widget teks di layar
+                badgeText, // Eksekusi pernyataan/properti program
+                style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                  fontSize: 10, // Eksekusi pernyataan/properti program
+                  height: 1.1, // Pengaturan ukuran lebar/tinggi elemen
+                  color: TaniSewaColors.onError, // Pengaturan warna elemen
+                  fontFeatures: TaniSewaTextStyles.tabular, // Eksekusi pernyataan/properti program
                 ),
               ),
             ),
@@ -515,118 +515,118 @@ class TaniSewaCircleIconButton extends StatelessWidget {
 
 /// Topbar Chat button with live unreplied incoming message counter badge (`1`, `2`, ...).
 /// Automatically hides the numeric badge once the user replies to the incoming chat!
-class TaniSewaChatIconButton extends StatelessWidget {
-  final String? tooltip;
-  final Object? routeArguments;
+class TaniSewaChatIconButton extends StatelessWidget { // Definisi class TaniSewaChatIconButton
+  final String? tooltip; // Inisialisasi nilai variabel
+  final Object? routeArguments; // Inisialisasi nilai variabel
 
-  const TaniSewaChatIconButton({
-    super.key,
-    this.tooltip,
-    this.routeArguments,
+  const TaniSewaChatIconButton({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    this.tooltip, // Parameter properti yang diterima oleh class ini
+    this.routeArguments, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final state = TaniSewaScope.of(context);
-    final unreplied = state.unrepliedChatCount;
-    final defaultTip = state.currentUser?.role == UserRole.admin
-        ? 'Chat Konsultasi Penyewa'
-        : 'Chat Admin';
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final state = TaniSewaScope.of(context); // Ambil akses state global TaniSewaState
+    final unreplied = state.unrepliedChatCount; // Inisialisasi nilai unreplied
+    final defaultTip = state.currentUser?.role == UserRole.admin // Inisialisasi nilai defaultTip
+        ? 'Chat Konsultasi Penyewa' // Eksekusi pernyataan/properti program
+        : 'Chat Admin'; // Eksekusi pernyataan/properti program
 
-    return TaniSewaCircleIconButton(
-      icon: unreplied > 0 ? Icons.mark_chat_unread_rounded : Icons.chat_outlined,
-      tooltip: unreplied > 0
-          ? '${tooltip ?? defaultTip} ($unreplied belum dibalas)'
-          : (tooltip ?? defaultTip),
-      iconColor: TaniSewaColors.primary,
-      badgeCount: unreplied,
-      onTap: () => Navigator.pushNamed(
-        context,
-        TaniSewaRoutes.chat,
-        arguments: routeArguments,
+    return TaniSewaCircleIconButton( // Kembalikan hasil widget/nilai dari fungsi ini
+      icon: unreplied > 0 ? Icons.mark_chat_unread_rounded : Icons.chat_outlined, // Ikon pendukung pada komponen
+      tooltip: unreplied > 0 // Eksekusi pernyataan/properti program
+          ? '${tooltip ?? defaultTip} ($unreplied belum dibalas)' // Eksekusi pernyataan/properti program
+          : (tooltip ?? defaultTip), // Eksekusi pernyataan/properti program
+      iconColor: TaniSewaColors.primary, // Eksekusi pernyataan/properti program
+      badgeCount: unreplied, // Eksekusi pernyataan/properti program
+      onTap: () => Navigator.pushNamed( // Navigasi berpindah ke halaman tujuan
+        context, // Eksekusi pernyataan/properti program
+        TaniSewaRoutes.chat, // Eksekusi pernyataan/properti program
+        arguments: routeArguments, // Eksekusi pernyataan/properti program
       ),
     );
   }
 }
 
-class TaniSewaProfileIconButton extends StatelessWidget {
-  const TaniSewaProfileIconButton({super.key});
+class TaniSewaProfileIconButton extends StatelessWidget { // Definisi class TaniSewaProfileIconButton
+  const TaniSewaProfileIconButton({super.key}); // Inisialisasi nilai variabel
 
-  @override
-  Widget build(BuildContext context) {
-    return TaniSewaCircleIconButton(
-      icon: Icons.person_outline_rounded,
-      tooltip: 'Profil & Pengaturan',
-      onTap: () => Navigator.pushNamed(context, TaniSewaRoutes.profil),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return TaniSewaCircleIconButton( // Kembalikan hasil widget/nilai dari fungsi ini
+      icon: Icons.person_outline_rounded, // Ikon pendukung pada komponen
+      tooltip: 'Profil & Pengaturan', // Eksekusi pernyataan/properti program
+      onTap: () => Navigator.pushNamed(context, TaniSewaRoutes.profil), // Navigasi berpindah ke halaman tujuan
     );
   }
 }
 
-class TaniSewaTopBar extends StatelessWidget {
-  final String title;
-  final String? subtitle;
-  final Color? subtitleColor;
-  final bool monoSubtitle;
-  final VoidCallback? onBack;
-  final List<Widget> actions;
+class TaniSewaTopBar extends StatelessWidget { // Definisi class TaniSewaTopBar
+  final String title; // Inisialisasi nilai variabel
+  final String? subtitle; // Inisialisasi nilai variabel
+  final Color? subtitleColor; // Inisialisasi nilai variabel
+  final bool monoSubtitle; // Inisialisasi nilai variabel
+  final VoidCallback? onBack; // Inisialisasi nilai variabel
+  final List<Widget> actions; // Inisialisasi nilai variabel
 
-  const TaniSewaTopBar({
-    super.key,
-    required this.title,
-    this.subtitle,
-    this.subtitleColor,
-    this.monoSubtitle = false,
-    this.onBack,
-    this.actions = const [],
+  const TaniSewaTopBar({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.title, // Parameter properti yang diterima oleh class ini
+    this.subtitle, // Parameter properti yang diterima oleh class ini
+    this.subtitleColor, // Parameter properti yang diterima oleh class ini
+    this.monoSubtitle = false, // Parameter properti yang diterima oleh class ini
+    this.onBack, // Parameter properti yang diterima oleh class ini
+    this.actions = const [], // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: TaniSewaSpacing.pageMargin,
-        vertical: TaniSewaSpacing.gutterMd,
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return Container( // Kembalikan hasil widget/nilai dari fungsi ini
+      padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+        horizontal: TaniSewaSpacing.pageMargin, // Eksekusi pernyataan/properti program
+        vertical: TaniSewaSpacing.gutterMd, // Eksekusi pernyataan/properti program
       ),
-      decoration: BoxDecoration(
-        color: TaniSewaColors.surfaceContainerLowest,
-        border: Border(
-          bottom: BorderSide(color: TaniSewaColors.outlineVariant),
+      decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+        color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+        border: Border( // Garis tepi pembungkus
+          bottom: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
         ),
       ),
-      child: Row(
-        children: [
-          if (onBack != null) ...[
-            TaniSewaCircleIconButton(
-              icon: Icons.arrow_back_rounded,
-              tooltip: 'Kembali',
-              onTap: onBack!,
+      child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+        children: [ // Daftar widget anak di dalam tata letak ini
+          if (onBack != null) ...[ // Pengecekan kondisi percabangan
+            TaniSewaCircleIconButton( // Eksekusi pernyataan/properti program
+              icon: Icons.arrow_back_rounded, // Ikon pendukung pada komponen
+              tooltip: 'Kembali', // Eksekusi pernyataan/properti program
+              onTap: onBack!, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
-            const SizedBox(width: TaniSewaSpacing.gutterSm),
+            const SizedBox(width: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
           ],
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(title, style: TaniSewaTextStyles.titleLg),
-                if (subtitle != null)
-                  Text(
-                    subtitle!,
-                    style: (monoSubtitle
-                            ? TaniSewaTextStyles.monoMd
-                            : TaniSewaTextStyles.labelSm.copyWith(
-                                fontWeight: FontWeight.w500,
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+              crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
+              mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
+              children: [ // Daftar widget anak di dalam tata letak ini
+                Text(title, style: TaniSewaTextStyles.titleLg), // Tampilkan widget teks di layar
+                if (subtitle != null) // Pengecekan kondisi percabangan
+                  Text( // Tampilkan widget teks di layar
+                    subtitle!, // Eksekusi pernyataan/properti program
+                    style: (monoSubtitle // Pengaturan gaya huruf, ukuran, dan warna teks
+                            ? TaniSewaTextStyles.monoMd // Eksekusi pernyataan/properti program
+                            : TaniSewaTextStyles.labelSm.copyWith( // Eksekusi pernyataan/properti program
+                                fontWeight: FontWeight.w500, // Eksekusi pernyataan/properti program
                               ))
-                        .copyWith(
-                      color: subtitleColor ?? TaniSewaColors.onSurfaceVariant,
+                        .copyWith( // Eksekusi pernyataan/properti program
+                      color: subtitleColor ?? TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
                     ),
                   ),
               ],
             ),
           ),
-          for (int i = 0; i < actions.length; i++) ...[
-            if (i > 0) const SizedBox(width: TaniSewaSpacing.gutterXs),
-            actions[i],
+          for (int i = 0; i < actions.length; i++) ...[ // Perulangan untuk memproses setiap item dalam daftar
+            if (i > 0) const SizedBox(width: TaniSewaSpacing.gutterXs), // Pengecekan kondisi percabangan
+            actions[i], // Eksekusi pernyataan/properti program
           ],
         ],
       ),
@@ -634,236 +634,236 @@ class TaniSewaTopBar extends StatelessWidget {
   }
 }
 
-enum BadgeTone { warning, active, success, error, neutral }
+enum BadgeTone { warning, active, success, error, neutral } // Definisi enum pilihan BadgeTone
 
-class TaniSewaBadge extends StatelessWidget {
-  final String label;
-  final BadgeTone tone;
+class TaniSewaBadge extends StatelessWidget { // Definisi class TaniSewaBadge
+  final String label; // Inisialisasi nilai variabel
+  final BadgeTone tone; // Inisialisasi nilai variabel
 
-  const TaniSewaBadge({
-    super.key,
-    required this.label,
-    required this.tone,
+  const TaniSewaBadge({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.label, // Parameter properti yang diterima oleh class ini
+    required this.tone, // Parameter properti yang diterima oleh class ini
   });
 
-  factory TaniSewaBadge.forTxStatus(TxStatus status) {
-    switch (status) {
-      case TxStatus.belumBayar:
-        return const TaniSewaBadge(
-          label: 'Belum Bayar',
-          tone: BadgeTone.warning,
+  factory TaniSewaBadge.forTxStatus(TxStatus status) { // Label badge status berwarna
+    switch (status) { // Percabangan nilai menggunakan switch
+      case TxStatus.belumBayar: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge( // Kembalikan hasil widget/nilai dari fungsi ini
+          label: 'Belum Bayar', // Teks label yang ditampilkan pada komponen
+          tone: BadgeTone.warning, // Eksekusi pernyataan/properti program
         );
-      case TxStatus.menungguVerifikasi:
-        return const TaniSewaBadge(
-          label: 'Menunggu Verifikasi',
-          tone: BadgeTone.warning,
+      case TxStatus.menungguVerifikasi: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge( // Kembalikan hasil widget/nilai dari fungsi ini
+          label: 'Menunggu Verifikasi', // Teks label yang ditampilkan pada komponen
+          tone: BadgeTone.warning, // Eksekusi pernyataan/properti program
         );
-      case TxStatus.dipesan:
-        return const TaniSewaBadge(label: 'dipesan', tone: BadgeTone.warning);
-      case TxStatus.disewa:
-        return const TaniSewaBadge(label: 'disewa', tone: BadgeTone.active);
-      case TxStatus.menungguDenda:
-        return const TaniSewaBadge(
-          label: 'Menunggu Bayar Denda',
-          tone: BadgeTone.error,
+      case TxStatus.dipesan: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge(label: 'dipesan', tone: BadgeTone.warning); // Kembalikan hasil widget/nilai dari fungsi ini
+      case TxStatus.disewa: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge(label: 'disewa', tone: BadgeTone.active); // Kembalikan hasil widget/nilai dari fungsi ini
+      case TxStatus.menungguDenda: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge( // Kembalikan hasil widget/nilai dari fungsi ini
+          label: 'Menunggu Bayar Denda', // Teks label yang ditampilkan pada komponen
+          tone: BadgeTone.error, // Eksekusi pernyataan/properti program
         );
-      case TxStatus.verifikasiDenda:
-        return const TaniSewaBadge(
-          label: 'Verifikasi Denda',
-          tone: BadgeTone.warning,
+      case TxStatus.verifikasiDenda: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge( // Kembalikan hasil widget/nilai dari fungsi ini
+          label: 'Verifikasi Denda', // Teks label yang ditampilkan pada komponen
+          tone: BadgeTone.warning, // Eksekusi pernyataan/properti program
         );
-      case TxStatus.dikembalikan:
-        return const TaniSewaBadge(
-          label: 'dikembalikan',
-          tone: BadgeTone.success,
+      case TxStatus.dikembalikan: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge( // Kembalikan hasil widget/nilai dari fungsi ini
+          label: 'dikembalikan', // Teks label yang ditampilkan pada komponen
+          tone: BadgeTone.success, // Eksekusi pernyataan/properti program
         );
-      case TxStatus.ditolak:
-        return const TaniSewaBadge(label: 'Ditolak', tone: BadgeTone.error);
-      case TxStatus.dibatalkan:
-        return const TaniSewaBadge(
-          label: 'Dibatalkan',
-          tone: BadgeTone.neutral,
+      case TxStatus.ditolak: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge(label: 'Ditolak', tone: BadgeTone.error); // Kembalikan hasil widget/nilai dari fungsi ini
+      case TxStatus.dibatalkan: // Kasus nilai yang diperiksa pada switch
+        return const TaniSewaBadge( // Kembalikan hasil widget/nilai dari fungsi ini
+          label: 'Dibatalkan', // Teks label yang ditampilkan pada komponen
+          tone: BadgeTone.neutral, // Eksekusi pernyataan/properti program
         );
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    Color bg;
-    Color fg;
-    switch (tone) {
-      case BadgeTone.warning:
-        bg = TaniSewaColors.warningContainer;
-        fg = TaniSewaColors.onWarningContainer;
-      case BadgeTone.active:
-        bg = TaniSewaColors.tertiaryContainer;
-        fg = TaniSewaColors.onTertiaryContainer;
-      case BadgeTone.success:
-        bg = TaniSewaColors.successContainer;
-        fg = TaniSewaColors.onSuccessContainer;
-      case BadgeTone.error:
-        bg = TaniSewaColors.errorContainer;
-        fg = TaniSewaColors.onErrorContainer;
-      case BadgeTone.neutral:
-        bg = TaniSewaColors.surfaceContainerLow;
-        fg = TaniSewaColors.onSurfaceVariant;
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    Color bg; // Eksekusi pernyataan/properti program
+    Color fg; // Eksekusi pernyataan/properti program
+    switch (tone) { // Percabangan nilai menggunakan switch
+      case BadgeTone.warning: // Kasus nilai yang diperiksa pada switch
+        bg = TaniSewaColors.warningContainer; // Eksekusi pernyataan/properti program
+        fg = TaniSewaColors.onWarningContainer; // Eksekusi pernyataan/properti program
+      case BadgeTone.active: // Kasus nilai yang diperiksa pada switch
+        bg = TaniSewaColors.tertiaryContainer; // Eksekusi pernyataan/properti program
+        fg = TaniSewaColors.onTertiaryContainer; // Eksekusi pernyataan/properti program
+      case BadgeTone.success: // Kasus nilai yang diperiksa pada switch
+        bg = TaniSewaColors.successContainer; // Eksekusi pernyataan/properti program
+        fg = TaniSewaColors.onSuccessContainer; // Eksekusi pernyataan/properti program
+      case BadgeTone.error: // Kasus nilai yang diperiksa pada switch
+        bg = TaniSewaColors.errorContainer; // Eksekusi pernyataan/properti program
+        fg = TaniSewaColors.onErrorContainer; // Eksekusi pernyataan/properti program
+      case BadgeTone.neutral: // Kasus nilai yang diperiksa pada switch
+        bg = TaniSewaColors.surfaceContainerLow; // Eksekusi pernyataan/properti program
+        fg = TaniSewaColors.onSurfaceVariant; // Eksekusi pernyataan/properti program
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: TaniSewaSpacing.gutterSm,
-        vertical: TaniSewaSpacing.gutterXs,
+    return Container( // Kembalikan hasil widget/nilai dari fungsi ini
+      padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+        horizontal: TaniSewaSpacing.gutterSm, // Eksekusi pernyataan/properti program
+        vertical: TaniSewaSpacing.gutterXs, // Eksekusi pernyataan/properti program
       ),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(TaniSewaRadius.full),
+      decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+        color: bg, // Pengaturan warna elemen
+        borderRadius: BorderRadius.circular(TaniSewaRadius.full), // Pembulatan sudut kotak
       ),
-      child: Text(
-        label,
-        style: TaniSewaTextStyles.labelSm.copyWith(
-          color: fg,
-          fontFeatures: TaniSewaTextStyles.tabular,
+      child: Text( // Tampilkan widget teks di layar
+        label, // Eksekusi pernyataan/properti program
+        style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+          color: fg, // Pengaturan warna elemen
+          fontFeatures: TaniSewaTextStyles.tabular, // Eksekusi pernyataan/properti program
         ),
       ),
     );
   }
 }
 
-class TaniSewaStatusStepper extends StatelessWidget {
-  final TxStatus status;
+class TaniSewaStatusStepper extends StatelessWidget { // Definisi class TaniSewaStatusStepper
+  final TxStatus status; // Inisialisasi nilai variabel
 
-  const TaniSewaStatusStepper({super.key, required this.status});
+  const TaniSewaStatusStepper({super.key, required this.status}); // Inisialisasi nilai variabel
 
-  int get _stageIndex {
-    switch (status) {
-      case TxStatus.belumBayar:
-      case TxStatus.menungguVerifikasi:
-      case TxStatus.ditolak:
-      case TxStatus.dibatalkan:
-        return -1;
-      case TxStatus.dipesan:
-        return 0;
-      case TxStatus.disewa:
-      case TxStatus.menungguDenda:
-      case TxStatus.verifikasiDenda:
-        return 1;
-      case TxStatus.dikembalikan:
-        return 2;
+  int get _stageIndex { // Eksekusi pernyataan/properti program
+    switch (status) { // Percabangan nilai menggunakan switch
+      case TxStatus.belumBayar: // Kasus nilai yang diperiksa pada switch
+      case TxStatus.menungguVerifikasi: // Kasus nilai yang diperiksa pada switch
+      case TxStatus.ditolak: // Kasus nilai yang diperiksa pada switch
+      case TxStatus.dibatalkan: // Kasus nilai yang diperiksa pada switch
+        return -1; // Kembalikan hasil widget/nilai dari fungsi ini
+      case TxStatus.dipesan: // Kasus nilai yang diperiksa pada switch
+        return 0; // Kembalikan hasil widget/nilai dari fungsi ini
+      case TxStatus.disewa: // Kasus nilai yang diperiksa pada switch
+      case TxStatus.menungguDenda: // Kasus nilai yang diperiksa pada switch
+      case TxStatus.verifikasiDenda: // Kasus nilai yang diperiksa pada switch
+        return 1; // Kembalikan hasil widget/nilai dari fungsi ini
+      case TxStatus.dikembalikan: // Kasus nilai yang diperiksa pada switch
+        return 2; // Kembalikan hasil widget/nilai dari fungsi ini
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(TaniSewaSpacing.gutterSm),
-      decoration: BoxDecoration(
-        color: TaniSewaColors.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(TaniSewaRadius.def),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return Container( // Kembalikan hasil widget/nilai dari fungsi ini
+      padding: const EdgeInsets.all(TaniSewaSpacing.gutterSm), // Pengaturan jarak isi di dalam elemen
+      decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+        color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
+        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
       ),
-      child: Row(
-        children: [
-          Expanded(child: _buildStep(0, 'dipesan')),
-          Expanded(child: _buildStep(1, 'disewa')),
-          Expanded(child: _buildStep(2, 'dikembalikan')),
+      child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+        children: [ // Daftar widget anak di dalam tata letak ini
+          Expanded(child: _buildStep(0, 'dipesan')), // Perluas widget anak mengisi sisa ruang yang tersedia
+          Expanded(child: _buildStep(1, 'disewa')), // Perluas widget anak mengisi sisa ruang yang tersedia
+          Expanded(child: _buildStep(2, 'dikembalikan')), // Perluas widget anak mengisi sisa ruang yang tersedia
         ],
       ),
     );
   }
 
-  Widget _buildStep(int index, String label) {
-    final currentIdx = _stageIndex;
-    final bool isCompleted =
-        currentIdx >= 0 && (index < currentIdx || status == TxStatus.dikembalikan);
-    final bool isCurrent =
-        currentIdx >= 0 && index == currentIdx && status != TxStatus.dikembalikan;
+  Widget _buildStep(int index, String label) { // Fungsi pembangun komponen UI
+    final currentIdx = _stageIndex; // Inisialisasi nilai currentIdx
+    final bool isCompleted = // Inisialisasi nilai isCompleted
+        currentIdx >= 0 && (index < currentIdx || status == TxStatus.dikembalikan); // Eksekusi pernyataan/properti program
+    final bool isCurrent = // Inisialisasi nilai isCurrent
+        currentIdx >= 0 && index == currentIdx && status != TxStatus.dikembalikan; // Eksekusi pernyataan/properti program
 
-    IconData icon;
-    Color iconColor;
-    Color textColor;
+    IconData icon; // Eksekusi pernyataan/properti program
+    Color iconColor; // Eksekusi pernyataan/properti program
+    Color textColor; // Eksekusi pernyataan/properti program
 
-    if (isCompleted) {
-      icon = Icons.check_circle_rounded;
-      iconColor = TaniSewaColors.success;
-      textColor = TaniSewaColors.onSurface;
-    } else if (isCurrent) {
-      icon = Icons.radio_button_checked_rounded;
-      iconColor = TaniSewaColors.tertiary;
-      textColor = TaniSewaColors.tertiary;
-    } else {
-      icon = Icons.radio_button_unchecked_rounded;
-      iconColor = TaniSewaColors.onSurfaceVariant;
-      textColor = TaniSewaColors.onSurfaceVariant;
+    if (isCompleted) { // Pengecekan kondisi percabangan
+      icon = Icons.check_circle_rounded; // Eksekusi pernyataan/properti program
+      iconColor = TaniSewaColors.success; // Eksekusi pernyataan/properti program
+      textColor = TaniSewaColors.onSurface; // Eksekusi pernyataan/properti program
+    } else if (isCurrent) { // Pengecekan kondisi percabangan
+      icon = Icons.radio_button_checked_rounded; // Eksekusi pernyataan/properti program
+      iconColor = TaniSewaColors.tertiary; // Eksekusi pernyataan/properti program
+      textColor = TaniSewaColors.tertiary; // Eksekusi pernyataan/properti program
+    } else { // Cabang alternatif jika kondisi di atas tidak terpenuhi
+      icon = Icons.radio_button_unchecked_rounded; // Eksekusi pernyataan/properti program
+      iconColor = TaniSewaColors.onSurfaceVariant; // Eksekusi pernyataan/properti program
+      textColor = TaniSewaColors.onSurfaceVariant; // Eksekusi pernyataan/properti program
     }
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Icon(icon, size: 18, color: iconColor),
-        const SizedBox(height: TaniSewaSpacing.gutterXs),
-        Text(
-          label,
-          textAlign: TextAlign.center,
-          style: TaniSewaTextStyles.labelSm.copyWith(color: textColor),
+    return Column( // Kembalikan hasil widget/nilai dari fungsi ini
+      mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
+      children: [ // Daftar widget anak di dalam tata letak ini
+        Icon(icon, size: 18, color: iconColor), // Tampilkan ikon Material di layar
+        const SizedBox(height: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+        Text( // Tampilkan widget teks di layar
+          label, // Eksekusi pernyataan/properti program
+          textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
+          style: TaniSewaTextStyles.labelSm.copyWith(color: textColor), // Pengaturan gaya huruf, ukuran, dan warna teks
         ),
       ],
     );
   }
 }
 
-class TaniSewaPenyewaBottomNav extends StatelessWidget {
-  final int currentIndex;
-  final int cartCount;
-  final ValueChanged<int> onSelect;
+class TaniSewaPenyewaBottomNav extends StatelessWidget { // Definisi class TaniSewaPenyewaBottomNav
+  final int currentIndex; // Inisialisasi nilai variabel
+  final int cartCount; // Inisialisasi nilai variabel
+  final ValueChanged<int> onSelect; // Inisialisasi nilai variabel
 
-  const TaniSewaPenyewaBottomNav({
-    super.key,
-    required this.currentIndex,
-    required this.cartCount,
-    required this.onSelect,
+  const TaniSewaPenyewaBottomNav({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.currentIndex, // Parameter properti yang diterima oleh class ini
+    required this.cartCount, // Parameter properti yang diterima oleh class ini
+    required this.onSelect, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(TaniSewaSpacing.gutterSm),
-      decoration: BoxDecoration(
-        color: TaniSewaColors.surfaceContainerLowest,
-        border: Border(
-          top: BorderSide(color: TaniSewaColors.outlineVariant),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return Container( // Kembalikan hasil widget/nilai dari fungsi ini
+      padding: const EdgeInsets.all(TaniSewaSpacing.gutterSm), // Pengaturan jarak isi di dalam elemen
+      decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+        color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+        border: Border( // Garis tepi pembungkus
+          top: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
         ),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _NavTile(
-              icon: currentIndex == 0
-                  ? Icons.storefront_rounded
-                  : Icons.storefront_outlined,
-              label: 'Katalog',
-              selected: currentIndex == 0,
-              onTap: () => onSelect(0),
+      child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+        children: [ // Daftar widget anak di dalam tata letak ini
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: _NavTile( // Widget anak di dalam pembungkus ini
+              icon: currentIndex == 0 // Ikon pendukung pada komponen
+                  ? Icons.storefront_rounded // Eksekusi pernyataan/properti program
+                  : Icons.storefront_outlined, // Eksekusi pernyataan/properti program
+              label: 'Katalog', // Teks label yang ditampilkan pada komponen
+              selected: currentIndex == 0, // Eksekusi pernyataan/properti program
+              onTap: () => onSelect(0), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
           ),
-          const SizedBox(width: TaniSewaSpacing.gutterXs),
-          Expanded(
-            child: _NavTile(
-              icon: currentIndex == 1
-                  ? Icons.shopping_cart_rounded
-                  : Icons.shopping_cart_outlined,
-              label: 'Sewa ($cartCount)',
-              selected: currentIndex == 1,
-              onTap: () => onSelect(1),
+          const SizedBox(width: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: _NavTile( // Widget anak di dalam pembungkus ini
+              icon: currentIndex == 1 // Ikon pendukung pada komponen
+                  ? Icons.shopping_cart_rounded // Eksekusi pernyataan/properti program
+                  : Icons.shopping_cart_outlined, // Eksekusi pernyataan/properti program
+              label: 'Sewa ($cartCount)', // Teks label yang ditampilkan pada komponen
+              selected: currentIndex == 1, // Eksekusi pernyataan/properti program
+              onTap: () => onSelect(1), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
           ),
-          const SizedBox(width: TaniSewaSpacing.gutterXs),
-          Expanded(
-            child: _NavTile(
-              icon: currentIndex == 2
-                  ? Icons.receipt_long_rounded
-                  : Icons.receipt_long_outlined,
-              label: 'Riwayat',
-              selected: currentIndex == 2,
-              onTap: () => onSelect(2),
+          const SizedBox(width: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: _NavTile( // Widget anak di dalam pembungkus ini
+              icon: currentIndex == 2 // Ikon pendukung pada komponen
+                  ? Icons.receipt_long_rounded // Eksekusi pernyataan/properti program
+                  : Icons.receipt_long_outlined, // Eksekusi pernyataan/properti program
+              label: 'Riwayat', // Teks label yang ditampilkan pada komponen
+              selected: currentIndex == 2, // Eksekusi pernyataan/properti program
+              onTap: () => onSelect(2), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
           ),
         ],
@@ -872,62 +872,62 @@ class TaniSewaPenyewaBottomNav extends StatelessWidget {
   }
 }
 
-class TaniSewaAdminBottomNav extends StatelessWidget {
-  final int currentIndex;
-  final int badgeCount;
-  final ValueChanged<int> onSelect;
+class TaniSewaAdminBottomNav extends StatelessWidget { // Definisi class TaniSewaAdminBottomNav
+  final int currentIndex; // Inisialisasi nilai variabel
+  final int badgeCount; // Inisialisasi nilai variabel
+  final ValueChanged<int> onSelect; // Inisialisasi nilai variabel
 
-  const TaniSewaAdminBottomNav({
-    super.key,
-    required this.currentIndex,
-    this.badgeCount = 0,
-    required this.onSelect,
+  const TaniSewaAdminBottomNav({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.currentIndex, // Parameter properti yang diterima oleh class ini
+    this.badgeCount = 0, // Parameter properti yang diterima oleh class ini
+    required this.onSelect, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final verifLabel =
-        badgeCount > 0 ? 'Verifikasi ($badgeCount)' : 'Verifikasi';
-    return Container(
-      padding: const EdgeInsets.all(TaniSewaSpacing.gutterSm),
-      decoration: BoxDecoration(
-        color: TaniSewaColors.surfaceContainerLowest,
-        border: Border(
-          top: BorderSide(color: TaniSewaColors.outlineVariant),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final verifLabel = // Inisialisasi nilai verifLabel
+        badgeCount > 0 ? 'Verifikasi ($badgeCount)' : 'Verifikasi'; // Eksekusi pernyataan/properti program
+    return Container( // Kembalikan hasil widget/nilai dari fungsi ini
+      padding: const EdgeInsets.all(TaniSewaSpacing.gutterSm), // Pengaturan jarak isi di dalam elemen
+      decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+        color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+        border: Border( // Garis tepi pembungkus
+          top: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
         ),
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: _NavTile(
-              icon: currentIndex == 0
-                  ? Icons.dashboard_rounded
-                  : Icons.dashboard_outlined,
-              label: 'Ringkasan',
-              selected: currentIndex == 0,
-              onTap: () => onSelect(0),
+      child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+        children: [ // Daftar widget anak di dalam tata letak ini
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: _NavTile( // Widget anak di dalam pembungkus ini
+              icon: currentIndex == 0 // Ikon pendukung pada komponen
+                  ? Icons.dashboard_rounded // Eksekusi pernyataan/properti program
+                  : Icons.dashboard_outlined, // Eksekusi pernyataan/properti program
+              label: 'Ringkasan', // Teks label yang ditampilkan pada komponen
+              selected: currentIndex == 0, // Eksekusi pernyataan/properti program
+              onTap: () => onSelect(0), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
           ),
-          const SizedBox(width: TaniSewaSpacing.gutterXs),
-          Expanded(
-            child: _NavTile(
-              icon: currentIndex == 1
-                  ? Icons.handyman_rounded
-                  : Icons.handyman_outlined,
-              label: 'Master Data',
-              selected: currentIndex == 1,
-              onTap: () => onSelect(1),
+          const SizedBox(width: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: _NavTile( // Widget anak di dalam pembungkus ini
+              icon: currentIndex == 1 // Ikon pendukung pada komponen
+                  ? Icons.handyman_rounded // Eksekusi pernyataan/properti program
+                  : Icons.handyman_outlined, // Eksekusi pernyataan/properti program
+              label: 'Master Data', // Teks label yang ditampilkan pada komponen
+              selected: currentIndex == 1, // Eksekusi pernyataan/properti program
+              onTap: () => onSelect(1), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
           ),
-          const SizedBox(width: TaniSewaSpacing.gutterXs),
-          Expanded(
-            child: _NavTile(
-              icon: currentIndex == 2
-                  ? Icons.verified_user_rounded
-                  : Icons.verified_user_outlined,
-              label: verifLabel,
-              selected: currentIndex == 2,
-              onTap: () => onSelect(2),
+          const SizedBox(width: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+            child: _NavTile( // Widget anak di dalam pembungkus ini
+              icon: currentIndex == 2 // Ikon pendukung pada komponen
+                  ? Icons.verified_user_rounded // Eksekusi pernyataan/properti program
+                  : Icons.verified_user_outlined, // Eksekusi pernyataan/properti program
+              label: verifLabel, // Teks label yang ditampilkan pada komponen
+              selected: currentIndex == 2, // Eksekusi pernyataan/properti program
+              onTap: () => onSelect(2), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
             ),
           ),
         ],
@@ -936,42 +936,42 @@ class TaniSewaAdminBottomNav extends StatelessWidget {
   }
 }
 
-class _NavTile extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final bool selected;
-  final VoidCallback onTap;
+class _NavTile extends StatelessWidget { // Definisi class _NavTile
+  final IconData icon; // Inisialisasi nilai variabel
+  final String label; // Inisialisasi nilai variabel
+  final bool selected; // Inisialisasi nilai variabel
+  final VoidCallback onTap; // Inisialisasi nilai variabel
 
-  const _NavTile({
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
+  const _NavTile({ // Inisialisasi nilai variabel
+    required this.icon, // Parameter properti yang diterima oleh class ini
+    required this.label, // Parameter properti yang diterima oleh class ini
+    required this.selected, // Parameter properti yang diterima oleh class ini
+    required this.onTap, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final fg = selected ? TaniSewaColors.primary : TaniSewaColors.onSurfaceVariant;
-    final bg = selected ? TaniSewaColors.surfaceVariant : Colors.transparent;
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final fg = selected ? TaniSewaColors.primary : TaniSewaColors.onSurfaceVariant; // Inisialisasi nilai fg
+    final bg = selected ? TaniSewaColors.surfaceVariant : Colors.transparent; // Inisialisasi nilai bg
 
-    return Material(
-      color: bg,
-      borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 22, color: fg),
-              const SizedBox(height: TaniSewaSpacing.gutterXs),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TaniSewaTextStyles.labelSm.copyWith(color: fg),
+    return Material( // Kembalikan hasil widget/nilai dari fungsi ini
+      color: bg, // Pengaturan warna elemen
+      borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+      child: InkWell( // Widget anak di dalam pembungkus ini
+        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+        onTap: onTap, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+        child: Padding( // Beri jarak ruang di sekeliling widget anak
+          padding: const EdgeInsets.symmetric(vertical: 6), // Pengaturan jarak isi di dalam elemen
+          child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+            mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
+            children: [ // Daftar widget anak di dalam tata letak ini
+              Icon(icon, size: 22, color: fg), // Tampilkan ikon Material di layar
+              const SizedBox(height: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+              Text( // Tampilkan widget teks di layar
+                label, // Eksekusi pernyataan/properti program
+                maxLines: 1, // Eksekusi pernyataan/properti program
+                overflow: TextOverflow.ellipsis, // Eksekusi pernyataan/properti program
+                style: TaniSewaTextStyles.labelSm.copyWith(color: fg), // Pengaturan gaya huruf, ukuran, dan warna teks
               ),
             ],
           ),
@@ -981,77 +981,77 @@ class _NavTile extends StatelessWidget {
   }
 }
 
-class TaniSewaPrimaryButton extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final VoidCallback? onTap;
-  final bool expand;
-  final bool loading;
-  final EdgeInsetsGeometry padding;
-  final TextStyle? textStyle;
+class TaniSewaPrimaryButton extends StatelessWidget { // Definisi class TaniSewaPrimaryButton
+  final String label; // Inisialisasi nilai variabel
+  final IconData? icon; // Inisialisasi nilai variabel
+  final VoidCallback? onTap; // Inisialisasi nilai variabel
+  final bool expand; // Inisialisasi nilai variabel
+  final bool loading; // Inisialisasi nilai variabel
+  final EdgeInsetsGeometry padding; // Inisialisasi nilai variabel
+  final TextStyle? textStyle; // Inisialisasi nilai variabel
 
-  const TaniSewaPrimaryButton({
-    super.key,
-    required this.label,
-    this.icon,
-    this.onTap,
-    this.expand = true,
-    this.loading = false,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: TaniSewaSpacing.gutterLg,
-      vertical: 12,
+  const TaniSewaPrimaryButton({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.label, // Parameter properti yang diterima oleh class ini
+    this.icon, // Parameter properti yang diterima oleh class ini
+    this.onTap, // Parameter properti yang diterima oleh class ini
+    this.expand = true, // Parameter properti yang diterima oleh class ini
+    this.loading = false, // Parameter properti yang diterima oleh class ini
+    this.padding = const EdgeInsets.symmetric( // Parameter properti yang diterima oleh class ini
+      horizontal: TaniSewaSpacing.gutterLg, // Eksekusi pernyataan/properti program
+      vertical: 12, // Eksekusi pernyataan/properti program
     ),
-    this.textStyle,
+    this.textStyle, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final effectiveTap = loading ? null : onTap;
-    final btn = Material(
-      color: effectiveTap == null
-          ? TaniSewaColors.outlineVariant
-          : TaniSewaColors.primary,
-      borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-        onTap: effectiveTap,
-        child: Padding(
-          padding: padding,
-          child: Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (loading) ...[
-                SizedBox(
-                  width: 16,
-                  height: 16,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: TaniSewaColors.onPrimary,
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final effectiveTap = loading ? null : onTap; // Inisialisasi nilai effectiveTap
+    final btn = Material( // Inisialisasi nilai btn
+      color: effectiveTap == null // Pengaturan warna elemen
+          ? TaniSewaColors.outlineVariant // Eksekusi pernyataan/properti program
+          : TaniSewaColors.primary, // Eksekusi pernyataan/properti program
+      borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+      child: InkWell( // Widget anak di dalam pembungkus ini
+        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+        onTap: effectiveTap, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+        child: Padding( // Beri jarak ruang di sekeliling widget anak
+          padding: padding, // Pengaturan jarak isi di dalam elemen
+          child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min, // Eksekusi pernyataan/properti program
+            mainAxisAlignment: MainAxisAlignment.center, // Pengaturan perataan posisi elemen anak
+            children: [ // Daftar widget anak di dalam tata letak ini
+              if (loading) ...[ // Pengecekan kondisi percabangan
+                SizedBox( // Beri jarak/ukuran spasi tetap antar elemen
+                  width: 16, // Pengaturan ukuran lebar/tinggi elemen
+                  height: 16, // Pengaturan ukuran lebar/tinggi elemen
+                  child: CircularProgressIndicator( // Widget anak di dalam pembungkus ini
+                    strokeWidth: 2, // Eksekusi pernyataan/properti program
+                    color: TaniSewaColors.onPrimary, // Pengaturan warna elemen
                   ),
                 ),
-                const SizedBox(width: 8),
-              ] else if (icon != null) ...[
-                Icon(icon, size: 18, color: TaniSewaColors.onPrimary),
-                const SizedBox(width: 6),
+                const SizedBox(width: 8), // Inisialisasi nilai variabel
+              ] else if (icon != null) ...[ // Eksekusi pernyataan/properti program
+                Icon(icon, size: 18, color: TaniSewaColors.onPrimary), // Tampilkan ikon Material di layar
+                const SizedBox(width: 6), // Inisialisasi nilai variabel
               ],
-              if (expand)
-                Flexible(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith(
-                      color: TaniSewaColors.onPrimary,
+              if (expand) // Pengecekan kondisi percabangan
+                Flexible( // Beri ruang fleksibel agar teks/widget tidak meluber
+                  child: Text( // Tampilkan widget teks di layar
+                    label, // Eksekusi pernyataan/properti program
+                    textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
+                    overflow: TextOverflow.ellipsis, // Eksekusi pernyataan/properti program
+                    style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                      color: TaniSewaColors.onPrimary, // Pengaturan warna elemen
                     ),
                   ),
                 )
-              else
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith(
-                    color: TaniSewaColors.onPrimary,
+              else // Eksekusi pernyataan/properti program
+                Text( // Tampilkan widget teks di layar
+                  label, // Eksekusi pernyataan/properti program
+                  textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
+                  style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                    color: TaniSewaColors.onPrimary, // Pengaturan warna elemen
                   ),
                 ),
             ],
@@ -1059,151 +1059,151 @@ class TaniSewaPrimaryButton extends StatelessWidget {
         ),
       ),
     );
-    return expand ? SizedBox(width: double.infinity, child: btn) : btn;
+    return expand ? SizedBox(width: double.infinity, child: btn) : btn; // Kembalikan hasil widget/nilai dari fungsi ini
   }
 }
 
-class TaniSewaSecondaryButton extends StatelessWidget {
-  final String label;
-  final IconData? icon;
-  final IconData? trailingIcon;
-  final VoidCallback? onTap;
-  final bool expand;
-  final Color? textColor;
-  final EdgeInsetsGeometry padding;
-  final TextStyle? textStyle;
+class TaniSewaSecondaryButton extends StatelessWidget { // Definisi class TaniSewaSecondaryButton
+  final String label; // Inisialisasi nilai variabel
+  final IconData? icon; // Inisialisasi nilai variabel
+  final IconData? trailingIcon; // Inisialisasi nilai variabel
+  final VoidCallback? onTap; // Inisialisasi nilai variabel
+  final bool expand; // Inisialisasi nilai variabel
+  final Color? textColor; // Inisialisasi nilai variabel
+  final EdgeInsetsGeometry padding; // Inisialisasi nilai variabel
+  final TextStyle? textStyle; // Inisialisasi nilai variabel
 
-  const TaniSewaSecondaryButton({
-    super.key,
-    required this.label,
-    this.icon,
-    this.trailingIcon,
-    this.onTap,
-    this.expand = true,
-    this.textColor,
-    this.padding = const EdgeInsets.symmetric(
-      horizontal: TaniSewaSpacing.gutterLg,
-      vertical: 10,
+  const TaniSewaSecondaryButton({ // Inisialisasi nilai variabel
+    super.key, // Eksekusi pernyataan/properti program
+    required this.label, // Parameter properti yang diterima oleh class ini
+    this.icon, // Parameter properti yang diterima oleh class ini
+    this.trailingIcon, // Parameter properti yang diterima oleh class ini
+    this.onTap, // Parameter properti yang diterima oleh class ini
+    this.expand = true, // Parameter properti yang diterima oleh class ini
+    this.textColor, // Parameter properti yang diterima oleh class ini
+    this.padding = const EdgeInsets.symmetric( // Parameter properti yang diterima oleh class ini
+      horizontal: TaniSewaSpacing.gutterLg, // Eksekusi pernyataan/properti program
+      vertical: 10, // Eksekusi pernyataan/properti program
     ),
-    this.textStyle,
+    this.textStyle, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    final effectiveTextColor = textColor ?? TaniSewaColors.primary;
-    final btn = Material(
-      color: TaniSewaColors.surfaceContainerLow,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-        side: BorderSide(color: TaniSewaColors.outlineVariant),
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final effectiveTextColor = textColor ?? TaniSewaColors.primary; // Inisialisasi nilai effectiveTextColor
+    final btn = Material( // Inisialisasi nilai btn
+      color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
+      shape: RoundedRectangleBorder( // Eksekusi pernyataan/properti program
+        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+        side: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
       ),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-        onTap: onTap,
-        child: Padding(
-          padding: padding,
-          child: Row(
-            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (icon != null) ...[
-                Icon(icon, size: 18, color: effectiveTextColor),
-                const SizedBox(width: 6),
+      child: InkWell( // Widget anak di dalam pembungkus ini
+        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+        onTap: onTap, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+        child: Padding( // Beri jarak ruang di sekeliling widget anak
+          padding: padding, // Pengaturan jarak isi di dalam elemen
+          child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min, // Eksekusi pernyataan/properti program
+            mainAxisAlignment: MainAxisAlignment.center, // Pengaturan perataan posisi elemen anak
+            children: [ // Daftar widget anak di dalam tata letak ini
+              if (icon != null) ...[ // Pengecekan kondisi percabangan
+                Icon(icon, size: 18, color: effectiveTextColor), // Tampilkan ikon Material di layar
+                const SizedBox(width: 6), // Inisialisasi nilai variabel
               ],
-              if (expand)
-                Flexible(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                    style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith(
-                      color: effectiveTextColor,
+              if (expand) // Pengecekan kondisi percabangan
+                Flexible( // Beri ruang fleksibel agar teks/widget tidak meluber
+                  child: Text( // Tampilkan widget teks di layar
+                    label, // Eksekusi pernyataan/properti program
+                    textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
+                    overflow: TextOverflow.ellipsis, // Eksekusi pernyataan/properti program
+                    style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                      color: effectiveTextColor, // Pengaturan warna elemen
                     ),
                   ),
                 )
-              else
-                Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith(
-                    color: effectiveTextColor,
+              else // Eksekusi pernyataan/properti program
+                Text( // Tampilkan widget teks di layar
+                  label, // Eksekusi pernyataan/properti program
+                  textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
+                  style: (textStyle ?? TaniSewaTextStyles.labelLg).copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                    color: effectiveTextColor, // Pengaturan warna elemen
                   ),
                 ),
-              if (trailingIcon != null) ...[
-                const SizedBox(width: 4),
-                Icon(trailingIcon, size: 18, color: effectiveTextColor),
+              if (trailingIcon != null) ...[ // Pengecekan kondisi percabangan
+                const SizedBox(width: 4), // Inisialisasi nilai variabel
+                Icon(trailingIcon, size: 18, color: effectiveTextColor), // Tampilkan ikon Material di layar
               ],
             ],
           ),
         ),
       ),
     );
-    return expand ? SizedBox(width: double.infinity, child: btn) : btn;
+    return expand ? SizedBox(width: double.infinity, child: btn) : btn; // Kembalikan hasil widget/nilai dari fungsi ini
   }
 }
 
-Future<String> loadAssetAsBase64DataUri(String assetPath) async {
-  final byteData = await rootBundle.load(assetPath);
-  final bytes = byteData.buffer.asUint8List();
-  return 'data:image/jpeg;base64,${base64Encode(bytes)}';
+Future<String> loadAssetAsBase64DataUri(String assetPath) async { // Fungsi asynchronous yang mengembalikan Future
+  final byteData = await rootBundle.load(assetPath); // Inisialisasi nilai byteData
+  final bytes = byteData.buffer.asUint8List(); // Inisialisasi nilai bytes
+  return 'data:image/jpeg;base64,${base64Encode(bytes)}'; // Kembalikan hasil widget/nilai dari fungsi ini
 }
 
-Future<String?> pickDevicePhotoAsDataUri(
-  BuildContext context, {
-  bool preferCamera = false,
-}) async {
-  if (preferCamera) {
-    return openLiveCameraCapture(context);
+Future<String?> pickDevicePhotoAsDataUri( // Fungsi asynchronous yang mengembalikan Future
+  BuildContext context, { // Eksekusi pernyataan/properti program
+  bool preferCamera = false, // Eksekusi pernyataan/properti program
+}) async { // Eksekusi pernyataan/properti program
+  if (preferCamera) { // Pengecekan kondisi percabangan
+    return openLiveCameraCapture(context); // Kembalikan hasil widget/nilai dari fungsi ini
   }
-  return pickSystemImageDataUri(preferCamera: false);
+  return pickSystemImageDataUri(preferCamera: false); // Kembalikan hasil widget/nilai dari fungsi ini
 }
 
-Future<void> showFullImagePreviewDialog(
-  BuildContext context, {
-  required String title,
-  required String imageSource,
-  String? caption,
-}) {
-  return showDialog<void>(
-    context: context,
-    builder: (ctx) => Dialog(
-      backgroundColor: TaniSewaColors.surfaceContainerLowest,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(TaniSewaRadius.lg),
+Future<void> showFullImagePreviewDialog( // Fungsi asynchronous yang mengembalikan Future
+  BuildContext context, { // Eksekusi pernyataan/properti program
+  required String title, // Parameter properti yang diterima oleh class ini
+  required String imageSource, // Parameter properti yang diterima oleh class ini
+  String? caption, // Eksekusi pernyataan/properti program
+}) { // Eksekusi pernyataan/properti program
+  return showDialog<void>( // Tampilkan jendela pop-up dialog konfirmasi/input
+    context: context, // Eksekusi pernyataan/properti program
+    builder: (ctx) => Dialog( // Eksekusi pernyataan/properti program
+      backgroundColor: TaniSewaColors.surfaceContainerLowest, // Eksekusi pernyataan/properti program
+      shape: RoundedRectangleBorder( // Eksekusi pernyataan/properti program
+        borderRadius: BorderRadius.circular(TaniSewaRadius.lg), // Pembulatan sudut kotak
       ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 420),
-        child: Padding(
-          padding: const EdgeInsets.all(TaniSewaSpacing.gutterLg),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(title, style: TaniSewaTextStyles.titleLg),
+      child: ConstrainedBox( // Widget anak di dalam pembungkus ini
+        constraints: const BoxConstraints(maxWidth: 420), // Eksekusi pernyataan/properti program
+        child: Padding( // Beri jarak ruang di sekeliling widget anak
+          padding: const EdgeInsets.all(TaniSewaSpacing.gutterLg), // Pengaturan jarak isi di dalam elemen
+          child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+            mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
+            crossAxisAlignment: CrossAxisAlignment.stretch, // Pengaturan perataan posisi elemen anak
+            children: [ // Daftar widget anak di dalam tata letak ini
+              Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                children: [ // Daftar widget anak di dalam tata letak ini
+                  Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                    child: Text(title, style: TaniSewaTextStyles.titleLg), // Tampilkan widget teks di layar
                   ),
-                  IconButton(
-                    icon: const Icon(Icons.close_rounded),
-                    onPressed: () => Navigator.pop(ctx),
+                  IconButton( // Eksekusi pernyataan/properti program
+                    icon: const Icon(Icons.close_rounded), // Tampilkan ikon Material di layar
+                    onPressed: () => Navigator.pop(ctx), // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
                   ),
                 ],
               ),
-              const SizedBox(height: TaniSewaSpacing.gutterSm),
-              TaniSewaSmartImage(
-                source: imageSource,
-                height: 300,
-                borderRadius: TaniSewaRadius.md,
-                fit: BoxFit.contain,
-                showBorder: true,
+              const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+              TaniSewaSmartImage( // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
+                source: imageSource, // Eksekusi pernyataan/properti program
+                height: 300, // Pengaturan ukuran lebar/tinggi elemen
+                borderRadius: TaniSewaRadius.md, // Pembulatan sudut kotak
+                fit: BoxFit.contain, // Eksekusi pernyataan/properti program
+                showBorder: true, // Eksekusi pernyataan/properti program
               ),
-              if (caption != null && caption.isNotEmpty) ...[
-                const SizedBox(height: TaniSewaSpacing.gutterSm),
-                Text(
-                  caption,
-                  style: TaniSewaTextStyles.bodyMd.copyWith(
-                    color: TaniSewaColors.onSurfaceVariant,
+              if (caption != null && caption.isNotEmpty) ...[ // Pengecekan kondisi percabangan
+                const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                Text( // Tampilkan widget teks di layar
+                  caption, // Eksekusi pernyataan/properti program
+                  style: TaniSewaTextStyles.bodyMd.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                    color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
                   ),
                 ),
               ],

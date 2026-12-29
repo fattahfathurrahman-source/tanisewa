@@ -1,164 +1,164 @@
-part of 'keranjang_checkout_screens.dart';
+part of 'keranjang_checkout_screens.dart'; // Bagian dari file induknya agar bisa berbagi helper & import
 
 // ============================================================================
 // Halaman Ajukan Sewa: pilih tanggal sewa, alamat lahan & kirim pesanan.
 // ============================================================================
 
-class AjukanSewaScreen extends StatefulWidget {
-  const AjukanSewaScreen({super.key});
+class AjukanSewaScreen extends StatefulWidget { // Definisi class AjukanSewaScreen
+  const AjukanSewaScreen({super.key}); // Inisialisasi nilai variabel
 
-  @override
-  State<AjukanSewaScreen> createState() => _AjukanSewaScreenState();
+  @override // Menimpa (override) method bawaan class induk
+  State<AjukanSewaScreen> createState() => _AjukanSewaScreenState(); // Eksekusi pernyataan/properti program
 }
 
-class _AjukanSewaScreenState extends State<AjukanSewaScreen> {
-  late DateTime _tglSewa;
-  late DateTime _tglKembali;
-  final TextEditingController _phoneCtrl = TextEditingController();
-  final TextEditingController _addressCtrl = TextEditingController();
-  bool _initialized = false;
+class _AjukanSewaScreenState extends State<AjukanSewaScreen> { // Definisi class _AjukanSewaScreenState
+  late DateTime _tglSewa; // Eksekusi pernyataan/properti program
+  late DateTime _tglKembali; // Eksekusi pernyataan/properti program
+  final TextEditingController _phoneCtrl = TextEditingController(); // Inisialisasi nilai _phoneCtrl
+  final TextEditingController _addressCtrl = TextEditingController(); // Inisialisasi nilai _addressCtrl
+  bool _initialized = false; // Eksekusi pernyataan/properti program
 
-  @override
-  void initState() {
-    super.initState();
-    final now = DateTime.now();
-    _tglSewa = DateTime(now.year, now.month, now.day);
-    _tglKembali = _tglSewa.add(const Duration(days: 2));
+  @override // Menimpa (override) method bawaan class induk
+  void initState() { // Dipanggil sekali saat halaman pertama kali dibuka
+    super.initState(); // Jalankan inisialisasi bawaan State
+    final now = DateTime.now(); // Inisialisasi nilai now
+    _tglSewa = DateTime(now.year, now.month, now.day); // Eksekusi pernyataan/properti program
+    _tglKembali = _tglSewa.add(const Duration(days: 2)); // Eksekusi pernyataan/properti program
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_initialized) {
-      final user = TaniSewaScope.of(context).currentUser;
-      if (user != null) {
-        _phoneCtrl.text = user.phone;
-        _addressCtrl.text = user.address;
+  @override // Menimpa (override) method bawaan class induk
+  void didChangeDependencies() { // Eksekusi pernyataan/properti program
+    super.didChangeDependencies(); // Eksekusi pernyataan/properti program
+    if (!_initialized) { // Pengecekan kondisi percabangan
+      final user = TaniSewaScope.of(context).currentUser; // Ambil akses state global TaniSewaState
+      if (user != null) { // Pengecekan kondisi percabangan
+        _phoneCtrl.text = user.phone; // Eksekusi pernyataan/properti program
+        _addressCtrl.text = user.address; // Eksekusi pernyataan/properti program
       }
-      _initialized = true;
+      _initialized = true; // Eksekusi pernyataan/properti program
     }
   }
 
-  @override
-  void dispose() {
-    _phoneCtrl.dispose();
-    _addressCtrl.dispose();
-    super.dispose();
+  @override // Menimpa (override) method bawaan class induk
+  void dispose() { // Membersihkan controller/timer saat halaman ditutup
+    _phoneCtrl.dispose(); // Bebaskan memori controller/timer
+    _addressCtrl.dispose(); // Bebaskan memori controller/timer
+    super.dispose(); // Jalankan pembersihan bawaan State
   }
 
-  int get _durationDays {
-    final diff = _tglKembali.difference(_tglSewa).inDays;
-    return diff > 0 ? diff : 1;
+  int get _durationDays { // Eksekusi pernyataan/properti program
+    final diff = _tglKembali.difference(_tglSewa).inDays; // Inisialisasi nilai diff
+    return diff > 0 ? diff : 1; // Kembalikan hasil widget/nilai dari fungsi ini
   }
 
-  Future<void> _pickDate({required bool isStart}) async {
-    final initial = isStart ? _tglSewa : _tglKembali;
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial,
-      firstDate: DateTime(2024),
-      lastDate: DateTime(2032),
+  Future<void> _pickDate({required bool isStart}) async { // Fungsi asynchronous yang mengembalikan Future
+    final initial = isStart ? _tglSewa : _tglKembali; // Inisialisasi nilai initial
+    final picked = await showDatePicker( // Inisialisasi nilai picked
+      context: context, // Eksekusi pernyataan/properti program
+      initialDate: initial, // Eksekusi pernyataan/properti program
+      firstDate: DateTime(2024), // Eksekusi pernyataan/properti program
+      lastDate: DateTime(2032), // Eksekusi pernyataan/properti program
     );
-    if (picked == null) return;
-    setState(() {
-      if (isStart) {
-        _tglSewa = picked;
-        if (!_tglKembali.isAfter(_tglSewa)) {
-          _tglKembali = _tglSewa.add(const Duration(days: 1));
+    if (picked == null) return; // Pengecekan kondisi percabangan
+    setState(() { // Perbarui state lokal dan gambar ulang tampilan layar
+      if (isStart) { // Pengecekan kondisi percabangan
+        _tglSewa = picked; // Eksekusi pernyataan/properti program
+        if (!_tglKembali.isAfter(_tglSewa)) { // Pengecekan kondisi percabangan
+          _tglKembali = _tglSewa.add(const Duration(days: 1)); // Eksekusi pernyataan/properti program
         }
-      } else {
-        _tglKembali = picked.isAfter(_tglSewa)
-            ? picked
-            : _tglSewa.add(const Duration(days: 1));
+      } else { // Cabang alternatif jika kondisi di atas tidak terpenuhi
+        _tglKembali = picked.isAfter(_tglSewa) // Eksekusi pernyataan/properti program
+            ? picked // Eksekusi pernyataan/properti program
+            : _tglSewa.add(const Duration(days: 1)); // Eksekusi pernyataan/properti program
       }
     });
   }
 
   /// Memvalidasi form pengajuan sewa lalu menyimpan transaksi baru ke database.
-  Future<void> _submitOrder() async {
-    final state = TaniSewaScope.of(context);
+  Future<void> _submitOrder() async { // Fungsi asynchronous yang mengembalikan Future
+    final state = TaniSewaScope.of(context); // Ambil akses state global TaniSewaState
     if (state.pendingCheckoutItems.isEmpty) { // Tolak jika belum ada item yang dipilih
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Tidak ada item yang dipilih untuk disewa.')),
+      ScaffoldMessenger.of(context).showSnackBar( // Tampilkan notifikasi pesan singkat (SnackBar) di bawah layar
+        const SnackBar(content: Text('Tidak ada item yang dipilih untuk disewa.')), // Inisialisasi nilai variabel
       );
-      return;
+      return; // Eksekusi pernyataan/properti program
     }
     if (_phoneCtrl.text.trim().isEmpty || _addressCtrl.text.trim().isEmpty) { // Wajib isi nomor HP & alamat lahan
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Mohon lengkapi Nomor HP dan Alamat Lahan / Pengiriman.'),
+      ScaffoldMessenger.of(context).showSnackBar( // Tampilkan notifikasi pesan singkat (SnackBar) di bawah layar
+        const SnackBar( // Inisialisasi nilai variabel
+          content: Text('Mohon lengkapi Nomor HP dan Alamat Lahan / Pengiriman.'), // Tampilkan widget teks di layar
         ),
       );
-      return;
+      return; // Eksekusi pernyataan/properti program
     }
 
-    try {
+    try { // Blok eksekusi yang dijaga agar error bisa ditangani
       await state.submitRentalOrder( // Kirim pengajuan sewa ke server & potong stok alat
-        startDate: _tglSewa,
-        endDate: _tglKembali,
-        phone: _phoneCtrl.text,
-        address: _addressCtrl.text,
+        startDate: _tglSewa, // Eksekusi pernyataan/properti program
+        endDate: _tglKembali, // Eksekusi pernyataan/properti program
+        phone: _phoneCtrl.text, // Eksekusi pernyataan/properti program
+        address: _addressCtrl.text, // Eksekusi pernyataan/properti program
       );
-      if (!mounted) return;
+      if (!mounted) return; // Pengecekan kondisi percabangan
       Navigator.pushReplacementNamed(context, TaniSewaRoutes.pembayaran); // Lanjut ke halaman Pembayaran
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message)),
+    } on ApiException catch (e) { // Tangani error jika proses di dalam try gagal
+      if (!mounted) return; // Pengecekan kondisi percabangan
+      ScaffoldMessenger.of(context).showSnackBar( // Tampilkan notifikasi pesan singkat (SnackBar) di bawah layar
+        SnackBar(content: Text(e.message)), // Tampilkan widget teks di layar
       );
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    final state = TaniSewaScope.of(context);
-    final tenantName = state.currentUser?.name ?? 'Penyewa';
-    final items = state.pendingCheckoutItems;
-    final dailyRate = items.fold<int>(0, (acc, e) => acc + e.dailySubtotal);
-    final totalCost = dailyRate * _durationDays;
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    final state = TaniSewaScope.of(context); // Ambil akses state global TaniSewaState
+    final tenantName = state.currentUser?.name ?? 'Penyewa'; // Inisialisasi nilai tenantName
+    final items = state.pendingCheckoutItems; // Inisialisasi nilai items
+    final dailyRate = items.fold<int>(0, (acc, e) => acc + e.dailySubtotal); // Inisialisasi nilai dailyRate
+    final totalCost = dailyRate * _durationDays; // Inisialisasi nilai totalCost
 
-    return TaniSewaMobileShell(
-      header: TaniSewaTopBar(
-        title: 'Ajukan Sewa',
-        onBack: () => Navigator.pop(context),
-        actions: const [
-          TaniSewaChatIconButton(tooltip: 'Tanya Admin'),
+    return TaniSewaMobileShell( // Kembalikan kerangka tata letak utama aplikasi mobile
+      header: TaniSewaTopBar( // Header atas halaman berisi judul dan tombol aksi
+        title: 'Ajukan Sewa', // Judul utama yang ditampilkan
+        onBack: () => Navigator.pop(context), // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
+        actions: const [ // Eksekusi pernyataan/properti program
+          TaniSewaChatIconButton(tooltip: 'Tanya Admin'), // Eksekusi pernyataan/properti program
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.symmetric(
-          horizontal: TaniSewaSpacing.pageMargin,
-          vertical: TaniSewaSpacing.gutterSm,
+      body: ListView( // Daftar konten yang dapat digulir (scroll)
+        padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+          horizontal: TaniSewaSpacing.pageMargin, // Eksekusi pernyataan/properti program
+          vertical: TaniSewaSpacing.gutterSm, // Eksekusi pernyataan/properti program
         ),
-        children: [
-          Container(
-            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd),
-            decoration: BoxDecoration(
-              color: TaniSewaColors.surfaceContainerLowest,
-              borderRadius: BorderRadius.circular(TaniSewaRadius.md),
-              border: Border.all(color: TaniSewaColors.outlineVariant),
+        children: [ // Daftar widget anak di dalam tata letak ini
+          Container( // Wadah pembungkus dengan padding, warna latar, atau border
+            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd), // Pengaturan jarak isi di dalam elemen
+            decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+              color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+              borderRadius: BorderRadius.circular(TaniSewaRadius.md), // Pembulatan sudut kotak
+              border: Border.all(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Item Disewa', style: TaniSewaTextStyles.titleMd),
-                const SizedBox(height: 6),
-                for (final item in items)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 2),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            '${item.quantity}x ${item.name}',
-                            style: TaniSewaTextStyles.bodyMd,
+            child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+              crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
+              children: [ // Daftar widget anak di dalam tata letak ini
+                Text('Item Disewa', style: TaniSewaTextStyles.titleMd), // Tampilkan widget teks di layar
+                const SizedBox(height: 6), // Inisialisasi nilai variabel
+                for (final item in items) // Perulangan untuk memproses setiap item dalam daftar
+                  Padding( // Beri jarak ruang di sekeliling widget anak
+                    padding: const EdgeInsets.symmetric(vertical: 2), // Pengaturan jarak isi di dalam elemen
+                    child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                      children: [ // Daftar widget anak di dalam tata letak ini
+                        Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                          child: Text( // Tampilkan widget teks di layar
+                            '${item.quantity}x ${item.name}', // Eksekusi pernyataan/properti program
+                            style: TaniSewaTextStyles.bodyMd, // Pengaturan gaya huruf, ukuran, dan warna teks
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        Text(
-                          '${TaniSewaFormatters.rupiah(item.dailySubtotal)}/hr',
-                          style: TaniSewaTextStyles.monoMd.copyWith(
-                            color: TaniSewaColors.primary,
+                        const SizedBox(width: 8), // Inisialisasi nilai variabel
+                        Text( // Tampilkan widget teks di layar
+                          '${TaniSewaFormatters.rupiah(item.dailySubtotal)}/hr', // Format angka nominal menjadi format mata uang Rupiah
+                          style: TaniSewaTextStyles.monoMd.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                            color: TaniSewaColors.primary, // Pengaturan warna elemen
                           ),
                         ),
                       ],
@@ -167,38 +167,38 @@ class _AjukanSewaScreenState extends State<AjukanSewaScreen> {
               ],
             ),
           ),
-          const SizedBox(height: TaniSewaSpacing.gutterSm),
+          const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
 
-          Container(
-            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd),
-            decoration: BoxDecoration(
-              color: TaniSewaColors.surfaceContainerLowest,
-              borderRadius: BorderRadius.circular(TaniSewaRadius.md),
-              border: Border.all(color: TaniSewaColors.outlineVariant),
+          Container( // Wadah pembungkus dengan padding, warna latar, atau border
+            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd), // Pengaturan jarak isi di dalam elemen
+            decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+              color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+              borderRadius: BorderRadius.circular(TaniSewaRadius.md), // Pembulatan sudut kotak
+              border: Border.all(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Tanggal & Lama Pinjam',
-                  style: TaniSewaTextStyles.titleMd,
+            child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+              crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
+              children: [ // Daftar widget anak di dalam tata letak ini
+                Text( // Tampilkan widget teks di layar
+                  'Tanggal & Lama Pinjam', // Eksekusi pernyataan/properti program
+                  style: TaniSewaTextStyles.titleMd, // Pengaturan gaya huruf, ukuran, dan warna teks
                 ),
-                const SizedBox(height: TaniSewaSpacing.gutterSm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: _DateFieldBox(
-                        label: 'Tanggal Sewa',
-                        date: _tglSewa,
-                        onTap: () => _pickDate(isStart: true),
+                const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                  children: [ // Daftar widget anak di dalam tata letak ini
+                    Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                      child: _DateFieldBox( // Widget anak di dalam pembungkus ini
+                        label: 'Tanggal Sewa', // Teks label yang ditampilkan pada komponen
+                        date: _tglSewa, // Eksekusi pernyataan/properti program
+                        onTap: () => _pickDate(isStart: true), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
                       ),
                     ),
-                    const SizedBox(width: TaniSewaSpacing.gutterSm),
-                    Expanded(
-                      child: _DateFieldBox(
-                        label: 'Rencana Kembali',
-                        date: _tglKembali,
-                        onTap: () => _pickDate(isStart: false),
+                    const SizedBox(width: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                    Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                      child: _DateFieldBox( // Widget anak di dalam pembungkus ini
+                        label: 'Rencana Kembali', // Teks label yang ditampilkan pada komponen
+                        date: _tglKembali, // Eksekusi pernyataan/properti program
+                        onTap: () => _pickDate(isStart: false), // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
                       ),
                     ),
                   ],
@@ -206,114 +206,114 @@ class _AjukanSewaScreenState extends State<AjukanSewaScreen> {
               ],
             ),
           ),
-          const SizedBox(height: TaniSewaSpacing.gutterSm),
+          const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
 
-          Container(
-            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd),
-            decoration: BoxDecoration(
-              color: TaniSewaColors.surfaceContainerLowest,
-              borderRadius: BorderRadius.circular(TaniSewaRadius.md),
-              border: Border.all(color: TaniSewaColors.outlineVariant),
+          Container( // Wadah pembungkus dengan padding, warna latar, atau border
+            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd), // Pengaturan jarak isi di dalam elemen
+            decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+              color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+              borderRadius: BorderRadius.circular(TaniSewaRadius.md), // Pembulatan sudut kotak
+              border: Border.all(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Data Penyewa', style: TaniSewaTextStyles.titleMd),
-                const SizedBox(height: TaniSewaSpacing.gutterSm),
-                Text(
-                  'Nomor HP Penyewa',
-                  style: TaniSewaTextStyles.labelSm.copyWith(
-                    color: TaniSewaColors.onSurfaceVariant,
+            child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+              crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
+              children: [ // Daftar widget anak di dalam tata letak ini
+                Text('Data Penyewa', style: TaniSewaTextStyles.titleMd), // Tampilkan widget teks di layar
+                const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                Text( // Tampilkan widget teks di layar
+                  'Nomor HP Penyewa', // Eksekusi pernyataan/properti program
+                  style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                    color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
                   ),
                 ),
-                const SizedBox(height: TaniSewaSpacing.gutterXs),
-                TextField(
-                  controller: _phoneCtrl,
-                  keyboardType: TextInputType.phone,
-                  style: TaniSewaTextStyles.bodyMd.copyWith(
-                    fontFeatures: TaniSewaTextStyles.tabular,
+                const SizedBox(height: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+                TextField( // Kolom input teks yang dapat diketik pengguna
+                  controller: _phoneCtrl, // Hubungkan input dengan controller teks
+                  keyboardType: TextInputType.phone, // Eksekusi pernyataan/properti program
+                  style: TaniSewaTextStyles.bodyMd.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                    fontFeatures: TaniSewaTextStyles.tabular, // Eksekusi pernyataan/properti program
                   ),
-                  decoration: const InputDecoration(
-                    hintText: 'Contoh: 0812-3456-7890',
-                  ),
-                ),
-                const SizedBox(height: TaniSewaSpacing.gutterSm),
-                Text(
-                  'Alamat Pengiriman / Lahan',
-                  style: TaniSewaTextStyles.labelSm.copyWith(
-                    color: TaniSewaColors.onSurfaceVariant,
+                  decoration: const InputDecoration( // Pengaturan tampilan dekorasi/border
+                    hintText: 'Contoh: 0812-3456-7890', // Eksekusi pernyataan/properti program
                   ),
                 ),
-                const SizedBox(height: TaniSewaSpacing.gutterXs),
-                TextField(
-                  controller: _addressCtrl,
-                  maxLines: 2,
-                  style: TaniSewaTextStyles.bodyMd,
-                  decoration: const InputDecoration(
-                    hintText: 'Masukkan alamat lengkap atau lokasi lahan',
+                const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                Text( // Tampilkan widget teks di layar
+                  'Alamat Pengiriman / Lahan', // Eksekusi pernyataan/properti program
+                  style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                    color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
+                  ),
+                ),
+                const SizedBox(height: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+                TextField( // Kolom input teks yang dapat diketik pengguna
+                  controller: _addressCtrl, // Hubungkan input dengan controller teks
+                  maxLines: 2, // Eksekusi pernyataan/properti program
+                  style: TaniSewaTextStyles.bodyMd, // Pengaturan gaya huruf, ukuran, dan warna teks
+                  decoration: const InputDecoration( // Pengaturan tampilan dekorasi/border
+                    hintText: 'Masukkan alamat lengkap atau lokasi lahan', // Eksekusi pernyataan/properti program
                   ),
                 ),
               ],
             ),
           ),
-          const SizedBox(height: TaniSewaSpacing.gutterSm),
+          const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
 
-          Container(
-            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd),
-            decoration: BoxDecoration(
-              color: TaniSewaColors.surfaceContainerLow,
-              borderRadius: BorderRadius.circular(TaniSewaRadius.md),
-              border: Border.all(color: TaniSewaColors.outlineVariant),
+          Container( // Wadah pembungkus dengan padding, warna latar, atau border
+            padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd), // Pengaturan jarak isi di dalam elemen
+            decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+              color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
+              borderRadius: BorderRadius.circular(TaniSewaRadius.md), // Pembulatan sudut kotak
+              border: Border.all(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
             ),
-            child: Column(
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Penyewa',
-                      style: TaniSewaTextStyles.bodyMd.copyWith(
-                        color: TaniSewaColors.onSurfaceVariant,
+            child: Column( // Susun widget anak secara vertikal (atas ke bawah)
+              children: [ // Daftar widget anak di dalam tata letak ini
+                Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween, // Pengaturan perataan posisi elemen anak
+                  children: [ // Daftar widget anak di dalam tata letak ini
+                    Text( // Tampilkan widget teks di layar
+                      'Penyewa', // Eksekusi pernyataan/properti program
+                      style: TaniSewaTextStyles.bodyMd.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                        color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
                       ),
                     ),
-                    Text(tenantName, style: TaniSewaTextStyles.labelLg),
+                    Text(tenantName, style: TaniSewaTextStyles.labelLg), // Tampilkan widget teks di layar
                   ],
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Lama Pinjam',
-                      style: TaniSewaTextStyles.bodyMd.copyWith(
-                        color: TaniSewaColors.onSurfaceVariant,
+                const SizedBox(height: 4), // Inisialisasi nilai variabel
+                Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween, // Pengaturan perataan posisi elemen anak
+                  children: [ // Daftar widget anak di dalam tata letak ini
+                    Text( // Tampilkan widget teks di layar
+                      'Lama Pinjam', // Eksekusi pernyataan/properti program
+                      style: TaniSewaTextStyles.bodyMd.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                        color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
                       ),
                     ),
-                    Text(
-                      '$_durationDays Hari',
-                      style: TaniSewaTextStyles.labelLg.copyWith(
-                        fontFeatures: TaniSewaTextStyles.tabular,
+                    Text( // Tampilkan widget teks di layar
+                      '$_durationDays Hari', // Eksekusi pernyataan/properti program
+                      style: TaniSewaTextStyles.labelLg.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                        fontFeatures: TaniSewaTextStyles.tabular, // Eksekusi pernyataan/properti program
                       ),
                     ),
                   ],
                 ),
-                const SizedBox(height: TaniSewaSpacing.gutterSm),
-                const Divider(height: 1),
-                const SizedBox(height: TaniSewaSpacing.gutterSm),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        'Total Biaya',
-                        style: TaniSewaTextStyles.titleMd,
+                const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                const Divider(height: 1), // Inisialisasi nilai variabel
+                const SizedBox(height: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
+                Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                  children: [ // Daftar widget anak di dalam tata letak ini
+                    Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                      child: Text( // Tampilkan widget teks di layar
+                        'Total Biaya', // Eksekusi pernyataan/properti program
+                        style: TaniSewaTextStyles.titleMd, // Pengaturan gaya huruf, ukuran, dan warna teks
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Text(
-                      TaniSewaFormatters.rupiah(totalCost),
-                      style: TaniSewaTextStyles.titleLg.copyWith(
-                        color: TaniSewaColors.primary,
-                        fontFeatures: TaniSewaTextStyles.tabular,
+                    const SizedBox(width: 8), // Inisialisasi nilai variabel
+                    Text( // Tampilkan widget teks di layar
+                      TaniSewaFormatters.rupiah(totalCost), // Format angka nominal menjadi format mata uang Rupiah
+                      style: TaniSewaTextStyles.titleLg.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                        color: TaniSewaColors.primary, // Pengaturan warna elemen
+                        fontFeatures: TaniSewaTextStyles.tabular, // Eksekusi pernyataan/properti program
                       ),
                     ),
                   ],
@@ -323,82 +323,82 @@ class _AjukanSewaScreenState extends State<AjukanSewaScreen> {
           ),
         ],
       ),
-      bottomBar: Container(
-        padding: const EdgeInsets.symmetric(
-          horizontal: TaniSewaSpacing.pageMargin,
-          vertical: TaniSewaSpacing.gutterMd,
+      bottomBar: Container( // Wadah pembungkus dengan padding, warna latar, atau border
+        padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+          horizontal: TaniSewaSpacing.pageMargin, // Eksekusi pernyataan/properti program
+          vertical: TaniSewaSpacing.gutterMd, // Eksekusi pernyataan/properti program
         ),
-        decoration: BoxDecoration(
-          color: TaniSewaColors.surfaceContainerLowest,
-          border: Border(
-            top: BorderSide(color: TaniSewaColors.outlineVariant),
+        decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
+          color: TaniSewaColors.surfaceContainerLowest, // Pengaturan warna elemen
+          border: Border( // Garis tepi pembungkus
+            top: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
           ),
         ),
-        child: TaniSewaPrimaryButton(
-          label: 'Lanjut ke Pembayaran',
-          loading: state.isBusy,
-          onTap: _submitOrder,
+        child: TaniSewaPrimaryButton( // Tombol aksi utama berwarna primer TaniSewa
+          label: 'Lanjut ke Pembayaran', // Teks label yang ditampilkan pada komponen
+          loading: state.isBusy, // Eksekusi pernyataan/properti program
+          onTap: _submitOrder, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
         ),
       ),
     );
   }
 }
 
-class _DateFieldBox extends StatelessWidget {
-  final String label;
-  final DateTime date;
-  final VoidCallback onTap;
+class _DateFieldBox extends StatelessWidget { // Definisi class _DateFieldBox
+  final String label; // Inisialisasi nilai variabel
+  final DateTime date; // Inisialisasi nilai variabel
+  final VoidCallback onTap; // Inisialisasi nilai variabel
 
-  const _DateFieldBox({
-    required this.label,
-    required this.date,
-    required this.onTap,
+  const _DateFieldBox({ // Inisialisasi nilai variabel
+    required this.label, // Parameter properti yang diterima oleh class ini
+    required this.date, // Parameter properti yang diterima oleh class ini
+    required this.onTap, // Parameter properti yang diterima oleh class ini
   });
 
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: TaniSewaTextStyles.labelSm.copyWith(
-            color: TaniSewaColors.onSurfaceVariant,
+  @override // Menimpa (override) method bawaan class induk
+  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+    return Column( // Kembalikan hasil widget/nilai dari fungsi ini
+      crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
+      children: [ // Daftar widget anak di dalam tata letak ini
+        Text( // Tampilkan widget teks di layar
+          label, // Eksekusi pernyataan/properti program
+          style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+            color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
           ),
         ),
-        const SizedBox(height: TaniSewaSpacing.gutterXs),
-        Material(
-          color: TaniSewaColors.surfaceContainerLow,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-            side: BorderSide(color: TaniSewaColors.outlineVariant),
+        const SizedBox(height: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
+        Material( // Eksekusi pernyataan/properti program
+          color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
+          shape: RoundedRectangleBorder( // Eksekusi pernyataan/properti program
+            borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+            side: BorderSide(color: TaniSewaColors.outlineVariant), // Pengaturan warna elemen
           ),
-          child: InkWell(
-            borderRadius: BorderRadius.circular(TaniSewaRadius.def),
-            onTap: onTap,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: TaniSewaSpacing.gutterSm,
-                vertical: 10,
+          child: InkWell( // Widget anak di dalam pembungkus ini
+            borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+            onTap: onTap, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+            child: Padding( // Beri jarak ruang di sekeliling widget anak
+              padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
+                horizontal: TaniSewaSpacing.gutterSm, // Eksekusi pernyataan/properti program
+                vertical: 10, // Eksekusi pernyataan/properti program
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: Text(
-                      TaniSewaFormatters.tanggalPendek(date),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TaniSewaTextStyles.labelSm.copyWith(
-                        fontFeatures: TaniSewaTextStyles.tabular,
+              child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
+                mainAxisAlignment: MainAxisAlignment.spaceBetween, // Pengaturan perataan posisi elemen anak
+                children: [ // Daftar widget anak di dalam tata letak ini
+                  Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
+                    child: Text( // Tampilkan widget teks di layar
+                      TaniSewaFormatters.tanggalPendek(date), // Format tanggal/waktu ke format Indonesia
+                      maxLines: 1, // Eksekusi pernyataan/properti program
+                      overflow: TextOverflow.ellipsis, // Eksekusi pernyataan/properti program
+                      style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
+                        fontFeatures: TaniSewaTextStyles.tabular, // Eksekusi pernyataan/properti program
                       ),
                     ),
                   ),
-                  const SizedBox(width: 4),
-                  Icon(
-                    Icons.calendar_today_outlined,
-                    size: 15,
-                    color: TaniSewaColors.primary,
+                  const SizedBox(width: 4), // Inisialisasi nilai variabel
+                  Icon( // Tampilkan ikon Material di layar
+                    Icons.calendar_today_outlined, // Eksekusi pernyataan/properti program
+                    size: 15, // Eksekusi pernyataan/properti program
+                    color: TaniSewaColors.primary, // Pengaturan warna elemen
                   ),
                 ],
               ),

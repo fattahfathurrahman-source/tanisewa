@@ -1,20 +1,20 @@
-import 'local_storage.dart';
+import 'local_storage.dart'; // Import pustaka/modul local_storage.dart
 
-class InMemoryStorageAdapter implements LocalStorageAdapter {
-  final Map<String, String> _map = {};
+class InMemoryStorageAdapter implements LocalStorageAdapter { // Definisi class InMemoryStorageAdapter
+  final Map<String, String> _map = {}; // Inisialisasi nilai _map
 
-  @override
-  Future<String?> read(String key) async => _map[key];
+  @override // Menimpa (override) method bawaan class induk
+  Future<String?> read(String key) async => _map[key]; // Fungsi asynchronous yang mengembalikan Future
 
-  @override
-  Future<void> write(String key, String value) async {
-    _map[key] = value;
+  @override // Menimpa (override) method bawaan class induk
+  Future<void> write(String key, String value) async { // Fungsi asynchronous yang mengembalikan Future
+    _map[key] = value; // Eksekusi pernyataan/properti program
   }
 
-  @override
-  Future<void> delete(String key) async {
-    _map.remove(key);
+  @override // Menimpa (override) method bawaan class induk
+  Future<void> delete(String key) async { // Fungsi asynchronous yang mengembalikan Future
+    _map.remove(key); // Eksekusi pernyataan/properti program
   }
 }
 
-LocalStorageAdapter createPlatformStorage() => InMemoryStorageAdapter();
+LocalStorageAdapter createPlatformStorage() => InMemoryStorageAdapter(); // Eksekusi pernyataan/properti program

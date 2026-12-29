@@ -1,28 +1,28 @@
-class TaniSewaRoutes {
-  TaniSewaRoutes._();
+class TaniSewaRoutes { // Definisi class TaniSewaRoutes
+  TaniSewaRoutes._(); // Eksekusi pernyataan/properti program
 
   // Auth & Profile
-  static const String login = '/login';
-  static const String register = '/register';
-  static const String profil = '/profil';
+  static const String login = '/login'; // Eksekusi pernyataan/properti program
+  static const String register = '/register'; // Eksekusi pernyataan/properti program
+  static const String profil = '/profil'; // Eksekusi pernyataan/properti program
 
   // Penyewa
-  static const String katalog = '/katalog';
-  static const String detail = '/detail';
-  static const String keranjang = '/keranjang';
-  static const String ajukanSewa = '/ajukan-sewa';
-  static const String pembayaran = '/pembayaran';
-  static const String pembayaranSukses = '/pembayaran-sukses';
-  static const String riwayat = '/riwayat';
-  static const String riwayatDetail = '/riwayat/detail';
-  static const String chat = '/chat';
+  static const String katalog = '/katalog'; // Eksekusi pernyataan/properti program
+  static const String detail = '/detail'; // Eksekusi pernyataan/properti program
+  static const String keranjang = '/keranjang'; // Eksekusi pernyataan/properti program
+  static const String ajukanSewa = '/ajukan-sewa'; // Eksekusi pernyataan/properti program
+  static const String pembayaran = '/pembayaran'; // Eksekusi pernyataan/properti program
+  static const String pembayaranSukses = '/pembayaran-sukses'; // Eksekusi pernyataan/properti program
+  static const String riwayat = '/riwayat'; // Eksekusi pernyataan/properti program
+  static const String riwayatDetail = '/riwayat/detail'; // Eksekusi pernyataan/properti program
+  static const String chat = '/chat'; // Eksekusi pernyataan/properti program
 
   // Admin
-  static const String admin = '/admin';
-  static const String adminMaster = '/admin/master';
-  static const String adminMasterForm = '/admin/master/form';
-  static const String adminVerifikasi = '/admin/verifikasi';
-  static const String adminTransaksiDetail = '/admin/transaksi/detail';
-  static const String adminKamera = '/admin/kamera';
-  static const String adminLaporan = '/admin/laporan';
+  static const String admin = '/admin'; // Eksekusi pernyataan/properti program
+  static const String adminMaster = '/admin/master'; // Eksekusi pernyataan/properti program
+  static const String adminMasterForm = '/admin/master/form'; // Eksekusi pernyataan/properti program
+  static const String adminVerifikasi = '/admin/verifikasi'; // Eksekusi pernyataan/properti program
+  static const String adminTransaksiDetail = '/admin/transaksi/detail'; // Eksekusi pernyataan/properti program
+  static const String adminKamera = '/admin/kamera'; // Eksekusi pernyataan/properti program
+  static const String adminLaporan = '/admin/laporan'; // Eksekusi pernyataan/properti program
 }
