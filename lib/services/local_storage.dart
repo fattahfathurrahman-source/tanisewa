@@ -1,11 +1,11 @@
-import 'local_storage_stub.dart' // Import pustaka/modul local_storage_stub.dart
-    if (dart.library.io) 'local_storage_io.dart' // Pengecekan kondisi percabangan
-    if (dart.library.js_interop) 'local_storage_web.dart'; // Pengecekan kondisi percabangan
+import 'local_storage_stub.dart' // ambil modul local_storage_stub.dart
+    if (dart.library.io) 'local_storage_io.dart' // cek kondisi sebelum lanjut
+    if (dart.library.js_interop) 'local_storage_web.dart'; // cek kondisi sebelum lanjut
 
-abstract class LocalStorageAdapter { // Eksekusi pernyataan/properti program
-  Future<String?> read(String key); // Fungsi asynchronous yang mengembalikan Future
-  Future<void> write(String key, String value); // Fungsi asynchronous yang mengembalikan Future
-  Future<void> delete(String key); // Fungsi asynchronous yang mengembalikan Future
+abstract class LocalStorageAdapter { // jalankan perintah ini
+  Future<String?> read(String key); // proses yang menunggu hasil dari server atau perangkat
+  Future<void> write(String key, String value); // proses yang menunggu hasil dari server atau perangkat
+  Future<void> delete(String key); // proses yang menunggu hasil dari server atau perangkat
 }
 
-LocalStorageAdapter createLocalStorage() => createPlatformStorage(); // Eksekusi pernyataan/properti program
+LocalStorageAdapter createLocalStorage() => createPlatformStorage(); // jalankan perintah ini

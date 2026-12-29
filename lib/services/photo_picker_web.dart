@@ -1,275 +1,275 @@
-import 'dart:async'; // Import pustaka/modul dart:async
-import 'dart:js_interop'; // Import pustaka/modul dart:js_interop
-import 'dart:ui_web' as ui_web; // Import pustaka/modul dart:ui_web
+import 'dart:async'; // ambil modul dart:async
+import 'dart:js_interop'; // ambil modul dart:js_interop
+import 'dart:ui_web' as ui_web; // ambil modul dart:ui_web
 
-import 'package:flutter/material.dart'; // Import pustaka/modul package:flutter/material.dart
-import 'package:web/web.dart' as web; // Import pustaka/modul package:web/web.dart
+import 'package:flutter/material.dart'; // ambil modul material.dart
+import 'package:web/web.dart' as web; // ambil modul web.dart
 
-import '../theme/tanisewa_theme.dart'; // Import pustaka/modul ../theme/tanisewa_theme.dart
+import '../theme/tanisewa_theme.dart'; // ambil modul tanisewa_theme.dart
 
-Future<String?> pickPlatformImageDataUri({bool preferCamera = false}) async { // Fungsi asynchronous yang mengembalikan Future
-  final completer = Completer<String?>(); // Inisialisasi nilai completer
-  final input = web.HTMLInputElement() // Inisialisasi nilai input
-    ..type = 'file' // Eksekusi pernyataan/properti program
-    ..accept = 'image/*'; // Eksekusi pernyataan/properti program
-  if (preferCamera) { // Pengecekan kondisi percabangan
-    input.setAttribute('capture', 'environment'); // Eksekusi pernyataan/properti program
+Future<String?> pickPlatformImageDataUri({bool preferCamera = false}) async { // proses yang menunggu hasil dari server atau perangkat
+  final completer = Completer<String?>(); // siapkan variabel completer
+  final input = web.HTMLInputElement() // siapkan variabel input
+    ..type = 'file' // jalankan perintah ini
+    ..accept = 'image/*'; // jalankan perintah ini
+  if (preferCamera) { // cek kondisi sebelum lanjut
+    input.setAttribute('capture', 'environment'); // jalankan perintah ini
   }
 
-  input.onchange = ((web.Event _) { // Eksekusi pernyataan/properti program
-    final files = input.files; // Inisialisasi nilai files
-    if (files == null || files.length == 0) { // Pengecekan kondisi percabangan
-      if (!completer.isCompleted) completer.complete(null); // Pengecekan kondisi percabangan
-      return; // Eksekusi pernyataan/properti program
+  input.onchange = ((web.Event _) { // jalankan perintah ini
+    final files = input.files; // siapkan variabel files
+    if (files == null || files.length == 0) { // cek kalau datanya belum ada
+      if (!completer.isCompleted) completer.complete(null); // cek kondisi sebelum lanjut
+      return; // jalankan perintah ini
     }
-    final file = files.item(0); // Inisialisasi nilai file
-    if (file == null) { // Pengecekan kondisi percabangan
-      if (!completer.isCompleted) completer.complete(null); // Pengecekan kondisi percabangan
-      return; // Eksekusi pernyataan/properti program
+    final file = files.item(0); // siapkan variabel file
+    if (file == null) { // cek kalau datanya belum ada
+      if (!completer.isCompleted) completer.complete(null); // cek kondisi sebelum lanjut
+      return; // jalankan perintah ini
     }
-    final reader = web.FileReader(); // Inisialisasi nilai reader
-    reader.onload = ((web.Event _) { // Eksekusi pernyataan/properti program
-      final res = reader.result; // Inisialisasi nilai res
-      if (!completer.isCompleted) { // Pengecekan kondisi percabangan
-        completer.complete(res?.dartify()?.toString()); // Eksekusi pernyataan/properti program
+    final reader = web.FileReader(); // siapkan variabel reader
+    reader.onload = ((web.Event _) { // jalankan perintah ini
+      final res = reader.result; // siapkan variabel res
+      if (!completer.isCompleted) { // cek kondisi sebelum lanjut
+        completer.complete(res?.dartify()?.toString()); // jalankan perintah ini
       }
-    }).toJS; // Eksekusi pernyataan/properti program
-    reader.onerror = ((web.Event _) { // Eksekusi pernyataan/properti program
-      if (!completer.isCompleted) completer.complete(null); // Pengecekan kondisi percabangan
-    }).toJS; // Eksekusi pernyataan/properti program
-    reader.readAsDataURL(file); // Eksekusi pernyataan/properti program
-  }).toJS; // Eksekusi pernyataan/properti program
+    }).toJS; // jalankan perintah ini
+    reader.onerror = ((web.Event _) { // jalankan perintah ini
+      if (!completer.isCompleted) completer.complete(null); // cek kondisi sebelum lanjut
+    }).toJS; // jalankan perintah ini
+    reader.readAsDataURL(file); // jalankan perintah ini
+  }).toJS; // jalankan perintah ini
 
-  input.click(); // Eksekusi pernyataan/properti program
-  return completer.future.timeout( // Kembalikan hasil widget/nilai dari fungsi ini
-    const Duration(minutes: 2), // Inisialisasi nilai variabel
-    onTimeout: () => null, // Eksekusi pernyataan/properti program
+  input.click(); // jalankan perintah ini
+  return completer.future.timeout( // kirim hasil baliknya
+    const Duration(minutes: 2), // siapkan variabel data
+    onTimeout: () => null, // isi nilai untuk onTimeout
   );
 }
 
-Future<String?> openPlatformLiveCamera(BuildContext context) { // Fungsi asynchronous yang mengembalikan Future
-  return showDialog<String>( // Tampilkan jendela pop-up dialog konfirmasi/input
-    context: context, // Eksekusi pernyataan/properti program
-    barrierDismissible: false, // Eksekusi pernyataan/properti program
-    builder: (_) => const _WebLiveCameraDialog(), // Eksekusi pernyataan/properti program
+Future<String?> openPlatformLiveCamera(BuildContext context) { // proses yang menunggu hasil dari server atau perangkat
+  return showDialog<String>( // munculkan jendela pop-up
+    context: context, // isi nilai untuk context
+    barrierDismissible: false, // isi nilai untuk barrierDismissible
+    builder: (_) => const _WebLiveCameraDialog(), // isi nilai untuk builder
   );
 }
 
-class _WebLiveCameraDialog extends StatefulWidget { // Definisi class _WebLiveCameraDialog
-  const _WebLiveCameraDialog(); // Inisialisasi nilai variabel
+class _WebLiveCameraDialog extends StatefulWidget { // cetakan data _WebLiveCameraDialog
+  const _WebLiveCameraDialog(); // siapkan variabel data
 
-  @override // Menimpa (override) method bawaan class induk
-  State<_WebLiveCameraDialog> createState() => _WebLiveCameraDialogState(); // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  State<_WebLiveCameraDialog> createState() => _WebLiveCameraDialogState(); // jalankan perintah ini
 }
 
-class _WebLiveCameraDialogState extends State<_WebLiveCameraDialog> { // Definisi class _WebLiveCameraDialogState
-  static int _viewCounter = 0; // Eksekusi pernyataan/properti program
+class _WebLiveCameraDialogState extends State<_WebLiveCameraDialog> { // pengatur tampilan untuk WebLiveCameraDialog
+  static int _viewCounter = 0; // jalankan perintah ini
 
-  late final String _viewType; // Eksekusi pernyataan/properti program
-  late final web.HTMLVideoElement _videoElement; // Eksekusi pernyataan/properti program
-  web.MediaStream? _stream; // Eksekusi pernyataan/properti program
+  late final String _viewType; // jalankan perintah ini
+  late final web.HTMLVideoElement _videoElement; // jalankan perintah ini
+  web.MediaStream? _stream; // jalankan perintah ini
 
-  bool _initializing = true; // Eksekusi pernyataan/properti program
-  bool _useFrontCamera = false; // Eksekusi pernyataan/properti program
-  String? _errorMessage; // Eksekusi pernyataan/properti program
+  bool _initializing = true; // jalankan perintah ini
+  bool _useFrontCamera = false; // jalankan perintah ini
+  String? _errorMessage; // jalankan perintah ini
 
-  @override // Menimpa (override) method bawaan class induk
-  void initState() { // Dipanggil sekali saat halaman pertama kali dibuka
-    super.initState(); // Jalankan inisialisasi bawaan State
-    _viewCounter++; // Eksekusi pernyataan/properti program
-    _viewType = 'tanisewa-live-camera-$_viewCounter'; // Eksekusi pernyataan/properti program
-    _videoElement = web.HTMLVideoElement() // Eksekusi pernyataan/properti program
-      ..autoplay = true // Eksekusi pernyataan/properti program
-      ..muted = true // Eksekusi pernyataan/properti program
-      ..setAttribute('playsinline', 'true') // Eksekusi pernyataan/properti program
-      ..style.width = '100%' // Eksekusi pernyataan/properti program
-      ..style.height = '100%' // Eksekusi pernyataan/properti program
-      ..style.objectFit = 'cover' // Eksekusi pernyataan/properti program
-      ..style.backgroundColor = '#150C09'; // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  void initState() { // jalan otomatis pas halaman baru dibuka
+    super.initState(); // jalankan persiapan awal halaman
+    _viewCounter++; // jalankan perintah ini
+    _viewType = 'tanisewa-live-camera-$_viewCounter'; // jalankan perintah ini
+    _videoElement = web.HTMLVideoElement() // jalankan perintah ini
+      ..autoplay = true // jalankan perintah ini
+      ..muted = true // jalankan perintah ini
+      ..setAttribute('playsinline', 'true') // jalankan perintah ini
+      ..style.width = '100%' // jalankan perintah ini
+      ..style.height = '100%' // jalankan perintah ini
+      ..style.objectFit = 'cover' // jalankan perintah ini
+      ..style.backgroundColor = '#150C09'; // jalankan perintah ini
 
-    ui_web.platformViewRegistry.registerViewFactory( // Eksekusi pernyataan/properti program
-      _viewType, // Eksekusi pernyataan/properti program
-      (int viewId) => _videoElement, // Eksekusi pernyataan/properti program
+    ui_web.platformViewRegistry.registerViewFactory( // jalankan perintah ini
+      _viewType, // jalankan perintah ini
+      (int viewId) => _videoElement, // jalankan perintah ini
     );
 
-    _startCamera(); // Eksekusi pernyataan/properti program
+    _startCamera(); // jalankan perintah ini
   }
 
-  Future<void> _startCamera() async { // Fungsi asynchronous yang mengembalikan Future
-    _stopTracks(); // Eksekusi pernyataan/properti program
-    setState(() { // Perbarui state lokal dan gambar ulang tampilan layar
-      _initializing = true; // Eksekusi pernyataan/properti program
-      _errorMessage = null; // Eksekusi pernyataan/properti program
+  Future<void> _startCamera() async { // proses yang menunggu hasil dari server atau perangkat
+    _stopTracks(); // jalankan perintah ini
+    setState(() { // perbarui tampilan layar dengan data baru
+      _initializing = true; // jalankan perintah ini
+      _errorMessage = null; // jalankan perintah ini
     });
 
-    try { // Blok eksekusi yang dijaga agar error bisa ditangani
-      final facing = _useFrontCamera ? 'user' : 'environment'; // Inisialisasi nilai facing
-      final videoConstraints = <String, Object?>{ // Inisialisasi nilai videoConstraints
-        'facingMode': {'ideal': facing}, // Eksekusi pernyataan/properti program
-        'width': {'ideal': 1280}, // Eksekusi pernyataan/properti program
-        'height': {'ideal': 720}, // Eksekusi pernyataan/properti program
-      }.jsify(); // Eksekusi pernyataan/properti program
+    try { // coba jalankan proses berikut
+      final facing = _useFrontCamera ? 'user' : 'environment'; // siapkan variabel facing
+      final videoConstraints = <String, Object?>{ // siapkan variabel videoConstraints
+        'facingMode': {'ideal': facing}, // teks yang dikirim atau ditampilkan
+        'width': {'ideal': 1280}, // teks yang dikirim atau ditampilkan
+        'height': {'ideal': 720}, // teks yang dikirim atau ditampilkan
+      }.jsify(); // jalankan perintah ini
 
-      web.MediaStream? stream; // Eksekusi pernyataan/properti program
-      try { // Blok eksekusi yang dijaga agar error bisa ditangani
-        stream = await web.window.navigator.mediaDevices // Eksekusi pernyataan/properti program
-            .getUserMedia( // Eksekusi pernyataan/properti program
-              web.MediaStreamConstraints( // Eksekusi pernyataan/properti program
-                video: videoConstraints ?? true.toJS, // Eksekusi pernyataan/properti program
-                audio: false.toJS, // Eksekusi pernyataan/properti program
+      web.MediaStream? stream; // jalankan perintah ini
+      try { // coba jalankan proses berikut
+        stream = await web.window.navigator.mediaDevices // jalankan perintah ini
+            .getUserMedia( // jalankan perintah ini
+              web.MediaStreamConstraints( // jalankan perintah ini
+                video: videoConstraints ?? true.toJS, // isi nilai untuk video
+                audio: false.toJS, // isi nilai untuk audio
               ),
             )
-            .toDart; // Eksekusi pernyataan/properti program
-      } catch (_) { // Tangani error jika proses di dalam try gagal
+            .toDart; // jalankan perintah ini
+      } catch (_) { // tangkap pesan gagalnya kalau error
         // Fallback to any available camera if facingMode constraint isn't supported
-        stream = await web.window.navigator.mediaDevices // Eksekusi pernyataan/properti program
-            .getUserMedia( // Eksekusi pernyataan/properti program
-              web.MediaStreamConstraints( // Eksekusi pernyataan/properti program
-                video: true.toJS, // Eksekusi pernyataan/properti program
-                audio: false.toJS, // Eksekusi pernyataan/properti program
+        stream = await web.window.navigator.mediaDevices // jalankan perintah ini
+            .getUserMedia( // jalankan perintah ini
+              web.MediaStreamConstraints( // jalankan perintah ini
+                video: true.toJS, // isi nilai untuk video
+                audio: false.toJS, // isi nilai untuk audio
               ),
             )
-            .toDart; // Eksekusi pernyataan/properti program
+            .toDart; // jalankan perintah ini
       }
 
-      if (!mounted) { // Pengecekan kondisi percabangan
-        _stopStream(stream); // Eksekusi pernyataan/properti program
-        return; // Eksekusi pernyataan/properti program
+      if (!mounted) { // pastikan halaman masih terbuka sebelum lanjut
+        _stopStream(stream); // jalankan perintah ini
+        return; // jalankan perintah ini
       }
 
-      _stream = stream; // Eksekusi pernyataan/properti program
-      _videoElement.srcObject = stream; // Eksekusi pernyataan/properti program
-      try { // Blok eksekusi yang dijaga agar error bisa ditangani
-        await _videoElement.play().toDart; // Tunggu proses asynchronous hingga selesai
-      } catch (_) {} // Tangani error jika proses di dalam try gagal
+      _stream = stream; // jalankan perintah ini
+      _videoElement.srcObject = stream; // jalankan perintah ini
+      try { // coba jalankan proses berikut
+        await _videoElement.play().toDart; // tunggu sampai prosesnya selesai
+      } catch (_) {} // tangkap pesan gagalnya kalau error
 
-      if (mounted) { // Pengecekan kondisi percabangan
-        setState(() { // Perbarui state lokal dan gambar ulang tampilan layar
-          _initializing = false; // Eksekusi pernyataan/properti program
-          _errorMessage = null; // Eksekusi pernyataan/properti program
+      if (mounted) { // cek kondisi sebelum lanjut
+        setState(() { // perbarui tampilan layar dengan data baru
+          _initializing = false; // jalankan perintah ini
+          _errorMessage = null; // jalankan perintah ini
         });
       }
-    } catch (e) { // Tangani error jika proses di dalam try gagal
-      if (!mounted) return; // Pengecekan kondisi percabangan
-      setState(() { // Perbarui state lokal dan gambar ulang tampilan layar
-        _initializing = false; // Eksekusi pernyataan/properti program
-        _errorMessage = // Eksekusi pernyataan/properti program
-            'Kamera tidak dapat diakses. Pastikan izin kamera di browser Chrome/Edge sudah diizinkan dan perangkat memiliki kamera.'; // Eksekusi pernyataan/properti program
+    } catch (e) { // tangkap pesan gagalnya kalau error
+      if (!mounted) return; // pastikan halaman masih terbuka sebelum lanjut
+      setState(() { // perbarui tampilan layar dengan data baru
+        _initializing = false; // jalankan perintah ini
+        _errorMessage = // jalankan perintah ini
+            'Kamera tidak dapat diakses. Pastikan izin kamera di browser Chrome/Edge sudah diizinkan dan perangkat memiliki kamera.'; // teks yang dikirim atau ditampilkan
       });
     }
   }
 
-  void _stopTracks() { // Eksekusi pernyataan/properti program
-    _stopStream(_stream); // Eksekusi pernyataan/properti program
-    _stream = null; // Eksekusi pernyataan/properti program
-    _videoElement.srcObject = null; // Eksekusi pernyataan/properti program
+  void _stopTracks() { // jalankan perintah ini
+    _stopStream(_stream); // jalankan perintah ini
+    _stream = null; // jalankan perintah ini
+    _videoElement.srcObject = null; // jalankan perintah ini
   }
 
-  void _stopStream(web.MediaStream? stream) { // Eksekusi pernyataan/properti program
-    if (stream == null) return; // Pengecekan kondisi percabangan
-    final tracks = stream.getTracks().toDart; // Inisialisasi nilai tracks
-    for (final track in tracks) { // Perulangan untuk memproses setiap item dalam daftar
-      track.stop(); // Eksekusi pernyataan/properti program
+  void _stopStream(web.MediaStream? stream) { // jalankan perintah ini
+    if (stream == null) return; // cek kalau datanya belum ada
+    final tracks = stream.getTracks().toDart; // siapkan variabel tracks
+    for (final track in tracks) { // ulang untuk semua data di daftar
+      track.stop(); // jalankan perintah ini
     }
   }
 
-  void _captureFrame() { // Eksekusi pernyataan/properti program
-    final width = _videoElement.videoWidth; // Inisialisasi nilai width
-    final height = _videoElement.videoHeight; // Inisialisasi nilai height
-    if (width <= 0 || height <= 0) { // Pengecekan kondisi percabangan
-      ScaffoldMessenger.of(context).showSnackBar( // Tampilkan notifikasi pesan singkat (SnackBar) di bawah layar
-        const SnackBar(content: Text('Kamera belum siap, coba sesaat lagi.')), // Inisialisasi nilai variabel
+  void _captureFrame() { // jalankan perintah ini
+    final width = _videoElement.videoWidth; // siapkan variabel width
+    final height = _videoElement.videoHeight; // siapkan variabel height
+    if (width <= 0 || height <= 0) { // cek kondisi sebelum lanjut
+      ScaffoldMessenger.of(context).showSnackBar( // munculkan pesan info singkat di bawah layar
+        const SnackBar(content: Text('Kamera belum siap, coba sesaat lagi.')), // siapkan variabel data
       );
-      return; // Eksekusi pernyataan/properti program
+      return; // jalankan perintah ini
     }
 
-    final canvas = web.HTMLCanvasElement() // Inisialisasi nilai canvas
-      ..width = width // Eksekusi pernyataan/properti program
-      ..height = height; // Eksekusi pernyataan/properti program
-    final ctx = canvas.getContext('2d') as web.CanvasRenderingContext2D?; // Inisialisasi nilai ctx
-    if (ctx == null) return; // Pengecekan kondisi percabangan
+    final canvas = web.HTMLCanvasElement() // siapkan variabel canvas
+      ..width = width // jalankan perintah ini
+      ..height = height; // jalankan perintah ini
+    final ctx = canvas.getContext('2d') as web.CanvasRenderingContext2D?; // siapkan variabel ctx
+    if (ctx == null) return; // cek kalau datanya belum ada
 
-    ctx.drawImage(_videoElement, 0, 0, width.toDouble(), height.toDouble()); // Eksekusi pernyataan/properti program
-    final dataUrl = canvas.toDataURL('image/jpeg', 0.9.toJS); // Inisialisasi nilai dataUrl
+    ctx.drawImage(_videoElement, 0, 0, width.toDouble(), height.toDouble()); // jalankan perintah ini
+    final dataUrl = canvas.toDataURL('image/jpeg', 0.9.toJS); // siapkan variabel dataUrl
 
-    _stopTracks(); // Eksekusi pernyataan/properti program
-    if (mounted) { // Pengecekan kondisi percabangan
-      Navigator.pop(context, dataUrl); // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
-    }
-  }
-
-  Future<void> _fallbackPickGallery() async { // Fungsi asynchronous yang mengembalikan Future
-    _stopTracks(); // Eksekusi pernyataan/properti program
-    final picked = await pickPlatformImageDataUri(preferCamera: false); // Inisialisasi nilai picked
-    if (mounted) { // Pengecekan kondisi percabangan
-      Navigator.pop(context, picked); // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
+    _stopTracks(); // jalankan perintah ini
+    if (mounted) { // cek kondisi sebelum lanjut
+      Navigator.pop(context, dataUrl); // tutup halaman ini dan kembali
     }
   }
 
-  @override // Menimpa (override) method bawaan class induk
-  void dispose() { // Membersihkan controller/timer saat halaman ditutup
-    _stopTracks(); // Eksekusi pernyataan/properti program
-    super.dispose(); // Jalankan pembersihan bawaan State
+  Future<void> _fallbackPickGallery() async { // proses yang menunggu hasil dari server atau perangkat
+    _stopTracks(); // jalankan perintah ini
+    final picked = await pickPlatformImageDataUri(preferCamera: false); // siapkan variabel picked
+    if (mounted) { // cek kondisi sebelum lanjut
+      Navigator.pop(context, picked); // tutup halaman ini dan kembali
+    }
   }
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
-    return Dialog( // Kembalikan hasil widget/nilai dari fungsi ini
-      backgroundColor: const Color(0xFF1B110E), // Eksekusi pernyataan/properti program
-      insetPadding: const EdgeInsets.all(16), // Eksekusi pernyataan/properti program
-      shape: RoundedRectangleBorder( // Eksekusi pernyataan/properti program
-        borderRadius: BorderRadius.circular(TaniSewaRadius.lg), // Pembulatan sudut kotak
+  @override // ubah fungsi bawaan
+  void dispose() { // bersihkan memori pas halaman ditutup
+    _stopTracks(); // jalankan perintah ini
+    super.dispose(); // jalankan pembersihan halaman
+  }
+
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
+    return Dialog( // kirim hasil baliknya
+      backgroundColor: const Color(0xFF1B110E), // isi nilai untuk backgroundColor
+      insetPadding: const EdgeInsets.all(16), // isi nilai untuk insetPadding
+      shape: RoundedRectangleBorder( // isi nilai untuk shape
+        borderRadius: BorderRadius.circular(TaniSewaRadius.lg), // bikin sudut kotak agak melengkung
       ),
-      clipBehavior: Clip.antiAlias, // Eksekusi pernyataan/properti program
-      child: ConstrainedBox( // Widget anak di dalam pembungkus ini
-        constraints: const BoxConstraints(maxWidth: 420), // Eksekusi pernyataan/properti program
-        child: Column( // Susun widget anak secara vertikal (atas ke bawah)
-          mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
-          children: [ // Daftar widget anak di dalam tata letak ini
+      clipBehavior: Clip.antiAlias, // isi nilai untuk clipBehavior
+      child: ConstrainedBox( // komponen tunggal di dalamnya
+        constraints: const BoxConstraints(maxWidth: 420), // isi nilai untuk constraints
+        child: Column( // susun ke bawah (atas ke bawah)
+          mainAxisSize: MainAxisSize.min, // isi nilai untuk mainAxisSize
+          children: [ // isi komponen di dalamnya
             // Header
-            Padding( // Beri jarak ruang di sekeliling widget anak
-              padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
-                horizontal: TaniSewaSpacing.gutterMd, // Eksekusi pernyataan/properti program
-                vertical: TaniSewaSpacing.gutterSm, // Eksekusi pernyataan/properti program
+            Padding( // beri jarak di sekeliling isi
+              padding: const EdgeInsets.symmetric( // atur jarak di dalam kotak
+                horizontal: TaniSewaSpacing.gutterMd, // isi nilai untuk horizontal
+                vertical: TaniSewaSpacing.gutterSm, // isi nilai untuk vertical
               ),
-              child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
-                children: [ // Daftar widget anak di dalam tata letak ini
-                  const Icon( // Inisialisasi nilai variabel
-                    Icons.photo_camera_rounded, // Eksekusi pernyataan/properti program
-                    color: Colors.white, // Pengaturan warna elemen
-                    size: 20, // Eksekusi pernyataan/properti program
+              child: Row( // susun ke samping (kiri ke kanan)
+                children: [ // isi komponen di dalamnya
+                  const Icon( // siapkan variabel data
+                    Icons.photo_camera_rounded, // jalankan perintah ini
+                    color: Colors.white, // atur warna
+                    size: 20, // isi nilai untuk size
                   ),
-                  const SizedBox(width: 8), // Inisialisasi nilai variabel
-                  const Expanded( // Inisialisasi nilai variabel
-                    child: Text( // Tampilkan widget teks di layar
-                      'Kamera Langsung', // Eksekusi pernyataan/properti program
-                      style: TextStyle( // Pengaturan gaya huruf, ukuran, dan warna teks
-                        fontFamily: TaniSewaTextStyles.fontInstrument, // Eksekusi pernyataan/properti program
-                        fontSize: 16, // Eksekusi pernyataan/properti program
-                        fontWeight: FontWeight.w600, // Eksekusi pernyataan/properti program
-                        color: Colors.white, // Pengaturan warna elemen
+                  const SizedBox(width: 8), // siapkan variabel data
+                  const Expanded( // siapkan variabel data
+                    child: Text( // tulisan yang tampil di layar
+                      'Kamera Langsung', // teks yang dikirim atau ditampilkan
+                      style: TextStyle( // atur bentuk, ukuran, dan warna tulisan
+                        fontFamily: TaniSewaTextStyles.fontInstrument, // isi nilai untuk fontFamily
+                        fontSize: 16, // isi nilai untuk fontSize
+                        fontWeight: FontWeight.w600, // isi nilai untuk fontWeight
+                        color: Colors.white, // atur warna
                       ),
                     ),
                   ),
-                  IconButton( // Eksekusi pernyataan/properti program
-                    tooltip: 'Putar Kamera (Depan / Belakang)', // Eksekusi pernyataan/properti program
-                    icon: const Icon( // Tampilkan ikon Material di layar
-                      Icons.cameraswitch_outlined, // Eksekusi pernyataan/properti program
-                      color: Colors.white, // Pengaturan warna elemen
+                  IconButton( // jalankan perintah ini
+                    tooltip: 'Putar Kamera (Depan / Belakang)', // isi nilai untuk tooltip
+                    icon: const Icon( // gambar ikon
+                      Icons.cameraswitch_outlined, // jalankan perintah ini
+                      color: Colors.white, // atur warna
                     ),
-                    onPressed: _initializing // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                        ? null // Eksekusi pernyataan/properti program
-                        : () { // Eksekusi pernyataan/properti program
-                            _useFrontCamera = !_useFrontCamera; // Eksekusi pernyataan/properti program
-                            _startCamera(); // Eksekusi pernyataan/properti program
+                    onPressed: _initializing // aksi saat tombol ditekan atau diubah
+                        ? null // jalankan perintah ini
+                        : () { // isi nilai untuk 
+                            _useFrontCamera = !_useFrontCamera; // jalankan perintah ini
+                            _startCamera(); // jalankan perintah ini
                           },
                   ),
-                  IconButton( // Eksekusi pernyataan/properti program
-                    tooltip: 'Tutup', // Eksekusi pernyataan/properti program
-                    icon: const Icon(Icons.close_rounded, color: Colors.white), // Tampilkan ikon Material di layar
-                    onPressed: () { // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                      _stopTracks(); // Eksekusi pernyataan/properti program
-                      Navigator.pop(context); // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
+                  IconButton( // jalankan perintah ini
+                    tooltip: 'Tutup', // isi nilai untuk tooltip
+                    icon: const Icon(Icons.close_rounded, color: Colors.white), // gambar ikon
+                    onPressed: () { // aksi saat tombol ditekan atau diubah
+                      _stopTracks(); // jalankan perintah ini
+                      Navigator.pop(context); // tutup halaman ini dan kembali
                     },
                   ),
                 ],
@@ -277,78 +277,78 @@ class _WebLiveCameraDialogState extends State<_WebLiveCameraDialog> { // Definis
             ),
 
             // Live Viewfinder Area
-            AspectRatio( // Eksekusi pernyataan/properti program
-              aspectRatio: 4 / 3, // Eksekusi pernyataan/properti program
-              child: Stack( // Widget anak di dalam pembungkus ini
-                fit: StackFit.expand, // Eksekusi pernyataan/properti program
-                children: [ // Daftar widget anak di dalam tata letak ini
-                  HtmlElementView(viewType: _viewType), // Eksekusi pernyataan/properti program
-                  if (_initializing) // Pengecekan kondisi percabangan
-                    Container( // Wadah pembungkus dengan padding, warna latar, atau border
-                      color: const Color(0xFF150C09), // Pengaturan warna elemen
-                      alignment: Alignment.center, // Eksekusi pernyataan/properti program
-                      child: const Column( // Susun widget anak secara vertikal (atas ke bawah)
-                        mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
-                        children: [ // Daftar widget anak di dalam tata letak ini
-                          CircularProgressIndicator(color: Colors.white), // Pengaturan warna elemen
-                          SizedBox(height: 12), // Beri jarak/ukuran spasi tetap antar elemen
-                          Text( // Tampilkan widget teks di layar
-                            'Membuka kamera perangkat...', // Eksekusi pernyataan/properti program
-                            style: TextStyle(color: Colors.white70), // Pengaturan gaya huruf, ukuran, dan warna teks
+            AspectRatio( // jalankan perintah ini
+              aspectRatio: 4 / 3, // isi nilai untuk aspectRatio
+              child: Stack( // komponen tunggal di dalamnya
+                fit: StackFit.expand, // isi nilai untuk fit
+                children: [ // isi komponen di dalamnya
+                  HtmlElementView(viewType: _viewType), // isi nilai untuk HtmlElementView(viewType
+                  if (_initializing) // cek kondisi sebelum lanjut
+                    Container( // kotak pembungkus tampilan
+                      color: const Color(0xFF150C09), // atur warna
+                      alignment: Alignment.center, // isi nilai untuk alignment
+                      child: const Column( // susun ke bawah (atas ke bawah)
+                        mainAxisSize: MainAxisSize.min, // isi nilai untuk mainAxisSize
+                        children: [ // isi komponen di dalamnya
+                          CircularProgressIndicator(color: Colors.white), // atur warna
+                          SizedBox(height: 12), // kasih jarak spasi antar elemen
+                          Text( // tulisan yang tampil di layar
+                            'Membuka kamera perangkat...', // teks yang dikirim atau ditampilkan
+                            style: TextStyle(color: Colors.white70), // atur bentuk, ukuran, dan warna tulisan
                           ),
                         ],
                       ),
                     ),
-                  if (_errorMessage != null) // Pengecekan kondisi percabangan
-                    Container( // Wadah pembungkus dengan padding, warna latar, atau border
-                      color: const Color(0xFF150C09), // Pengaturan warna elemen
-                      padding: const EdgeInsets.all(20), // Pengaturan jarak isi di dalam elemen
-                      alignment: Alignment.center, // Eksekusi pernyataan/properti program
-                      child: Column( // Susun widget anak secara vertikal (atas ke bawah)
-                        mainAxisSize: MainAxisSize.min, // Eksekusi pernyataan/properti program
-                        children: [ // Daftar widget anak di dalam tata letak ini
-                          const Icon( // Inisialisasi nilai variabel
-                            Icons.videocam_off_outlined, // Eksekusi pernyataan/properti program
-                            color: Color(0xFFFFB4AB), // Pengaturan warna elemen
-                            size: 40, // Eksekusi pernyataan/properti program
+                  if (_errorMessage != null) // cek kalau datanya sudah ada
+                    Container( // kotak pembungkus tampilan
+                      color: const Color(0xFF150C09), // atur warna
+                      padding: const EdgeInsets.all(20), // atur jarak di dalam kotak
+                      alignment: Alignment.center, // isi nilai untuk alignment
+                      child: Column( // susun ke bawah (atas ke bawah)
+                        mainAxisSize: MainAxisSize.min, // isi nilai untuk mainAxisSize
+                        children: [ // isi komponen di dalamnya
+                          const Icon( // siapkan variabel data
+                            Icons.videocam_off_outlined, // jalankan perintah ini
+                            color: Color(0xFFFFB4AB), // atur warna
+                            size: 40, // isi nilai untuk size
                           ),
-                          const SizedBox(height: 10), // Inisialisasi nilai variabel
-                          Text( // Tampilkan widget teks di layar
-                            _errorMessage!, // Eksekusi pernyataan/properti program
-                            textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
-                            style: const TextStyle( // Pengaturan gaya huruf, ukuran, dan warna teks
-                              color: Colors.white, // Pengaturan warna elemen
-                              fontSize: 13, // Eksekusi pernyataan/properti program
+                          const SizedBox(height: 10), // siapkan variabel data
+                          Text( // tulisan yang tampil di layar
+                            _errorMessage!, // jalankan perintah ini
+                            textAlign: TextAlign.center, // isi nilai untuk textAlign
+                            style: const TextStyle( // atur bentuk, ukuran, dan warna tulisan
+                              color: Colors.white, // atur warna
+                              fontSize: 13, // isi nilai untuk fontSize
                             ),
                           ),
-                          const SizedBox(height: 14), // Inisialisasi nilai variabel
-                          Wrap( // Eksekusi pernyataan/properti program
-                            spacing: 8, // Eksekusi pernyataan/properti program
-                            runSpacing: 8, // Eksekusi pernyataan/properti program
-                            alignment: WrapAlignment.center, // Eksekusi pernyataan/properti program
-                            children: [ // Daftar widget anak di dalam tata letak ini
-                              OutlinedButton.icon( // Eksekusi pernyataan/properti program
-                                onPressed: _startCamera, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                                icon: const Icon( // Tampilkan ikon Material di layar
-                                  Icons.refresh_rounded, // Eksekusi pernyataan/properti program
-                                  size: 16, // Eksekusi pernyataan/properti program
-                                  color: Colors.white, // Pengaturan warna elemen
+                          const SizedBox(height: 14), // siapkan variabel data
+                          Wrap( // jalankan perintah ini
+                            spacing: 8, // isi nilai untuk spacing
+                            runSpacing: 8, // isi nilai untuk runSpacing
+                            alignment: WrapAlignment.center, // isi nilai untuk alignment
+                            children: [ // isi komponen di dalamnya
+                              OutlinedButton.icon( // jalankan perintah ini
+                                onPressed: _startCamera, // aksi saat tombol ditekan atau diubah
+                                icon: const Icon( // gambar ikon
+                                  Icons.refresh_rounded, // jalankan perintah ini
+                                  size: 16, // isi nilai untuk size
+                                  color: Colors.white, // atur warna
                                 ),
-                                label: const Text( // Tampilkan widget teks di layar
-                                  'Coba Lagi', // Eksekusi pernyataan/properti program
-                                  style: TextStyle(color: Colors.white), // Pengaturan gaya huruf, ukuran, dan warna teks
+                                label: const Text( // tulisan yang tampil di layar
+                                  'Coba Lagi', // teks yang dikirim atau ditampilkan
+                                  style: TextStyle(color: Colors.white), // atur bentuk, ukuran, dan warna tulisan
                                 ),
                               ),
-                              FilledButton.icon( // Eksekusi pernyataan/properti program
-                                style: FilledButton.styleFrom( // Pengaturan gaya huruf, ukuran, dan warna teks
-                                  backgroundColor: TaniSewaColors.primary, // Eksekusi pernyataan/properti program
+                              FilledButton.icon( // jalankan perintah ini
+                                style: FilledButton.styleFrom( // atur bentuk, ukuran, dan warna tulisan
+                                  backgroundColor: TaniSewaColors.primary, // isi nilai untuk backgroundColor
                                 ),
-                                onPressed: _fallbackPickGallery, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                                icon: const Icon( // Tampilkan ikon Material di layar
-                                  Icons.photo_library_outlined, // Eksekusi pernyataan/properti program
-                                  size: 16, // Eksekusi pernyataan/properti program
+                                onPressed: _fallbackPickGallery, // aksi saat tombol ditekan atau diubah
+                                icon: const Icon( // gambar ikon
+                                  Icons.photo_library_outlined, // jalankan perintah ini
+                                  size: 16, // isi nilai untuk size
                                 ),
-                                label: const Text('Pilih File'), // Tampilkan widget teks di layar
+                                label: const Text('Pilih File'), // tulisan yang tampil di layar
                               ),
                             ],
                           ),
@@ -360,37 +360,37 @@ class _WebLiveCameraDialogState extends State<_WebLiveCameraDialog> { // Definis
             ),
 
             // Shutter Controls
-            Padding( // Beri jarak ruang di sekeliling widget anak
-              padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd), // Pengaturan jarak isi di dalam elemen
-              child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
-                children: [ // Daftar widget anak di dalam tata letak ini
-                  Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
-                    child: OutlinedButton( // Widget anak di dalam pembungkus ini
-                      style: OutlinedButton.styleFrom( // Pengaturan gaya huruf, ukuran, dan warna teks
-                        foregroundColor: Colors.white, // Eksekusi pernyataan/properti program
-                        side: const BorderSide(color: Colors.white38), // Pengaturan warna elemen
-                        padding: const EdgeInsets.symmetric(vertical: 12), // Pengaturan jarak isi di dalam elemen
+            Padding( // beri jarak di sekeliling isi
+              padding: const EdgeInsets.all(TaniSewaSpacing.gutterMd), // atur jarak di dalam kotak
+              child: Row( // susun ke samping (kiri ke kanan)
+                children: [ // isi komponen di dalamnya
+                  Expanded( // isi sisa ruang yang masih kosong
+                    child: OutlinedButton( // komponen tunggal di dalamnya
+                      style: OutlinedButton.styleFrom( // atur bentuk, ukuran, dan warna tulisan
+                        foregroundColor: Colors.white, // isi nilai untuk foregroundColor
+                        side: const BorderSide(color: Colors.white38), // atur warna
+                        padding: const EdgeInsets.symmetric(vertical: 12), // atur jarak di dalam kotak
                       ),
-                      onPressed: () { // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                        _stopTracks(); // Eksekusi pernyataan/properti program
-                        Navigator.pop(context); // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
+                      onPressed: () { // aksi saat tombol ditekan atau diubah
+                        _stopTracks(); // jalankan perintah ini
+                        Navigator.pop(context); // tutup halaman ini dan kembali
                       },
-                      child: const Text('Batal'), // Tampilkan widget teks di layar
+                      child: const Text('Batal'), // tulisan yang tampil di layar
                     ),
                   ),
-                  const SizedBox(width: TaniSewaSpacing.gutterMd), // Inisialisasi nilai variabel
-                  Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
-                    flex: 2, // Eksekusi pernyataan/properti program
-                    child: FilledButton.icon( // Widget anak di dalam pembungkus ini
-                      style: FilledButton.styleFrom( // Pengaturan gaya huruf, ukuran, dan warna teks
-                        backgroundColor: TaniSewaColors.primary, // Eksekusi pernyataan/properti program
-                        padding: const EdgeInsets.symmetric(vertical: 12), // Pengaturan jarak isi di dalam elemen
+                  const SizedBox(width: TaniSewaSpacing.gutterMd), // siapkan variabel data
+                  Expanded( // isi sisa ruang yang masih kosong
+                    flex: 2, // isi nilai untuk flex
+                    child: FilledButton.icon( // komponen tunggal di dalamnya
+                      style: FilledButton.styleFrom( // atur bentuk, ukuran, dan warna tulisan
+                        backgroundColor: TaniSewaColors.primary, // isi nilai untuk backgroundColor
+                        padding: const EdgeInsets.symmetric(vertical: 12), // atur jarak di dalam kotak
                       ),
-                      onPressed: (_initializing || _errorMessage != null) // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                          ? null // Eksekusi pernyataan/properti program
-                          : _captureFrame, // Eksekusi pernyataan/properti program
-                      icon: const Icon(Icons.camera_alt_rounded), // Tampilkan ikon Material di layar
-                      label: const Text('Ambil Foto'), // Tampilkan widget teks di layar
+                      onPressed: (_initializing || _errorMessage != null) // aksi saat tombol ditekan atau diubah
+                          ? null // jalankan perintah ini
+                          : _captureFrame, // isi nilai untuk 
+                      icon: const Icon(Icons.camera_alt_rounded), // gambar ikon
+                      label: const Text('Ambil Foto'), // tulisan yang tampil di layar
                     ),
                   ),
                 ],

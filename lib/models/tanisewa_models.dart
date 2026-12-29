@@ -1,431 +1,431 @@
-enum UserRole { penyewa, admin } // Definisi enum pilihan UserRole
+enum UserRole { penyewa, admin } // daftar pilihan UserRole
 
-enum ItemType { alat, paket } // Definisi enum pilihan ItemType
+enum ItemType { alat, paket } // daftar pilihan ItemType
 
 /// Exact `transaksi_sewa.status` ENUM values in MySQL.
-enum TxStatus { // Definisi enum pilihan TxStatus
-  belumBayar, // Eksekusi pernyataan/properti program
-  menungguVerifikasi, // Eksekusi pernyataan/properti program
-  dipesan, // Eksekusi pernyataan/properti program
-  disewa, // Eksekusi pernyataan/properti program
-  menungguDenda, // Eksekusi pernyataan/properti program
-  verifikasiDenda, // Eksekusi pernyataan/properti program
-  dikembalikan, // Eksekusi pernyataan/properti program
-  ditolak, // Eksekusi pernyataan/properti program
-  dibatalkan, // Eksekusi pernyataan/properti program
+enum TxStatus { // daftar pilihan TxStatus
+  belumBayar, // jalankan perintah ini
+  menungguVerifikasi, // jalankan perintah ini
+  dipesan, // jalankan perintah ini
+  disewa, // jalankan perintah ini
+  menungguDenda, // jalankan perintah ini
+  verifikasiDenda, // jalankan perintah ini
+  dikembalikan, // jalankan perintah ini
+  ditolak, // jalankan perintah ini
+  dibatalkan, // jalankan perintah ini
 }
 
-extension TxStatusX on TxStatus { // Ekstensi helper tambahan untuk tipe data
-  String get dbValue { // Eksekusi pernyataan/properti program
-    switch (this) { // Percabangan nilai menggunakan switch
-      case TxStatus.belumBayar: // Kasus nilai yang diperiksa pada switch
-        return 'belum_bayar'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.menungguVerifikasi: // Kasus nilai yang diperiksa pada switch
-        return 'menunggu_verifikasi'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.dipesan: // Kasus nilai yang diperiksa pada switch
-        return 'dipesan'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.disewa: // Kasus nilai yang diperiksa pada switch
-        return 'disewa'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.menungguDenda: // Kasus nilai yang diperiksa pada switch
-        return 'menunggu_denda'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.verifikasiDenda: // Kasus nilai yang diperiksa pada switch
-        return 'verifikasi_denda'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.dikembalikan: // Kasus nilai yang diperiksa pada switch
-        return 'dikembalikan'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.ditolak: // Kasus nilai yang diperiksa pada switch
-        return 'ditolak'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.dibatalkan: // Kasus nilai yang diperiksa pada switch
-        return 'dibatalkan'; // Kembalikan hasil widget/nilai dari fungsi ini
+extension TxStatusX on TxStatus { // tambahan fungsi bantu
+  String get dbValue { // jalankan perintah ini
+    switch (this) { // pilih jalur sesuai nilainya
+      case TxStatus.belumBayar: // kalau nilainya cocok dengan ini
+        return 'belum_bayar'; // kirim hasil baliknya
+      case TxStatus.menungguVerifikasi: // kalau nilainya cocok dengan ini
+        return 'menunggu_verifikasi'; // kirim hasil baliknya
+      case TxStatus.dipesan: // kalau nilainya cocok dengan ini
+        return 'dipesan'; // kirim hasil baliknya
+      case TxStatus.disewa: // kalau nilainya cocok dengan ini
+        return 'disewa'; // kirim hasil baliknya
+      case TxStatus.menungguDenda: // kalau nilainya cocok dengan ini
+        return 'menunggu_denda'; // kirim hasil baliknya
+      case TxStatus.verifikasiDenda: // kalau nilainya cocok dengan ini
+        return 'verifikasi_denda'; // kirim hasil baliknya
+      case TxStatus.dikembalikan: // kalau nilainya cocok dengan ini
+        return 'dikembalikan'; // kirim hasil baliknya
+      case TxStatus.ditolak: // kalau nilainya cocok dengan ini
+        return 'ditolak'; // kirim hasil baliknya
+      case TxStatus.dibatalkan: // kalau nilainya cocok dengan ini
+        return 'dibatalkan'; // kirim hasil baliknya
     }
   }
 
-  String get badgeLabel { // Eksekusi pernyataan/properti program
-    switch (this) { // Percabangan nilai menggunakan switch
-      case TxStatus.belumBayar: // Kasus nilai yang diperiksa pada switch
-        return 'Belum Bayar'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.menungguVerifikasi: // Kasus nilai yang diperiksa pada switch
-        return 'Menunggu Verifikasi'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.dipesan: // Kasus nilai yang diperiksa pada switch
-        return 'dipesan'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.disewa: // Kasus nilai yang diperiksa pada switch
-        return 'disewa'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.menungguDenda: // Kasus nilai yang diperiksa pada switch
-        return 'Menunggu Bayar Denda'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.verifikasiDenda: // Kasus nilai yang diperiksa pada switch
-        return 'Verifikasi Denda'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.dikembalikan: // Kasus nilai yang diperiksa pada switch
-        return 'dikembalikan'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.ditolak: // Kasus nilai yang diperiksa pada switch
-        return 'Ditolak'; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.dibatalkan: // Kasus nilai yang diperiksa pada switch
-        return 'Dibatalkan'; // Kembalikan hasil widget/nilai dari fungsi ini
+  String get badgeLabel { // jalankan perintah ini
+    switch (this) { // pilih jalur sesuai nilainya
+      case TxStatus.belumBayar: // kalau nilainya cocok dengan ini
+        return 'Belum Bayar'; // kirim hasil baliknya
+      case TxStatus.menungguVerifikasi: // kalau nilainya cocok dengan ini
+        return 'Menunggu Verifikasi'; // kirim hasil baliknya
+      case TxStatus.dipesan: // kalau nilainya cocok dengan ini
+        return 'dipesan'; // kirim hasil baliknya
+      case TxStatus.disewa: // kalau nilainya cocok dengan ini
+        return 'disewa'; // kirim hasil baliknya
+      case TxStatus.menungguDenda: // kalau nilainya cocok dengan ini
+        return 'Menunggu Bayar Denda'; // kirim hasil baliknya
+      case TxStatus.verifikasiDenda: // kalau nilainya cocok dengan ini
+        return 'Verifikasi Denda'; // kirim hasil baliknya
+      case TxStatus.dikembalikan: // kalau nilainya cocok dengan ini
+        return 'dikembalikan'; // kirim hasil baliknya
+      case TxStatus.ditolak: // kalau nilainya cocok dengan ini
+        return 'Ditolak'; // kirim hasil baliknya
+      case TxStatus.dibatalkan: // kalau nilainya cocok dengan ini
+        return 'Dibatalkan'; // kirim hasil baliknya
     }
   }
 
-  TxStatus? get nextRentalStage { // Eksekusi pernyataan/properti program
-    switch (this) { // Percabangan nilai menggunakan switch
-      case TxStatus.dipesan: // Kasus nilai yang diperiksa pada switch
-        return TxStatus.disewa; // Kembalikan hasil widget/nilai dari fungsi ini
-      case TxStatus.disewa: // Kasus nilai yang diperiksa pada switch
-        return TxStatus.dikembalikan; // Kembalikan hasil widget/nilai dari fungsi ini
-      default: // Kasus bawaan jika tidak ada yang cocok
-        return null; // Kembalikan hasil widget/nilai dari fungsi ini
+  TxStatus? get nextRentalStage { // jalankan perintah ini
+    switch (this) { // pilih jalur sesuai nilainya
+      case TxStatus.dipesan: // kalau nilainya cocok dengan ini
+        return TxStatus.disewa; // kirim hasil baliknya
+      case TxStatus.disewa: // kalau nilainya cocok dengan ini
+        return TxStatus.dikembalikan; // kirim hasil baliknya
+      default: // pilihan bawaan kalau gak ada yang cocok
+        return null; // kirim hasil baliknya
     }
   }
 
-  bool get isPaidAndVerified => // Eksekusi pernyataan/properti program
-      this == TxStatus.dipesan || // Eksekusi pernyataan/properti program
-      this == TxStatus.disewa || // Eksekusi pernyataan/properti program
-      this == TxStatus.menungguDenda || // Eksekusi pernyataan/properti program
-      this == TxStatus.verifikasiDenda || // Eksekusi pernyataan/properti program
-      this == TxStatus.dikembalikan; // Eksekusi pernyataan/properti program
+  bool get isPaidAndVerified => // jalankan perintah ini
+      this == TxStatus.dipesan || // jalankan perintah ini
+      this == TxStatus.disewa || // jalankan perintah ini
+      this == TxStatus.menungguDenda || // jalankan perintah ini
+      this == TxStatus.verifikasiDenda || // jalankan perintah ini
+      this == TxStatus.dikembalikan; // jalankan perintah ini
 
-  static TxStatus fromDb(String? raw) { // Eksekusi pernyataan/properti program
-    switch (raw) { // Percabangan nilai menggunakan switch
-      case 'menunggu_verifikasi': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.menungguVerifikasi; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'dipesan': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.dipesan; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'disewa': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.disewa; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'menunggu_denda': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.menungguDenda; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'verifikasi_denda': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.verifikasiDenda; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'dikembalikan': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.dikembalikan; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'ditolak': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.ditolak; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'dibatalkan': // Kasus nilai yang diperiksa pada switch
-        return TxStatus.dibatalkan; // Kembalikan hasil widget/nilai dari fungsi ini
-      case 'belum_bayar': // Kasus nilai yang diperiksa pada switch
-      default: // Kasus bawaan jika tidak ada yang cocok
-        return TxStatus.belumBayar; // Kembalikan hasil widget/nilai dari fungsi ini
+  static TxStatus fromDb(String? raw) { // jalankan perintah ini
+    switch (raw) { // pilih jalur sesuai nilainya
+      case 'menunggu_verifikasi': // kalau nilainya cocok dengan ini
+        return TxStatus.menungguVerifikasi; // kirim hasil baliknya
+      case 'dipesan': // kalau nilainya cocok dengan ini
+        return TxStatus.dipesan; // kirim hasil baliknya
+      case 'disewa': // kalau nilainya cocok dengan ini
+        return TxStatus.disewa; // kirim hasil baliknya
+      case 'menunggu_denda': // kalau nilainya cocok dengan ini
+        return TxStatus.menungguDenda; // kirim hasil baliknya
+      case 'verifikasi_denda': // kalau nilainya cocok dengan ini
+        return TxStatus.verifikasiDenda; // kirim hasil baliknya
+      case 'dikembalikan': // kalau nilainya cocok dengan ini
+        return TxStatus.dikembalikan; // kirim hasil baliknya
+      case 'ditolak': // kalau nilainya cocok dengan ini
+        return TxStatus.ditolak; // kirim hasil baliknya
+      case 'dibatalkan': // kalau nilainya cocok dengan ini
+        return TxStatus.dibatalkan; // kirim hasil baliknya
+      case 'belum_bayar': // kalau nilainya cocok dengan ini
+      default: // pilihan bawaan kalau gak ada yang cocok
+        return TxStatus.belumBayar; // kirim hasil baliknya
     }
   }
 }
 
 /// ERD Table: `kategori_alat`
-class KategoriAlat { // Definisi class KategoriAlat
-  final int idKategori; // Inisialisasi nilai variabel
-  final String namaKategori; // Inisialisasi nilai variabel
+class KategoriAlat { // cetakan data KategoriAlat
+  final int idKategori; // siapkan variabel data
+  final String namaKategori; // siapkan variabel data
 
-  const KategoriAlat({ // Inisialisasi nilai variabel
-    required this.idKategori, // Parameter properti yang diterima oleh class ini
-    required this.namaKategori, // Parameter properti yang diterima oleh class ini
+  const KategoriAlat({ // siapkan variabel data
+    required this.idKategori, // data wajib yang diterima bagian ini
+    required this.namaKategori, // data wajib yang diterima bagian ini
   });
 
-  factory KategoriAlat.fromJson(Map<String, dynamic> json) => KategoriAlat( // Factory constructor untuk membuat objek dari data JSON
-        idKategori: (json['id_kategori'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-        namaKategori: json['nama_kategori'] as String, // Ambil nilai field dari objek JSON respon server
+  factory KategoriAlat.fromJson(Map<String, dynamic> json) => KategoriAlat( // ubah data JSON dari server jadi objek Dart
+        idKategori: (json['id_kategori'] as num).toInt(), // ambil isi data dari respon server
+        namaKategori: json['nama_kategori'] as String, // ambil isi data dari respon server
       );
 
-  Map<String, dynamic> toJson() => { // Eksekusi pernyataan/properti program
-        'id_kategori': idKategori, // Eksekusi pernyataan/properti program
-        'nama_kategori': namaKategori, // Eksekusi pernyataan/properti program
+  Map<String, dynamic> toJson() => { // jalankan perintah ini
+        'id_kategori': idKategori, // teks yang dikirim atau ditampilkan
+        'nama_kategori': namaKategori, // teks yang dikirim atau ditampilkan
       };
 }
 
 /// ERD Table: `users`
-class AppUser { // Definisi class AppUser
-  final int idUser; // Inisialisasi nilai variabel
-  final String name; // Inisialisasi nilai variabel
-  final String email; // Inisialisasi nilai variabel
-  final String phone; // Inisialisasi nilai variabel
-  final String address; // Inisialisasi nilai variabel
-  final UserRole role; // Inisialisasi nilai variabel
+class AppUser { // cetakan data AppUser
+  final int idUser; // siapkan variabel data
+  final String name; // siapkan variabel data
+  final String email; // siapkan variabel data
+  final String phone; // siapkan variabel data
+  final String address; // siapkan variabel data
+  final UserRole role; // siapkan variabel data
 
-  const AppUser({ // Inisialisasi nilai variabel
-    required this.idUser, // Parameter properti yang diterima oleh class ini
-    required this.name, // Parameter properti yang diterima oleh class ini
-    required this.email, // Parameter properti yang diterima oleh class ini
-    required this.phone, // Parameter properti yang diterima oleh class ini
-    required this.address, // Parameter properti yang diterima oleh class ini
-    required this.role, // Parameter properti yang diterima oleh class ini
+  const AppUser({ // siapkan variabel data
+    required this.idUser, // data wajib yang diterima bagian ini
+    required this.name, // data wajib yang diterima bagian ini
+    required this.email, // data wajib yang diterima bagian ini
+    required this.phone, // data wajib yang diterima bagian ini
+    required this.address, // data wajib yang diterima bagian ini
+    required this.role, // data wajib yang diterima bagian ini
   });
 
-  AppUser copyWith({ // Eksekusi pernyataan/properti program
-    String? name, // Eksekusi pernyataan/properti program
-    String? email, // Eksekusi pernyataan/properti program
-    String? phone, // Eksekusi pernyataan/properti program
-    String? address, // Eksekusi pernyataan/properti program
-    UserRole? role, // Eksekusi pernyataan/properti program
-  }) { // Eksekusi pernyataan/properti program
-    return AppUser( // Kembalikan hasil widget/nilai dari fungsi ini
-      idUser: idUser, // Eksekusi pernyataan/properti program
-      name: name ?? this.name, // Parameter properti yang diterima oleh class ini
-      email: email ?? this.email, // Parameter properti yang diterima oleh class ini
-      phone: phone ?? this.phone, // Parameter properti yang diterima oleh class ini
-      address: address ?? this.address, // Parameter properti yang diterima oleh class ini
-      role: role ?? this.role, // Parameter properti yang diterima oleh class ini
+  AppUser copyWith({ // jalankan perintah ini
+    String? name, // jalankan perintah ini
+    String? email, // jalankan perintah ini
+    String? phone, // jalankan perintah ini
+    String? address, // jalankan perintah ini
+    UserRole? role, // jalankan perintah ini
+  }) { // jalankan perintah ini
+    return AppUser( // kirim hasil baliknya
+      idUser: idUser, // isi nilai untuk idUser
+      name: name ?? this.name, // data wajib yang diterima bagian ini
+      email: email ?? this.email, // data wajib yang diterima bagian ini
+      phone: phone ?? this.phone, // data wajib yang diterima bagian ini
+      address: address ?? this.address, // data wajib yang diterima bagian ini
+      role: role ?? this.role, // data wajib yang diterima bagian ini
     );
   }
 
-  Map<String, dynamic> toJson() => { // Eksekusi pernyataan/properti program
-        'id_user': idUser, // Eksekusi pernyataan/properti program
-        'nama': name, // Eksekusi pernyataan/properti program
-        'email': email, // Eksekusi pernyataan/properti program
-        'no_hp': phone, // Eksekusi pernyataan/properti program
-        'alamat': address, // Eksekusi pernyataan/properti program
-        'role': role.name, // Eksekusi pernyataan/properti program
+  Map<String, dynamic> toJson() => { // jalankan perintah ini
+        'id_user': idUser, // teks yang dikirim atau ditampilkan
+        'nama': name, // teks yang dikirim atau ditampilkan
+        'email': email, // teks yang dikirim atau ditampilkan
+        'no_hp': phone, // teks yang dikirim atau ditampilkan
+        'alamat': address, // teks yang dikirim atau ditampilkan
+        'role': role.name, // teks yang dikirim atau ditampilkan
       };
 
-  factory AppUser.fromJson(Map<String, dynamic> json) => AppUser( // Factory constructor untuk membuat objek dari data JSON
-        idUser: (json['id_user'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-        name: (json['nama'] ?? json['name'] ?? '') as String, // Ambil nilai field dari objek JSON respon server
-        email: (json['email'] ?? '') as String, // Ambil nilai field dari objek JSON respon server
-        phone: (json['no_hp'] ?? json['phone'] ?? '') as String, // Ambil nilai field dari objek JSON respon server
-        address: (json['alamat'] ?? json['address'] ?? '') as String, // Ambil nilai field dari objek JSON respon server
-        role: json['role'] == 'admin' ? UserRole.admin : UserRole.penyewa, // Ambil nilai field dari objek JSON respon server
+  factory AppUser.fromJson(Map<String, dynamic> json) => AppUser( // ubah data JSON dari server jadi objek Dart
+        idUser: (json['id_user'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+        name: (json['nama'] ?? json['name'] ?? '') as String, // ambil isi data dari respon server
+        email: (json['email'] ?? '') as String, // ambil isi data dari respon server
+        phone: (json['no_hp'] ?? json['phone'] ?? '') as String, // ambil isi data dari respon server
+        address: (json['alamat'] ?? json['address'] ?? '') as String, // ambil isi data dari respon server
+        role: json['role'] == 'admin' ? UserRole.admin : UserRole.penyewa, // ambil isi data dari respon server
       );
 }
 
 /// ERD Tables: `alat` & `paket_sewa`
-class CatalogItem { // Definisi class CatalogItem
-  final String id; // Inisialisasi nilai variabel
-  final int dbId; // Inisialisasi nilai variabel
-  final int? idKategori; // Inisialisasi nilai variabel
-  final String name; // Inisialisasi nilai variabel
-  final String shortName; // Inisialisasi nilai variabel
-  final String category; // Inisialisasi nilai variabel
-  final ItemType type; // Inisialisasi nilai variabel
-  final int durasiHari; // Inisialisasi nilai variabel
-  final int pricePerDay; // Inisialisasi nilai variabel
-  final int stock; // Inisialisasi nilai variabel
-  final String imageSource; // Inisialisasi nilai variabel
-  final String description; // Inisialisasi nilai variabel
-  final List<String> specs; // Inisialisasi nilai variabel
+class CatalogItem { // cetakan data CatalogItem
+  final String id; // siapkan variabel data
+  final int dbId; // siapkan variabel data
+  final int? idKategori; // siapkan variabel data
+  final String name; // siapkan variabel data
+  final String shortName; // siapkan variabel data
+  final String category; // siapkan variabel data
+  final ItemType type; // siapkan variabel data
+  final int durasiHari; // siapkan variabel data
+  final int pricePerDay; // siapkan variabel data
+  final int stock; // siapkan variabel data
+  final String imageSource; // siapkan variabel data
+  final String description; // siapkan variabel data
+  final List<String> specs; // siapkan variabel data
 
-  const CatalogItem({ // Inisialisasi nilai variabel
-    required this.id, // Parameter properti yang diterima oleh class ini
-    required this.dbId, // Parameter properti yang diterima oleh class ini
-    required this.idKategori, // Parameter properti yang diterima oleh class ini
-    required this.name, // Parameter properti yang diterima oleh class ini
-    required this.shortName, // Parameter properti yang diterima oleh class ini
-    required this.category, // Parameter properti yang diterima oleh class ini
-    required this.type, // Parameter properti yang diterima oleh class ini
-    this.durasiHari = 1, // Parameter properti yang diterima oleh class ini
-    required this.pricePerDay, // Parameter properti yang diterima oleh class ini
-    required this.stock, // Parameter properti yang diterima oleh class ini
-    required this.imageSource, // Parameter properti yang diterima oleh class ini
-    required this.description, // Parameter properti yang diterima oleh class ini
-    required this.specs, // Parameter properti yang diterima oleh class ini
+  const CatalogItem({ // siapkan variabel data
+    required this.id, // data wajib yang diterima bagian ini
+    required this.dbId, // data wajib yang diterima bagian ini
+    required this.idKategori, // data wajib yang diterima bagian ini
+    required this.name, // data wajib yang diterima bagian ini
+    required this.shortName, // data wajib yang diterima bagian ini
+    required this.category, // data wajib yang diterima bagian ini
+    required this.type, // data wajib yang diterima bagian ini
+    this.durasiHari = 1, // data wajib yang diterima bagian ini
+    required this.pricePerDay, // data wajib yang diterima bagian ini
+    required this.stock, // data wajib yang diterima bagian ini
+    required this.imageSource, // data wajib yang diterima bagian ini
+    required this.description, // data wajib yang diterima bagian ini
+    required this.specs, // data wajib yang diterima bagian ini
   });
 
-  int get unitDailyRate => // Eksekusi pernyataan/properti program
-      type == ItemType.paket && durasiHari > 0 // Eksekusi pernyataan/properti program
-          ? (pricePerDay / durasiHari).round() // Eksekusi pernyataan/properti program
-          : pricePerDay; // Eksekusi pernyataan/properti program
+  int get unitDailyRate => // jalankan perintah ini
+      type == ItemType.paket && durasiHari > 0 // jalankan perintah ini
+          ? (pricePerDay / durasiHari).round() // jalankan perintah ini
+          : pricePerDay; // jalankan perintah ini
 
-  factory CatalogItem.fromAlatJson(Map<String, dynamic> json) { // Factory constructor untuk membuat objek dari data JSON
-    final idAlat = (json['id_alat'] as num).toInt(); // Inisialisasi nilai idAlat
-    final nama = json['nama_alat'] as String; // Inisialisasi nilai nama
-    final desc = (json['deskripsi'] as String?) ?? ''; // Inisialisasi nilai desc
-    final specs = desc // Inisialisasi nilai specs
-        .split(RegExp(r'[\n;]+')) // Eksekusi pernyataan/properti program
-        .map((e) => e.trim()) // Eksekusi pernyataan/properti program
-        .where((e) => e.isNotEmpty) // Eksekusi pernyataan/properti program
-        .toList(); // Eksekusi pernyataan/properti program
-    return CatalogItem( // Kembalikan hasil widget/nilai dari fungsi ini
-      id: 'alat-$idAlat', // Eksekusi pernyataan/properti program
-      dbId: idAlat, // Eksekusi pernyataan/properti program
-      idKategori: (json['id_kategori'] as num?)?.toInt(), // Ambil nilai field dari objek JSON respon server
-      name: nama, // Eksekusi pernyataan/properti program
-      shortName: nama, // Eksekusi pernyataan/properti program
-      category: (json['nama_kategori'] as String?) ?? 'Umum', // Ambil nilai field dari objek JSON respon server
-      type: ItemType.alat, // Eksekusi pernyataan/properti program
-      durasiHari: 1, // Eksekusi pernyataan/properti program
-      pricePerDay: (json['harga_sewa'] as num).round(), // Ambil nilai field dari objek JSON respon server
-      stock: (json['stok'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-      imageSource: (json['gambar'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-      description: desc, // Eksekusi pernyataan/properti program
-      specs: specs, // Eksekusi pernyataan/properti program
+  factory CatalogItem.fromAlatJson(Map<String, dynamic> json) { // ubah data JSON dari server jadi objek Dart
+    final idAlat = (json['id_alat'] as num).toInt(); // siapkan variabel idAlat
+    final nama = json['nama_alat'] as String; // siapkan variabel nama
+    final desc = (json['deskripsi'] as String?) ?? ''; // siapkan variabel desc
+    final specs = desc // siapkan variabel specs
+        .split(RegExp(r'[\n;]+')) // jalankan perintah ini
+        .map((e) => e.trim()) // jalankan perintah ini
+        .where((e) => e.isNotEmpty) // jalankan perintah ini
+        .toList(); // jalankan perintah ini
+    return CatalogItem( // kirim hasil baliknya
+      id: 'alat-$idAlat', // isi nilai untuk id
+      dbId: idAlat, // isi nilai untuk dbId
+      idKategori: (json['id_kategori'] as num?)?.toInt(), // ambil isi data dari respon server
+      name: nama, // isi nilai untuk name
+      shortName: nama, // isi nilai untuk shortName
+      category: (json['nama_kategori'] as String?) ?? 'Umum', // ambil isi data dari respon server
+      type: ItemType.alat, // isi nilai untuk type
+      durasiHari: 1, // isi nilai untuk durasiHari
+      pricePerDay: (json['harga_sewa'] as num).round(), // ambil isi data dari respon server
+      stock: (json['stok'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+      imageSource: (json['gambar'] as String?) ?? '', // ambil isi data dari respon server
+      description: desc, // isi nilai untuk description
+      specs: specs, // isi nilai untuk specs
     );
   }
 
-  factory CatalogItem.fromPaketJson(Map<String, dynamic> json) { // Factory constructor untuk membuat objek dari data JSON
-    final idPaket = (json['id_paket'] as num).toInt(); // Inisialisasi nilai idPaket
-    final nama = json['nama_paket'] as String; // Inisialisasi nilai nama
-    final desc = (json['deskripsi'] as String?) ?? ''; // Inisialisasi nilai desc
-    final durasi = ((json['durasi_hari'] as num?)?.toInt() ?? 1).clamp(1, 365); // Inisialisasi nilai durasi
-    final specs = desc // Inisialisasi nilai specs
-        .split(RegExp(r'[\n;+]+')) // Eksekusi pernyataan/properti program
-        .map((e) => e.trim()) // Eksekusi pernyataan/properti program
-        .where((e) => e.isNotEmpty) // Eksekusi pernyataan/properti program
-        .toList(); // Eksekusi pernyataan/properti program
-    return CatalogItem( // Kembalikan hasil widget/nilai dari fungsi ini
-      id: 'paket-$idPaket', // Eksekusi pernyataan/properti program
-      dbId: idPaket, // Eksekusi pernyataan/properti program
-      idKategori: (json['id_kategori'] as num?)?.toInt(), // Ambil nilai field dari objek JSON respon server
-      name: nama, // Eksekusi pernyataan/properti program
-      shortName: nama, // Eksekusi pernyataan/properti program
-      category: (json['nama_kategori'] as String?) ?? 'Paket', // Ambil nilai field dari objek JSON respon server
-      type: ItemType.paket, // Eksekusi pernyataan/properti program
-      durasiHari: durasi, // Eksekusi pernyataan/properti program
-      pricePerDay: (json['harga_paket'] as num).round(), // Ambil nilai field dari objek JSON respon server
-      stock: 99, // Eksekusi pernyataan/properti program
-      imageSource: (json['gambar'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-      description: desc, // Eksekusi pernyataan/properti program
-      specs: specs, // Eksekusi pernyataan/properti program
+  factory CatalogItem.fromPaketJson(Map<String, dynamic> json) { // ubah data JSON dari server jadi objek Dart
+    final idPaket = (json['id_paket'] as num).toInt(); // siapkan variabel idPaket
+    final nama = json['nama_paket'] as String; // siapkan variabel nama
+    final desc = (json['deskripsi'] as String?) ?? ''; // siapkan variabel desc
+    final durasi = ((json['durasi_hari'] as num?)?.toInt() ?? 1).clamp(1, 365); // siapkan variabel durasi
+    final specs = desc // siapkan variabel specs
+        .split(RegExp(r'[\n;+]+')) // jalankan perintah ini
+        .map((e) => e.trim()) // jalankan perintah ini
+        .where((e) => e.isNotEmpty) // jalankan perintah ini
+        .toList(); // jalankan perintah ini
+    return CatalogItem( // kirim hasil baliknya
+      id: 'paket-$idPaket', // isi nilai untuk id
+      dbId: idPaket, // isi nilai untuk dbId
+      idKategori: (json['id_kategori'] as num?)?.toInt(), // ambil isi data dari respon server
+      name: nama, // isi nilai untuk name
+      shortName: nama, // isi nilai untuk shortName
+      category: (json['nama_kategori'] as String?) ?? 'Paket', // ambil isi data dari respon server
+      type: ItemType.paket, // isi nilai untuk type
+      durasiHari: durasi, // isi nilai untuk durasiHari
+      pricePerDay: (json['harga_paket'] as num).round(), // ambil isi data dari respon server
+      stock: 99, // isi nilai untuk stock
+      imageSource: (json['gambar'] as String?) ?? '', // ambil isi data dari respon server
+      description: desc, // isi nilai untuk description
+      specs: specs, // isi nilai untuk specs
     );
   }
 }
 
-class CartEntry { // Definisi class CartEntry
-  final String itemId; // Inisialisasi nilai variabel
-  final int quantity; // Inisialisasi nilai variabel
-  final bool checked; // Inisialisasi nilai variabel
+class CartEntry { // cetakan data CartEntry
+  final String itemId; // siapkan variabel data
+  final int quantity; // siapkan variabel data
+  final bool checked; // siapkan variabel data
 
-  const CartEntry({ // Inisialisasi nilai variabel
-    required this.itemId, // Parameter properti yang diterima oleh class ini
-    required this.quantity, // Parameter properti yang diterima oleh class ini
-    this.checked = true, // Parameter properti yang diterima oleh class ini
+  const CartEntry({ // siapkan variabel data
+    required this.itemId, // data wajib yang diterima bagian ini
+    required this.quantity, // data wajib yang diterima bagian ini
+    this.checked = true, // data wajib yang diterima bagian ini
   });
 
-  CartEntry copyWith({int? quantity, bool? checked}) => CartEntry( // Eksekusi pernyataan/properti program
-        itemId: itemId, // Eksekusi pernyataan/properti program
-        quantity: quantity ?? this.quantity, // Parameter properti yang diterima oleh class ini
-        checked: checked ?? this.checked, // Parameter properti yang diterima oleh class ini
+  CartEntry copyWith({int? quantity, bool? checked}) => CartEntry( // jalankan perintah ini
+        itemId: itemId, // isi nilai untuk itemId
+        quantity: quantity ?? this.quantity, // data wajib yang diterima bagian ini
+        checked: checked ?? this.checked, // data wajib yang diterima bagian ini
       );
 
-  Map<String, dynamic> toJson() => { // Eksekusi pernyataan/properti program
-        'itemId': itemId, // Eksekusi pernyataan/properti program
-        'quantity': quantity, // Eksekusi pernyataan/properti program
-        'checked': checked, // Eksekusi pernyataan/properti program
+  Map<String, dynamic> toJson() => { // jalankan perintah ini
+        'itemId': itemId, // teks yang dikirim atau ditampilkan
+        'quantity': quantity, // teks yang dikirim atau ditampilkan
+        'checked': checked, // teks yang dikirim atau ditampilkan
       };
 
-  factory CartEntry.fromJson(Map<String, dynamic> json) => CartEntry( // Factory constructor untuk membuat objek dari data JSON
-        itemId: json['itemId'] as String, // Ambil nilai field dari objek JSON respon server
-        quantity: (json['quantity'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-        checked: json['checked'] as bool? ?? true, // Ambil nilai field dari objek JSON respon server
+  factory CartEntry.fromJson(Map<String, dynamic> json) => CartEntry( // ubah data JSON dari server jadi objek Dart
+        itemId: json['itemId'] as String, // ambil isi data dari respon server
+        quantity: (json['quantity'] as num).toInt(), // ambil isi data dari respon server
+        checked: json['checked'] as bool? ?? true, // ambil isi data dari respon server
       );
 }
 
 /// ERD Table: `detail_transaksi`
-class OrderItemSnapshot { // Definisi class OrderItemSnapshot
-  final int? idDetail; // Inisialisasi nilai variabel
-  final int? idAlat; // Inisialisasi nilai variabel
-  final int? idPaket; // Inisialisasi nilai variabel
-  final String itemId; // Inisialisasi nilai variabel
-  final String name; // Inisialisasi nilai variabel
-  final String imageSource; // Inisialisasi nilai variabel
-  final int pricePerDay; // Inisialisasi nilai variabel
-  final int quantity; // Inisialisasi nilai variabel
-  final int subtotal; // Inisialisasi nilai variabel
+class OrderItemSnapshot { // cetakan data OrderItemSnapshot
+  final int? idDetail; // siapkan variabel data
+  final int? idAlat; // siapkan variabel data
+  final int? idPaket; // siapkan variabel data
+  final String itemId; // siapkan variabel data
+  final String name; // siapkan variabel data
+  final String imageSource; // siapkan variabel data
+  final int pricePerDay; // siapkan variabel data
+  final int quantity; // siapkan variabel data
+  final int subtotal; // siapkan variabel data
 
-  const OrderItemSnapshot({ // Inisialisasi nilai variabel
-    this.idDetail, // Parameter properti yang diterima oleh class ini
-    this.idAlat, // Parameter properti yang diterima oleh class ini
-    this.idPaket, // Parameter properti yang diterima oleh class ini
-    required this.itemId, // Parameter properti yang diterima oleh class ini
-    required this.name, // Parameter properti yang diterima oleh class ini
-    required this.imageSource, // Parameter properti yang diterima oleh class ini
-    required this.pricePerDay, // Parameter properti yang diterima oleh class ini
-    required this.quantity, // Parameter properti yang diterima oleh class ini
-    int? subtotal, // Eksekusi pernyataan/properti program
-  }) : subtotal = subtotal ?? (pricePerDay * quantity); // Eksekusi pernyataan/properti program
+  const OrderItemSnapshot({ // siapkan variabel data
+    this.idDetail, // data wajib yang diterima bagian ini
+    this.idAlat, // data wajib yang diterima bagian ini
+    this.idPaket, // data wajib yang diterima bagian ini
+    required this.itemId, // data wajib yang diterima bagian ini
+    required this.name, // data wajib yang diterima bagian ini
+    required this.imageSource, // data wajib yang diterima bagian ini
+    required this.pricePerDay, // data wajib yang diterima bagian ini
+    required this.quantity, // data wajib yang diterima bagian ini
+    int? subtotal, // jalankan perintah ini
+  }) : subtotal = subtotal ?? (pricePerDay * quantity); // jalankan perintah ini
 
-  int get dailySubtotal => pricePerDay * quantity; // Eksekusi pernyataan/properti program
+  int get dailySubtotal => pricePerDay * quantity; // jalankan perintah ini
 
-  factory OrderItemSnapshot.fromJson(Map<String, dynamic> json) { // Factory constructor untuk membuat objek dari data JSON
-    final idAlat = (json['id_alat'] as num?)?.toInt(); // Inisialisasi nilai idAlat
-    final idPaket = (json['id_paket'] as num?)?.toInt(); // Inisialisasi nilai idPaket
-    final qty = (json['jumlah'] as num?)?.toInt() ?? 1; // Inisialisasi nilai qty
-    final unit = (json['harga_satuan'] as num?)?.round() ?? 0; // Inisialisasi nilai unit
-    return OrderItemSnapshot( // Kembalikan hasil widget/nilai dari fungsi ini
-      idDetail: (json['id_detail'] as num?)?.toInt(), // Ambil nilai field dari objek JSON respon server
-      idAlat: idAlat, // Eksekusi pernyataan/properti program
-      idPaket: idPaket, // Eksekusi pernyataan/properti program
-      itemId: idAlat != null ? 'alat-$idAlat' : 'paket-${idPaket ?? 0}', // Eksekusi pernyataan/properti program
-      name: (json['nama_item'] as String?) ?? 'Item Sewa', // Ambil nilai field dari objek JSON respon server
-      imageSource: (json['gambar_item'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-      pricePerDay: unit, // Eksekusi pernyataan/properti program
-      quantity: qty, // Eksekusi pernyataan/properti program
-      subtotal: (json['subtotal'] as num?)?.round() ?? (unit * qty), // Ambil nilai field dari objek JSON respon server
+  factory OrderItemSnapshot.fromJson(Map<String, dynamic> json) { // ubah data JSON dari server jadi objek Dart
+    final idAlat = (json['id_alat'] as num?)?.toInt(); // siapkan variabel idAlat
+    final idPaket = (json['id_paket'] as num?)?.toInt(); // siapkan variabel idPaket
+    final qty = (json['jumlah'] as num?)?.toInt() ?? 1; // siapkan variabel qty
+    final unit = (json['harga_satuan'] as num?)?.round() ?? 0; // siapkan variabel unit
+    return OrderItemSnapshot( // kirim hasil baliknya
+      idDetail: (json['id_detail'] as num?)?.toInt(), // ambil isi data dari respon server
+      idAlat: idAlat, // isi nilai untuk idAlat
+      idPaket: idPaket, // isi nilai untuk idPaket
+      itemId: idAlat != null ? 'alat-$idAlat' : 'paket-${idPaket ?? 0}', // isi nilai untuk itemId
+      name: (json['nama_item'] as String?) ?? 'Item Sewa', // ambil isi data dari respon server
+      imageSource: (json['gambar_item'] as String?) ?? '', // ambil isi data dari respon server
+      pricePerDay: unit, // isi nilai untuk pricePerDay
+      quantity: qty, // isi nilai untuk quantity
+      subtotal: (json['subtotal'] as num?)?.round() ?? (unit * qty), // ambil isi data dari respon server
     );
   }
 }
 
 /// ERD Table: `riwayat_kondisi`
-class RiwayatKondisiEntry { // Definisi class RiwayatKondisiEntry
-  final int idRiwayat; // Inisialisasi nilai variabel
-  final int idTransaksi; // Inisialisasi nilai variabel
-  final int? idAlat; // Inisialisasi nilai variabel
-  final String statusKondisi; // Inisialisasi nilai variabel
-  final String fotoKondisi; // Inisialisasi nilai variabel
-  final String catatan; // Inisialisasi nilai variabel
-  final String waktu; // Inisialisasi nilai variabel
+class RiwayatKondisiEntry { // cetakan data RiwayatKondisiEntry
+  final int idRiwayat; // siapkan variabel data
+  final int idTransaksi; // siapkan variabel data
+  final int? idAlat; // siapkan variabel data
+  final String statusKondisi; // siapkan variabel data
+  final String fotoKondisi; // siapkan variabel data
+  final String catatan; // siapkan variabel data
+  final String waktu; // siapkan variabel data
 
-  const RiwayatKondisiEntry({ // Inisialisasi nilai variabel
-    required this.idRiwayat, // Parameter properti yang diterima oleh class ini
-    required this.idTransaksi, // Parameter properti yang diterima oleh class ini
-    this.idAlat, // Parameter properti yang diterima oleh class ini
-    required this.statusKondisi, // Parameter properti yang diterima oleh class ini
-    required this.fotoKondisi, // Parameter properti yang diterima oleh class ini
-    required this.catatan, // Parameter properti yang diterima oleh class ini
-    required this.waktu, // Parameter properti yang diterima oleh class ini
+  const RiwayatKondisiEntry({ // siapkan variabel data
+    required this.idRiwayat, // data wajib yang diterima bagian ini
+    required this.idTransaksi, // data wajib yang diterima bagian ini
+    this.idAlat, // data wajib yang diterima bagian ini
+    required this.statusKondisi, // data wajib yang diterima bagian ini
+    required this.fotoKondisi, // data wajib yang diterima bagian ini
+    required this.catatan, // data wajib yang diterima bagian ini
+    required this.waktu, // data wajib yang diterima bagian ini
   });
 
-  factory RiwayatKondisiEntry.fromJson(Map<String, dynamic> json) => // Factory constructor untuk membuat objek dari data JSON
-      RiwayatKondisiEntry( // Eksekusi pernyataan/properti program
-        idRiwayat: (json['id_riwayat'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-        idTransaksi: (json['id_transaksi'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-        idAlat: (json['id_alat'] as num?)?.toInt(), // Ambil nilai field dari objek JSON respon server
-        statusKondisi: (json['status_kondisi'] as String?) ?? 'Baik', // Ambil nilai field dari objek JSON respon server
-        fotoKondisi: (json['foto_kondisi'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-        catatan: (json['catatan'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-        waktu: (json['waktu'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
+  factory RiwayatKondisiEntry.fromJson(Map<String, dynamic> json) => // ubah data JSON dari server jadi objek Dart
+      RiwayatKondisiEntry( // jalankan perintah ini
+        idRiwayat: (json['id_riwayat'] as num).toInt(), // ambil isi data dari respon server
+        idTransaksi: (json['id_transaksi'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+        idAlat: (json['id_alat'] as num?)?.toInt(), // ambil isi data dari respon server
+        statusKondisi: (json['status_kondisi'] as String?) ?? 'Baik', // ambil isi data dari respon server
+        fotoKondisi: (json['foto_kondisi'] as String?) ?? '', // ambil isi data dari respon server
+        catatan: (json['catatan'] as String?) ?? '', // ambil isi data dari respon server
+        waktu: (json['waktu'] as String?) ?? '', // ambil isi data dari respon server
       );
 }
 
 /// ERD Table: `transaksi_sewa`
-class RentalTransaction { // Definisi class RentalTransaction
-  final int idTransaksi; // Inisialisasi nilai variabel
-  final int idUser; // Inisialisasi nilai variabel
-  final String tenantName; // Inisialisasi nilai variabel
-  final String tenantEmail; // Inisialisasi nilai variabel
-  final String tenantPhone; // Inisialisasi nilai variabel
-  final String deliveryAddress; // Inisialisasi nilai variabel
-  final List<OrderItemSnapshot> items; // Inisialisasi nilai variabel
-  final List<RiwayatKondisiEntry> riwayatKondisi; // Inisialisasi nilai variabel
-  final DateTime startDate; // Inisialisasi nilai variabel
-  final int durationDays; // Inisialisasi nilai variabel
-  final int totalAmount; // Inisialisasi nilai variabel
-  final TxStatus status; // Inisialisasi nilai variabel
-  final String paymentMethod; // Inisialisasi nilai variabel
-  final String? buktiBayar; // Inisialisasi nilai variabel
-  final int dendaNominal; // Inisialisasi nilai variabel
-  final String? buktiDenda; // Inisialisasi nilai variabel
-  final String? waktuBayar; // Inisialisasi nilai variabel
-  final String? createdAt; // Inisialisasi nilai variabel
+class RentalTransaction { // cetakan data RentalTransaction
+  final int idTransaksi; // siapkan variabel data
+  final int idUser; // siapkan variabel data
+  final String tenantName; // siapkan variabel data
+  final String tenantEmail; // siapkan variabel data
+  final String tenantPhone; // siapkan variabel data
+  final String deliveryAddress; // siapkan variabel data
+  final List<OrderItemSnapshot> items; // siapkan variabel data
+  final List<RiwayatKondisiEntry> riwayatKondisi; // siapkan variabel data
+  final DateTime startDate; // siapkan variabel data
+  final int durationDays; // siapkan variabel data
+  final int totalAmount; // siapkan variabel data
+  final TxStatus status; // siapkan variabel data
+  final String paymentMethod; // siapkan variabel data
+  final String? buktiBayar; // siapkan variabel data
+  final int dendaNominal; // siapkan variabel data
+  final String? buktiDenda; // siapkan variabel data
+  final String? waktuBayar; // siapkan variabel data
+  final String? createdAt; // siapkan variabel data
 
-  const RentalTransaction({ // Inisialisasi nilai variabel
-    required this.idTransaksi, // Parameter properti yang diterima oleh class ini
-    required this.idUser, // Parameter properti yang diterima oleh class ini
-    required this.tenantName, // Parameter properti yang diterima oleh class ini
-    this.tenantEmail = '', // Parameter properti yang diterima oleh class ini
-    required this.tenantPhone, // Parameter properti yang diterima oleh class ini
-    required this.deliveryAddress, // Parameter properti yang diterima oleh class ini
-    required this.items, // Parameter properti yang diterima oleh class ini
-    required this.riwayatKondisi, // Parameter properti yang diterima oleh class ini
-    required this.startDate, // Parameter properti yang diterima oleh class ini
-    required this.durationDays, // Parameter properti yang diterima oleh class ini
-    required this.totalAmount, // Parameter properti yang diterima oleh class ini
-    required this.status, // Parameter properti yang diterima oleh class ini
-    required this.paymentMethod, // Parameter properti yang diterima oleh class ini
-    this.buktiBayar, // Parameter properti yang diterima oleh class ini
-    this.dendaNominal = 0, // Parameter properti yang diterima oleh class ini
-    this.buktiDenda, // Parameter properti yang diterima oleh class ini
-    this.waktuBayar, // Parameter properti yang diterima oleh class ini
-    this.createdAt, // Parameter properti yang diterima oleh class ini
+  const RentalTransaction({ // siapkan variabel data
+    required this.idTransaksi, // data wajib yang diterima bagian ini
+    required this.idUser, // data wajib yang diterima bagian ini
+    required this.tenantName, // data wajib yang diterima bagian ini
+    this.tenantEmail = '', // data wajib yang diterima bagian ini
+    required this.tenantPhone, // data wajib yang diterima bagian ini
+    required this.deliveryAddress, // data wajib yang diterima bagian ini
+    required this.items, // data wajib yang diterima bagian ini
+    required this.riwayatKondisi, // data wajib yang diterima bagian ini
+    required this.startDate, // data wajib yang diterima bagian ini
+    required this.durationDays, // data wajib yang diterima bagian ini
+    required this.totalAmount, // data wajib yang diterima bagian ini
+    required this.status, // data wajib yang diterima bagian ini
+    required this.paymentMethod, // data wajib yang diterima bagian ini
+    this.buktiBayar, // data wajib yang diterima bagian ini
+    this.dendaNominal = 0, // data wajib yang diterima bagian ini
+    this.buktiDenda, // data wajib yang diterima bagian ini
+    this.waktuBayar, // data wajib yang diterima bagian ini
+    this.createdAt, // data wajib yang diterima bagian ini
   });
 
-  String get code => 'TS-${idTransaksi.toString().padLeft(4, '0')}'; // Eksekusi pernyataan/properti program
+  String get code => 'TS-${idTransaksi.toString().padLeft(4, '0')}'; // jalankan perintah ini
 
-  DateTime get endDate => startDate.add(Duration(days: durationDays)); // Eksekusi pernyataan/properti program
+  DateTime get endDate => startDate.add(Duration(days: durationDays)); // jalankan perintah ini
 
   /// Number of days overdue if status is still `disewa` past `endDate`.
-  int get overdueDays { // Eksekusi pernyataan/properti program
+  int get overdueDays { // jalankan perintah ini
     if (status != TxStatus.disewa) return 0; // Hanya hitung telat jika status masih disewa
     final now = DateTime.now(); // Ambil waktu sekarang
     final today = DateTime(now.year, now.month, now.day); // Tanggal hari ini tanpa jam
@@ -437,185 +437,185 @@ class RentalTransaction { // Definisi class RentalTransaction
   bool get isOverdue => overdueDays > 0; // Bernilai true jika sudah melewati tanggal kembali
 
   /// Daily rate across all items, used to estimate overdue penalty (100% daily rate/day).
-  int get estimatedLateFee { // Eksekusi pernyataan/properti program
+  int get estimatedLateFee { // jalankan perintah ini
     if (overdueDays <= 0) return 0; // Tidak ada denda jika belum telat
     final dailyRate = // Hitung tarif sewa rata-rata per hari
-        durationDays > 0 ? (totalAmount / durationDays).round() : totalAmount; // Eksekusi pernyataan/properti program
+        durationDays > 0 ? (totalAmount / durationDays).round() : totalAmount; // jalankan perintah ini
     return dailyRate * overdueDays; // Estimasi denda = tarif harian x jumlah hari telat
   }
 
   /// Effective penalty fee: finalized `dendaNominal` when stored in DB, or live estimate while overdue.
-  int get effectiveLateFee => // Eksekusi pernyataan/properti program
-      dendaNominal > 0 ? dendaNominal : estimatedLateFee; // Eksekusi pernyataan/properti program
+  int get effectiveLateFee => // jalankan perintah ini
+      dendaNominal > 0 ? dendaNominal : estimatedLateFee; // jalankan perintah ini
 
-  bool get hasLatePenalty => // Eksekusi pernyataan/properti program
-      status == TxStatus.menungguDenda || // Eksekusi pernyataan/properti program
-      status == TxStatus.verifikasiDenda || // Eksekusi pernyataan/properti program
-      dendaNominal > 0 || // Eksekusi pernyataan/properti program
-      isOverdue; // Eksekusi pernyataan/properti program
+  bool get hasLatePenalty => // jalankan perintah ini
+      status == TxStatus.menungguDenda || // jalankan perintah ini
+      status == TxStatus.verifikasiDenda || // jalankan perintah ini
+      dendaNominal > 0 || // jalankan perintah ini
+      isOverdue; // jalankan perintah ini
 
-  String get summaryTitle { // Eksekusi pernyataan/properti program
-    if (items.isEmpty) return 'Sewa Alat Pertanian'; // Pengecekan kondisi percabangan
-    if (items.length == 1) return items.first.name; // Pengecekan kondisi percabangan
-    return '${items.first.name} +${items.length - 1} lainnya'; // Kembalikan hasil widget/nilai dari fungsi ini
+  String get summaryTitle { // jalankan perintah ini
+    if (items.isEmpty) return 'Sewa Alat Pertanian'; // cek kalau isiannya masih kosong
+    if (items.length == 1) return items.first.name; // cek kondisi sebelum lanjut
+    return '${items.first.name} +${items.length - 1} lainnya'; // kirim hasil baliknya
   }
 
-  RiwayatKondisiEntry? get kondisiAwalEntry => // Eksekusi pernyataan/properti program
-      riwayatKondisi.isNotEmpty ? riwayatKondisi.first : null; // Eksekusi pernyataan/properti program
+  RiwayatKondisiEntry? get kondisiAwalEntry => // jalankan perintah ini
+      riwayatKondisi.isNotEmpty ? riwayatKondisi.first : null; // jalankan perintah ini
 
-  RiwayatKondisiEntry? get kondisiAkhirEntry => // Eksekusi pernyataan/properti program
-      riwayatKondisi.length >= 2 ? riwayatKondisi.last : null; // Eksekusi pernyataan/properti program
+  RiwayatKondisiEntry? get kondisiAkhirEntry => // jalankan perintah ini
+      riwayatKondisi.length >= 2 ? riwayatKondisi.last : null; // jalankan perintah ini
 
-  factory RentalTransaction.fromJson(Map<String, dynamic> json) { // Factory constructor untuk membuat objek dari data JSON
-    final details = (json['details'] as List<dynamic>? ?? []) // Inisialisasi nilai details
-        .map((e) => OrderItemSnapshot.fromJson(e as Map<String, dynamic>)) // Eksekusi pernyataan/properti program
-        .toList(); // Eksekusi pernyataan/properti program
-    final kondisiList = (json['riwayat_kondisi'] as List<dynamic>? ?? []) // Inisialisasi nilai kondisiList
-        .map((e) => RiwayatKondisiEntry.fromJson(e as Map<String, dynamic>)) // Eksekusi pernyataan/properti program
-        .toList(); // Eksekusi pernyataan/properti program
+  factory RentalTransaction.fromJson(Map<String, dynamic> json) { // ubah data JSON dari server jadi objek Dart
+    final details = (json['details'] as List<dynamic>? ?? []) // siapkan variabel details
+        .map((e) => OrderItemSnapshot.fromJson(e as Map<String, dynamic>)) // jalankan perintah ini
+        .toList(); // jalankan perintah ini
+    final kondisiList = (json['riwayat_kondisi'] as List<dynamic>? ?? []) // siapkan variabel kondisiList
+        .map((e) => RiwayatKondisiEntry.fromJson(e as Map<String, dynamic>)) // jalankan perintah ini
+        .toList(); // jalankan perintah ini
 
-    return RentalTransaction( // Kembalikan hasil widget/nilai dari fungsi ini
-      idTransaksi: (json['id_transaksi'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-      idUser: (json['id_user'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-      tenantName: (json['nama_penyewa'] as String?) ?? 'Penyewa', // Ambil nilai field dari objek JSON respon server
-      tenantEmail: (json['email_penyewa'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-      tenantPhone: (json['no_hp_penyewa'] as String?) ?? '-', // Ambil nilai field dari objek JSON respon server
-      deliveryAddress: (json['alamat_pengiriman'] as String?) ?? '-', // Ambil nilai field dari objek JSON respon server
-      items: details, // Eksekusi pernyataan/properti program
-      riwayatKondisi: kondisiList, // Eksekusi pernyataan/properti program
-      startDate: // Eksekusi pernyataan/properti program
-          DateTime.tryParse((json['tanggal_sewa'] as String?) ?? '') ?? // Ambil nilai field dari objek JSON respon server
-              DateTime.now(), // Eksekusi pernyataan/properti program
-      durationDays: ((json['durasi_hari'] as num?)?.toInt() ?? 1).clamp(1, 365), // Ambil nilai field dari objek JSON respon server
-      totalAmount: (json['total_harga'] as num).round(), // Ambil nilai field dari objek JSON respon server
-      status: TxStatusX.fromDb(json['status'] as String?), // Ambil nilai field dari objek JSON respon server
-      paymentMethod: (json['metode_bayar'] as String?)?.isNotEmpty == true // Ambil nilai field dari objek JSON respon server
-          ? (json['metode_bayar'] as String) // Ambil nilai field dari objek JSON respon server
-          : 'Belum dipilih', // Eksekusi pernyataan/properti program
-      buktiBayar: json['bukti_bayar'] as String?, // Ambil nilai field dari objek JSON respon server
-      dendaNominal: (json['denda_nominal'] as num?)?.round() ?? 0, // Ambil nilai field dari objek JSON respon server
-      buktiDenda: json['bukti_denda'] as String?, // Ambil nilai field dari objek JSON respon server
-      waktuBayar: json['waktu_bayar'] as String?, // Ambil nilai field dari objek JSON respon server
-      createdAt: json['created_at'] as String?, // Ambil nilai field dari objek JSON respon server
+    return RentalTransaction( // kirim hasil baliknya
+      idTransaksi: (json['id_transaksi'] as num).toInt(), // ambil isi data dari respon server
+      idUser: (json['id_user'] as num).toInt(), // ambil isi data dari respon server
+      tenantName: (json['nama_penyewa'] as String?) ?? 'Penyewa', // ambil isi data dari respon server
+      tenantEmail: (json['email_penyewa'] as String?) ?? '', // ambil isi data dari respon server
+      tenantPhone: (json['no_hp_penyewa'] as String?) ?? '-', // ambil isi data dari respon server
+      deliveryAddress: (json['alamat_pengiriman'] as String?) ?? '-', // ambil isi data dari respon server
+      items: details, // isi nilai untuk items
+      riwayatKondisi: kondisiList, // isi nilai untuk riwayatKondisi
+      startDate: // isi nilai untuk startDate
+          DateTime.tryParse((json['tanggal_sewa'] as String?) ?? '') ?? // ambil isi data dari respon server
+              DateTime.now(), // jalankan perintah ini
+      durationDays: ((json['durasi_hari'] as num?)?.toInt() ?? 1).clamp(1, 365), // ambil isi data dari respon server
+      totalAmount: (json['total_harga'] as num).round(), // ambil isi data dari respon server
+      status: TxStatusX.fromDb(json['status'] as String?), // ambil isi data dari respon server
+      paymentMethod: (json['metode_bayar'] as String?)?.isNotEmpty == true // ambil isi data dari respon server
+          ? (json['metode_bayar'] as String) // ambil isi data dari respon server
+          : 'Belum dipilih', // isi nilai untuk 
+      buktiBayar: json['bukti_bayar'] as String?, // ambil isi data dari respon server
+      dendaNominal: (json['denda_nominal'] as num?)?.round() ?? 0, // ambil isi data dari respon server
+      buktiDenda: json['bukti_denda'] as String?, // ambil isi data dari respon server
+      waktuBayar: json['waktu_bayar'] as String?, // ambil isi data dari respon server
+      createdAt: json['created_at'] as String?, // ambil isi data dari respon server
     );
   }
 }
 
-class TopRentedItem { // Definisi class TopRentedItem
-  final String namaItem; // Inisialisasi nilai variabel
-  final int totalUnit; // Inisialisasi nilai variabel
-  final int totalOrder; // Inisialisasi nilai variabel
-  final int totalOmzet; // Inisialisasi nilai variabel
+class TopRentedItem { // cetakan data TopRentedItem
+  final String namaItem; // siapkan variabel data
+  final int totalUnit; // siapkan variabel data
+  final int totalOrder; // siapkan variabel data
+  final int totalOmzet; // siapkan variabel data
 
-  const TopRentedItem({ // Inisialisasi nilai variabel
-    required this.namaItem, // Parameter properti yang diterima oleh class ini
-    required this.totalUnit, // Parameter properti yang diterima oleh class ini
-    required this.totalOrder, // Parameter properti yang diterima oleh class ini
-    required this.totalOmzet, // Parameter properti yang diterima oleh class ini
+  const TopRentedItem({ // siapkan variabel data
+    required this.namaItem, // data wajib yang diterima bagian ini
+    required this.totalUnit, // data wajib yang diterima bagian ini
+    required this.totalOrder, // data wajib yang diterima bagian ini
+    required this.totalOmzet, // data wajib yang diterima bagian ini
   });
 
-  factory TopRentedItem.fromJson(Map<String, dynamic> json) => TopRentedItem( // Factory constructor untuk membuat objek dari data JSON
-        namaItem: (json['nama_item'] as String?) ?? 'Item', // Ambil nilai field dari objek JSON respon server
-        totalUnit: (json['total_unit'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-        totalOrder: (json['total_order'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-        totalOmzet: (json['total_omzet'] as num?)?.round() ?? 0, // Ambil nilai field dari objek JSON respon server
+  factory TopRentedItem.fromJson(Map<String, dynamic> json) => TopRentedItem( // ubah data JSON dari server jadi objek Dart
+        namaItem: (json['nama_item'] as String?) ?? 'Item', // ambil isi data dari respon server
+        totalUnit: (json['total_unit'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+        totalOrder: (json['total_order'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+        totalOmzet: (json['total_omzet'] as num?)?.round() ?? 0, // ambil isi data dari respon server
       );
 }
 
-class LaporanPendapatan { // Definisi class LaporanPendapatan
-  final int totalPendapatan; // Inisialisasi nilai variabel
-  final int pendapatanBulanIni; // Inisialisasi nilai variabel
-  final int totalTransaksiLunas; // Inisialisasi nilai variabel
-  final int totalTerlambat; // Inisialisasi nilai variabel
-  final List<TopRentedItem> topItems; // Inisialisasi nilai variabel
+class LaporanPendapatan { // cetakan data LaporanPendapatan
+  final int totalPendapatan; // siapkan variabel data
+  final int pendapatanBulanIni; // siapkan variabel data
+  final int totalTransaksiLunas; // siapkan variabel data
+  final int totalTerlambat; // siapkan variabel data
+  final List<TopRentedItem> topItems; // siapkan variabel data
 
-  const LaporanPendapatan({ // Inisialisasi nilai variabel
-    required this.totalPendapatan, // Parameter properti yang diterima oleh class ini
-    required this.pendapatanBulanIni, // Parameter properti yang diterima oleh class ini
-    required this.totalTransaksiLunas, // Parameter properti yang diterima oleh class ini
-    required this.totalTerlambat, // Parameter properti yang diterima oleh class ini
-    required this.topItems, // Parameter properti yang diterima oleh class ini
+  const LaporanPendapatan({ // siapkan variabel data
+    required this.totalPendapatan, // data wajib yang diterima bagian ini
+    required this.pendapatanBulanIni, // data wajib yang diterima bagian ini
+    required this.totalTransaksiLunas, // data wajib yang diterima bagian ini
+    required this.totalTerlambat, // data wajib yang diterima bagian ini
+    required this.topItems, // data wajib yang diterima bagian ini
   });
 
-  factory LaporanPendapatan.fromJson(Map<String, dynamic> json) => // Factory constructor untuk membuat objek dari data JSON
-      LaporanPendapatan( // Eksekusi pernyataan/properti program
-        totalPendapatan: (json['total_pendapatan'] as num?)?.round() ?? 0, // Ambil nilai field dari objek JSON respon server
-        pendapatanBulanIni: // Eksekusi pernyataan/properti program
-            (json['pendapatan_bulan_ini'] as num?)?.round() ?? 0, // Ambil nilai field dari objek JSON respon server
-        totalTransaksiLunas: // Eksekusi pernyataan/properti program
-            (json['total_transaksi_lunas'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-        totalTerlambat: (json['total_terlambat'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
-        topItems: (json['top_items'] as List<dynamic>? ?? []) // Ambil nilai field dari objek JSON respon server
-            .map((e) => TopRentedItem.fromJson(e as Map<String, dynamic>)) // Eksekusi pernyataan/properti program
-            .toList(), // Eksekusi pernyataan/properti program
+  factory LaporanPendapatan.fromJson(Map<String, dynamic> json) => // ubah data JSON dari server jadi objek Dart
+      LaporanPendapatan( // jalankan perintah ini
+        totalPendapatan: (json['total_pendapatan'] as num?)?.round() ?? 0, // ambil isi data dari respon server
+        pendapatanBulanIni: // isi nilai untuk pendapatanBulanIni
+            (json['pendapatan_bulan_ini'] as num?)?.round() ?? 0, // ambil isi data dari respon server
+        totalTransaksiLunas: // isi nilai untuk totalTransaksiLunas
+            (json['total_transaksi_lunas'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+        totalTerlambat: (json['total_terlambat'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
+        topItems: (json['top_items'] as List<dynamic>? ?? []) // ambil isi data dari respon server
+            .map((e) => TopRentedItem.fromJson(e as Map<String, dynamic>)) // jalankan perintah ini
+            .toList(), // jalankan perintah ini
       );
 }
 
-class ChatThreadSummary { // Definisi class ChatThreadSummary
-  final int idUser; // Inisialisasi nilai variabel
-  final String nama; // Inisialisasi nilai variabel
-  final String email; // Inisialisasi nilai variabel
-  final String noHp; // Inisialisasi nilai variabel
-  final String pesanTerakhir; // Inisialisasi nilai variabel
-  final String? waktuTerakhir; // Inisialisasi nilai variabel
-  final int unrepliedCount; // Inisialisasi nilai variabel
+class ChatThreadSummary { // cetakan data ChatThreadSummary
+  final int idUser; // siapkan variabel data
+  final String nama; // siapkan variabel data
+  final String email; // siapkan variabel data
+  final String noHp; // siapkan variabel data
+  final String pesanTerakhir; // siapkan variabel data
+  final String? waktuTerakhir; // siapkan variabel data
+  final int unrepliedCount; // siapkan variabel data
 
-  const ChatThreadSummary({ // Inisialisasi nilai variabel
-    required this.idUser, // Parameter properti yang diterima oleh class ini
-    required this.nama, // Parameter properti yang diterima oleh class ini
-    required this.email, // Parameter properti yang diterima oleh class ini
-    required this.noHp, // Parameter properti yang diterima oleh class ini
-    required this.pesanTerakhir, // Parameter properti yang diterima oleh class ini
-    this.waktuTerakhir, // Parameter properti yang diterima oleh class ini
-    this.unrepliedCount = 0, // Parameter properti yang diterima oleh class ini
+  const ChatThreadSummary({ // siapkan variabel data
+    required this.idUser, // data wajib yang diterima bagian ini
+    required this.nama, // data wajib yang diterima bagian ini
+    required this.email, // data wajib yang diterima bagian ini
+    required this.noHp, // data wajib yang diterima bagian ini
+    required this.pesanTerakhir, // data wajib yang diterima bagian ini
+    this.waktuTerakhir, // data wajib yang diterima bagian ini
+    this.unrepliedCount = 0, // data wajib yang diterima bagian ini
   });
 
-  factory ChatThreadSummary.fromJson(Map<String, dynamic> json) => // Factory constructor untuk membuat objek dari data JSON
-      ChatThreadSummary( // Eksekusi pernyataan/properti program
-        idUser: (json['id_user'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-        nama: (json['nama'] as String?) ?? 'Penyewa', // Ambil nilai field dari objek JSON respon server
-        email: (json['email'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-        noHp: (json['no_hp'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-        pesanTerakhir: (json['pesan_terakhir'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-        waktuTerakhir: json['waktu_terakhir'] as String?, // Ambil nilai field dari objek JSON respon server
-        unrepliedCount: (json['unreplied_count'] as num?)?.toInt() ?? 0, // Ambil nilai field dari objek JSON respon server
+  factory ChatThreadSummary.fromJson(Map<String, dynamic> json) => // ubah data JSON dari server jadi objek Dart
+      ChatThreadSummary( // jalankan perintah ini
+        idUser: (json['id_user'] as num).toInt(), // ambil isi data dari respon server
+        nama: (json['nama'] as String?) ?? 'Penyewa', // ambil isi data dari respon server
+        email: (json['email'] as String?) ?? '', // ambil isi data dari respon server
+        noHp: (json['no_hp'] as String?) ?? '', // ambil isi data dari respon server
+        pesanTerakhir: (json['pesan_terakhir'] as String?) ?? '', // ambil isi data dari respon server
+        waktuTerakhir: json['waktu_terakhir'] as String?, // ambil isi data dari respon server
+        unrepliedCount: (json['unreplied_count'] as num?)?.toInt() ?? 0, // ambil isi data dari respon server
       );
 }
 
 /// ERD Table: `pesan_chat`
-class ChatMessage { // Definisi class ChatMessage
-  final int idChat; // Inisialisasi nilai variabel
-  final int idPengirim; // Inisialisasi nilai variabel
-  final int idPenerima; // Inisialisasi nilai variabel
-  final String senderName; // Inisialisasi nilai variabel
-  final bool isFromAdmin; // Inisialisasi nilai variabel
-  final String text; // Inisialisasi nilai variabel
-  final String timeLabel; // Inisialisasi nilai variabel
+class ChatMessage { // cetakan data ChatMessage
+  final int idChat; // siapkan variabel data
+  final int idPengirim; // siapkan variabel data
+  final int idPenerima; // siapkan variabel data
+  final String senderName; // siapkan variabel data
+  final bool isFromAdmin; // siapkan variabel data
+  final String text; // siapkan variabel data
+  final String timeLabel; // siapkan variabel data
 
-  const ChatMessage({ // Inisialisasi nilai variabel
-    required this.idChat, // Parameter properti yang diterima oleh class ini
-    required this.idPengirim, // Parameter properti yang diterima oleh class ini
-    required this.idPenerima, // Parameter properti yang diterima oleh class ini
-    required this.senderName, // Parameter properti yang diterima oleh class ini
-    required this.isFromAdmin, // Parameter properti yang diterima oleh class ini
-    required this.text, // Parameter properti yang diterima oleh class ini
-    required this.timeLabel, // Parameter properti yang diterima oleh class ini
+  const ChatMessage({ // siapkan variabel data
+    required this.idChat, // data wajib yang diterima bagian ini
+    required this.idPengirim, // data wajib yang diterima bagian ini
+    required this.idPenerima, // data wajib yang diterima bagian ini
+    required this.senderName, // data wajib yang diterima bagian ini
+    required this.isFromAdmin, // data wajib yang diterima bagian ini
+    required this.text, // data wajib yang diterima bagian ini
+    required this.timeLabel, // data wajib yang diterima bagian ini
   });
 
-  factory ChatMessage.fromJson(Map<String, dynamic> json) { // Factory constructor untuk membuat objek dari data JSON
-    final rawWaktu = (json['waktu'] as String?) ?? ''; // Inisialisasi nilai rawWaktu
-    String hhmm = rawWaktu; // Eksekusi pernyataan/properti program
-    if (rawWaktu.length >= 16) { // Pengecekan kondisi percabangan
-      hhmm = rawWaktu.substring(11, 16); // Eksekusi pernyataan/properti program
+  factory ChatMessage.fromJson(Map<String, dynamic> json) { // ubah data JSON dari server jadi objek Dart
+    final rawWaktu = (json['waktu'] as String?) ?? ''; // siapkan variabel rawWaktu
+    String hhmm = rawWaktu; // jalankan perintah ini
+    if (rawWaktu.length >= 16) { // cek kondisi sebelum lanjut
+      hhmm = rawWaktu.substring(11, 16); // jalankan perintah ini
     }
-    return ChatMessage( // Kembalikan hasil widget/nilai dari fungsi ini
-      idChat: (json['id_chat'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-      idPengirim: (json['id_pengirim'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-      idPenerima: (json['id_penerima'] as num).toInt(), // Ambil nilai field dari objek JSON respon server
-      senderName: (json['nama_pengirim'] as String?) ?? 'Pengguna', // Ambil nilai field dari objek JSON respon server
-      isFromAdmin: json['role_pengirim'] == 'admin', // Ambil nilai field dari objek JSON respon server
-      text: (json['pesan'] as String?) ?? '', // Ambil nilai field dari objek JSON respon server
-      timeLabel: hhmm, // Eksekusi pernyataan/properti program
+    return ChatMessage( // kirim hasil baliknya
+      idChat: (json['id_chat'] as num).toInt(), // ambil isi data dari respon server
+      idPengirim: (json['id_pengirim'] as num).toInt(), // ambil isi data dari respon server
+      idPenerima: (json['id_penerima'] as num).toInt(), // ambil isi data dari respon server
+      senderName: (json['nama_pengirim'] as String?) ?? 'Pengguna', // ambil isi data dari respon server
+      isFromAdmin: json['role_pengirim'] == 'admin', // ambil isi data dari respon server
+      text: (json['pesan'] as String?) ?? '', // ambil isi data dari respon server
+      timeLabel: hhmm, // isi nilai untuk timeLabel
     );
   }
 }

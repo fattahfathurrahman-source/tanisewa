@@ -1,71 +1,71 @@
 <?php
-declare(strict_types=1); // Aktifkan mode tipe data ketat di PHP
-require_once __DIR__ . '/config.php'; // Muat file konfigurasi dan helper utama API
+declare(strict_types=1); // aktifkan aturan tipe data ketat di PHP
+require_once __DIR__ . '/config.php'; // panggil file pengaturan koneksi database
 
 /**
  * Counts how many trailing incoming messages in a 1-on-1 thread have NOT been replied to
  * by $viewerId yet. Once $viewerId sends a reply (so the latest message is from $viewerId),
  * the unreplied count becomes 0!
  */
-function countUnrepliedInPair(PDO $pdo, int $viewerId, int $partnerId): int { // Definisi fungsi pembantu di backend PHP
-    if ($viewerId <= 0 || $partnerId <= 0) { // Pengecekan kondisi logika endpoint
-        return 0; // Kembalikan nilai hasil fungsi
+function countUnrepliedInPair(PDO $pdo, int $viewerId, int $partnerId): int { // buat fungsi bantu countUnrepliedInPair
+    if ($viewerId <= 0 || $partnerId <= 0) { // cek kondisi sebelum lanjut
+        return 0; // kembalikan hasil fungsinya
     }
     // Find id_chat of the latest message sent BY $viewerId TO $partnerId
-    $lastReplyStmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        'SELECT COALESCE(MAX(id_chat), 0) FROM pesan_chat WHERE id_pengirim = ? AND id_penerima = ?' // Eksekusi instruksi backend PHP
+    $lastReplyStmt = $pdo->prepare( // siapkan perintah SQL ke database
+        'SELECT COALESCE(MAX(id_chat), 0) FROM pesan_chat WHERE id_pengirim = ? AND id_penerima = ?' // jalankan perintah PHP ini
     );
-    $lastReplyStmt->execute([$viewerId, $partnerId]); // Jalankan query SQL dengan parameter yang diikat
-    $lastMyChatId = (int)$lastReplyStmt->fetchColumn(); // Ambil baris hasil query dari database MySQL
+    $lastReplyStmt->execute([$viewerId, $partnerId]); // jalankan perintah SQL tadi dengan datanya
+    $lastMyChatId = (int)$lastReplyStmt->fetchColumn(); // ambil hasil datanya dari database
 
     // Count incoming messages from $partnerId to $viewerId AFTER $lastMyChatId
-    $incomingStmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        'SELECT COUNT(*) FROM pesan_chat WHERE id_pengirim = ? AND id_penerima = ? AND id_chat > ?' // Eksekusi instruksi backend PHP
+    $incomingStmt = $pdo->prepare( // siapkan perintah SQL ke database
+        'SELECT COUNT(*) FROM pesan_chat WHERE id_pengirim = ? AND id_penerima = ? AND id_chat > ?' // jalankan perintah PHP ini
     );
-    $incomingStmt->execute([$partnerId, $viewerId, $lastMyChatId]); // Jalankan query SQL dengan parameter yang diikat
-    return (int)$incomingStmt->fetchColumn(); // Ambil baris hasil query dari database MySQL
+    $incomingStmt->execute([$partnerId, $viewerId, $lastMyChatId]); // jalankan perintah SQL tadi dengan datanya
+    return (int)$incomingStmt->fetchColumn(); // ambil hasil datanya dari database
 }
 
-try { // Blok eksekusi aman untuk menangkap error server
-    $pdo = getPdo(); // Buka koneksi PDO ke database MySQL
-    $user = requireAuth($pdo); // Verifikasi token login user yang sedang mengakses API
+try { // coba jalankan perintah di bawah ini
+    $pdo = getPdo(); // buka sambungan ke database MySQL
+    $user = requireAuth($pdo); // pastikan user sudah login dan tokennya sah
 
-    $adminRow = $pdo->query('SELECT id_user, nama, email FROM users WHERE role = "admin" ORDER BY id_user ASC LIMIT 1')->fetch(); // Ambil baris hasil query dari database MySQL
-    $adminId = $adminRow ? (int)$adminRow['id_user'] : 1; // Eksekusi instruksi backend PHP
+    $adminRow = $pdo->query('SELECT id_user, nama, email FROM users WHERE role = "admin" ORDER BY id_user ASC LIMIT 1')->fetch(); // ambil hasil datanya dari database
+    $adminId = $adminRow ? (int)$adminRow['id_user'] : 1; // olah isi variabel $adminId
 
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') { // Pengecekan kondisi logika endpoint
-        $action = $_GET['action'] ?? 'messages'; // Eksekusi instruksi backend PHP
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') { // cek kondisi sebelum lanjut
+        $action = $_GET['action'] ?? 'messages'; // olah isi variabel $action
 
         // Fast lightweight badge endpoint: returns unreplied message count for topbar icon
-        if ($action === 'unread_count') { // Pengecekan kondisi logika endpoint
-            if ($user['role'] === 'admin') { // Pengecekan kondisi logika endpoint
-                $penyewaIds = $pdo->query('SELECT id_user FROM users WHERE role = "penyewa"')->fetchAll(PDO::FETCH_COLUMN); // Ambil baris hasil query dari database MySQL
-                $totalUnreplied = 0; // Eksekusi instruksi backend PHP
-                $byPartner = []; // Eksekusi instruksi backend PHP
-                foreach ($penyewaIds as $pid) { // Perulangan memproses setiap baris data
-                    $c = countUnrepliedInPair($pdo, $user['id_user'], (int)$pid); // Eksekusi instruksi backend PHP
-                    if ($c > 0) { // Pengecekan kondisi logika endpoint
-                        $totalUnreplied += $c; // Eksekusi instruksi backend PHP
-                        $byPartner[(int)$pid] = $c; // Eksekusi instruksi backend PHP
+        if ($action === 'unread_count') { // cek kondisi sebelum lanjut
+            if ($user['role'] === 'admin') { // cek kondisi sebelum lanjut
+                $penyewaIds = $pdo->query('SELECT id_user FROM users WHERE role = "penyewa"')->fetchAll(PDO::FETCH_COLUMN); // ambil hasil datanya dari database
+                $totalUnreplied = 0; // olah isi variabel $totalUnreplied
+                $byPartner = []; // olah isi variabel $byPartner
+                foreach ($penyewaIds as $pid) { // ulang untuk setiap baris data
+                    $c = countUnrepliedInPair($pdo, $user['id_user'], (int)$pid); // olah isi variabel $c
+                    if ($c > 0) { // cek kondisi sebelum lanjut
+                        $totalUnreplied += $c; // olah isi variabel $totalUnreplied +
+                        $byPartner[(int)$pid] = $c; // olah isi variabel $byPartner[(int)$pid]
                     }
                 }
-                jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                    'ok' => true, // Eksekusi instruksi backend PHP
-                    'unreplied_count' => $totalUnreplied, // Eksekusi instruksi backend PHP
-                    'by_partner' => $byPartner, // Eksekusi instruksi backend PHP
+                jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                    'ok' => true, // jalankan perintah PHP ini
+                    'unreplied_count' => $totalUnreplied, // jalankan perintah PHP ini
+                    'by_partner' => $byPartner, // jalankan perintah PHP ini
                 ]);
-            } else { // Eksekusi instruksi backend PHP
-                $count = countUnrepliedInPair($pdo, $user['id_user'], $adminId); // Eksekusi instruksi backend PHP
-                jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                    'ok' => true, // Eksekusi instruksi backend PHP
-                    'unreplied_count' => $count, // Eksekusi instruksi backend PHP
+            } else { // jalankan perintah PHP ini
+                $count = countUnrepliedInPair($pdo, $user['id_user'], $adminId); // olah isi variabel $count
+                jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                    'ok' => true, // jalankan perintah PHP ini
+                    'unreplied_count' => $count, // jalankan perintah PHP ini
                 ]);
             }
         }
 
         // Admin thread list: all registered penyewa with latest message + unreplied_count per tenant!
-        if ($action === 'threads' && $user['role'] === 'admin') { // Pengecekan kondisi logika endpoint
-            $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+        if ($action === 'threads' && $user['role'] === 'admin') { // cek kondisi sebelum lanjut
+            $stmt = $pdo->prepare( // siapkan perintah SQL ke database
                 'SELECT u.id_user, u.nama, u.email, u.no_hp,
                         (SELECT p.pesan FROM pesan_chat p
                          WHERE (p.id_pengirim = u.id_user AND p.id_penerima = ?)
@@ -79,49 +79,49 @@ try { // Blok eksekusi aman untuk menangkap error server
                  WHERE u.role = "penyewa"
                  ORDER BY COALESCE(waktu_terakhir, u.created_at) DESC'
             );
-            $stmt->execute([$user['id_user'], $user['id_user'], $user['id_user'], $user['id_user']]); // Jalankan query SQL dengan parameter yang diikat
-            $threads = []; // Eksekusi instruksi backend PHP
-            $totalUnreplied = 0; // Eksekusi instruksi backend PHP
-            foreach ($stmt->fetchAll() as $t) { // Ambil baris hasil query dari database MySQL
-                $pid = (int)$t['id_user']; // Eksekusi instruksi backend PHP
-                $unreplied = countUnrepliedInPair($pdo, $user['id_user'], $pid); // Eksekusi instruksi backend PHP
-                $totalUnreplied += $unreplied; // Eksekusi instruksi backend PHP
-                $threads[] = [ // Eksekusi instruksi backend PHP
-                    'id_user' => $pid, // Eksekusi instruksi backend PHP
-                    'nama' => $t['nama'], // Eksekusi instruksi backend PHP
-                    'email' => $t['email'], // Eksekusi instruksi backend PHP
-                    'no_hp' => (string)($t['no_hp'] ?? ''), // Eksekusi instruksi backend PHP
-                    'pesan_terakhir' => (string)($t['pesan_terakhir'] ?? 'Belum ada percakapan'), // Eksekusi instruksi backend PHP
-                    'waktu_terakhir' => $t['waktu_terakhir'], // Eksekusi instruksi backend PHP
-                    'unreplied_count' => $unreplied, // Eksekusi instruksi backend PHP
+            $stmt->execute([$user['id_user'], $user['id_user'], $user['id_user'], $user['id_user']]); // jalankan perintah SQL tadi dengan datanya
+            $threads = []; // olah isi variabel $threads
+            $totalUnreplied = 0; // olah isi variabel $totalUnreplied
+            foreach ($stmt->fetchAll() as $t) { // ambil hasil datanya dari database
+                $pid = (int)$t['id_user']; // olah isi variabel $pid
+                $unreplied = countUnrepliedInPair($pdo, $user['id_user'], $pid); // olah isi variabel $unreplied
+                $totalUnreplied += $unreplied; // olah isi variabel $totalUnreplied +
+                $threads[] = [ // olah isi variabel $threads[]
+                    'id_user' => $pid, // jalankan perintah PHP ini
+                    'nama' => $t['nama'], // jalankan perintah PHP ini
+                    'email' => $t['email'], // jalankan perintah PHP ini
+                    'no_hp' => (string)($t['no_hp'] ?? ''), // jalankan perintah PHP ini
+                    'pesan_terakhir' => (string)($t['pesan_terakhir'] ?? 'Belum ada percakapan'), // jalankan perintah PHP ini
+                    'waktu_terakhir' => $t['waktu_terakhir'], // jalankan perintah PHP ini
+                    'unreplied_count' => $unreplied, // jalankan perintah PHP ini
                 ];
             }
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'unreplied_count' => $totalUnreplied, // Eksekusi instruksi backend PHP
-                'threads' => $threads, // Eksekusi instruksi backend PHP
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'unreplied_count' => $totalUnreplied, // jalankan perintah PHP ini
+                'threads' => $threads, // jalankan perintah PHP ini
             ]);
         }
 
-        if ($user['role'] === 'admin') { // Pengecekan kondisi logika endpoint
-            $partnerId = (int)($_GET['partner_id'] ?? 0); // Eksekusi instruksi backend PHP
-            if ($partnerId <= 0) { // Pengecekan kondisi logika endpoint
-                $firstPenyewa = $pdo->query('SELECT id_user FROM users WHERE role = "penyewa" ORDER BY id_user ASC LIMIT 1')->fetch(); // Ambil baris hasil query dari database MySQL
-                $partnerId = $firstPenyewa ? (int)$firstPenyewa['id_user'] : 0; // Eksekusi instruksi backend PHP
+        if ($user['role'] === 'admin') { // cek kondisi sebelum lanjut
+            $partnerId = (int)($_GET['partner_id'] ?? 0); // olah isi variabel $partnerId
+            if ($partnerId <= 0) { // cek kondisi sebelum lanjut
+                $firstPenyewa = $pdo->query('SELECT id_user FROM users WHERE role = "penyewa" ORDER BY id_user ASC LIMIT 1')->fetch(); // ambil hasil datanya dari database
+                $partnerId = $firstPenyewa ? (int)$firstPenyewa['id_user'] : 0; // olah isi variabel $partnerId
             }
-        } else { // Eksekusi instruksi backend PHP
-            $partnerId = $adminId; // Eksekusi instruksi backend PHP
+        } else { // jalankan perintah PHP ini
+            $partnerId = $adminId; // olah isi variabel $partnerId
         }
 
-        if ($partnerId <= 0) { // Pengecekan kondisi logika endpoint
-            jsonResponse(['ok' => true, 'messages' => [], 'partner' => null, 'unreplied_count' => 0]); // Kirim hasil respon sukses berformat JSON ke aplikasi
+        if ($partnerId <= 0) { // cek kondisi sebelum lanjut
+            jsonResponse(['ok' => true, 'messages' => [], 'partner' => null, 'unreplied_count' => 0]); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
         }
 
-        $pStmt = $pdo->prepare('SELECT id_user, nama, email, role FROM users WHERE id_user = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $pStmt->execute([$partnerId]); // Jalankan query SQL dengan parameter yang diikat
-        $partner = $pStmt->fetch(); // Ambil baris hasil query dari database MySQL
+        $pStmt = $pdo->prepare('SELECT id_user, nama, email, role FROM users WHERE id_user = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $pStmt->execute([$partnerId]); // jalankan perintah SQL tadi dengan datanya
+        $partner = $pStmt->fetch(); // ambil hasil datanya dari database
 
-        $mStmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+        $mStmt = $pdo->prepare( // siapkan perintah SQL ke database
             'SELECT c.id_chat, c.id_pengirim, c.id_penerima, c.pesan, c.waktu,
                     u.nama AS nama_pengirim, u.role AS role_pengirim
              FROM pesan_chat c
@@ -130,73 +130,73 @@ try { // Blok eksekusi aman untuk menangkap error server
                 OR (c.id_pengirim = ? AND c.id_penerima = ?)
              ORDER BY c.waktu ASC, c.id_chat ASC'
         );
-        $mStmt->execute([$user['id_user'], $partnerId, $partnerId, $user['id_user']]); // Jalankan query SQL dengan parameter yang diikat
+        $mStmt->execute([$user['id_user'], $partnerId, $partnerId, $user['id_user']]); // jalankan perintah SQL tadi dengan datanya
 
-        $messages = []; // Eksekusi instruksi backend PHP
-        foreach ($mStmt->fetchAll() as $m) { // Ambil baris hasil query dari database MySQL
-            $messages[] = [ // Eksekusi instruksi backend PHP
-                'id_chat' => (int)$m['id_chat'], // Eksekusi instruksi backend PHP
-                'id_pengirim' => (int)$m['id_pengirim'], // Eksekusi instruksi backend PHP
-                'id_penerima' => (int)$m['id_penerima'], // Eksekusi instruksi backend PHP
-                'nama_pengirim' => $m['nama_pengirim'], // Eksekusi instruksi backend PHP
-                'role_pengirim' => $m['role_pengirim'], // Eksekusi instruksi backend PHP
-                'pesan' => $m['pesan'], // Eksekusi instruksi backend PHP
-                'waktu' => $m['waktu'], // Eksekusi instruksi backend PHP
+        $messages = []; // olah isi variabel $messages
+        foreach ($mStmt->fetchAll() as $m) { // ambil hasil datanya dari database
+            $messages[] = [ // olah isi variabel $messages[]
+                'id_chat' => (int)$m['id_chat'], // jalankan perintah PHP ini
+                'id_pengirim' => (int)$m['id_pengirim'], // jalankan perintah PHP ini
+                'id_penerima' => (int)$m['id_penerima'], // jalankan perintah PHP ini
+                'nama_pengirim' => $m['nama_pengirim'], // jalankan perintah PHP ini
+                'role_pengirim' => $m['role_pengirim'], // jalankan perintah PHP ini
+                'pesan' => $m['pesan'], // jalankan perintah PHP ini
+                'waktu' => $m['waktu'], // jalankan perintah PHP ini
             ];
         }
 
-        if ($user['role'] === 'admin') { // Pengecekan kondisi logika endpoint
-            $penyewaIds = $pdo->query('SELECT id_user FROM users WHERE role = "penyewa"')->fetchAll(PDO::FETCH_COLUMN); // Ambil baris hasil query dari database MySQL
-            $unrepliedTotal = 0; // Eksekusi instruksi backend PHP
-            foreach ($penyewaIds as $pid) { // Perulangan memproses setiap baris data
-                $unrepliedTotal += countUnrepliedInPair($pdo, $user['id_user'], (int)$pid); // Eksekusi instruksi backend PHP
+        if ($user['role'] === 'admin') { // cek kondisi sebelum lanjut
+            $penyewaIds = $pdo->query('SELECT id_user FROM users WHERE role = "penyewa"')->fetchAll(PDO::FETCH_COLUMN); // ambil hasil datanya dari database
+            $unrepliedTotal = 0; // olah isi variabel $unrepliedTotal
+            foreach ($penyewaIds as $pid) { // ulang untuk setiap baris data
+                $unrepliedTotal += countUnrepliedInPair($pdo, $user['id_user'], (int)$pid); // olah isi variabel $unrepliedTotal +
             }
-        } else { // Eksekusi instruksi backend PHP
-            $unrepliedTotal = countUnrepliedInPair($pdo, $user['id_user'], $adminId); // Eksekusi instruksi backend PHP
+        } else { // jalankan perintah PHP ini
+            $unrepliedTotal = countUnrepliedInPair($pdo, $user['id_user'], $adminId); // olah isi variabel $unrepliedTotal
         }
 
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'unreplied_count' => $unrepliedTotal, // Eksekusi instruksi backend PHP
-            'partner' => $partner ? [ // Eksekusi instruksi backend PHP
-                'id_user' => (int)$partner['id_user'], // Eksekusi instruksi backend PHP
-                'nama' => $partner['nama'], // Eksekusi instruksi backend PHP
-                'email' => $partner['email'], // Eksekusi instruksi backend PHP
-                'role' => $partner['role'], // Eksekusi instruksi backend PHP
-            ] : null, // Eksekusi instruksi backend PHP
-            'messages' => $messages, // Eksekusi instruksi backend PHP
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'unreplied_count' => $unrepliedTotal, // jalankan perintah PHP ini
+            'partner' => $partner ? [ // jalankan perintah PHP ini
+                'id_user' => (int)$partner['id_user'], // jalankan perintah PHP ini
+                'nama' => $partner['nama'], // jalankan perintah PHP ini
+                'email' => $partner['email'], // jalankan perintah PHP ini
+                'role' => $partner['role'], // jalankan perintah PHP ini
+            ] : null, // jalankan perintah PHP ini
+            'messages' => $messages, // jalankan perintah PHP ini
         ]);
     }
 
-    if ($_SERVER['REQUEST_METHOD'] === 'POST') { // Pengecekan kondisi logika endpoint
-        $in = readJsonInput(); // Baca dan parse data JSON yang dikirim dari aplikasi
-        $pesan = trim((string)($in['pesan'] ?? '')); // Eksekusi instruksi backend PHP
-        if ($pesan === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Isi pesan tidak boleh kosong.'); // Kirim pesan error berformat JSON ke aplikasi
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') { // cek kondisi sebelum lanjut
+        $in = readJsonInput(); // ambil data JSON yang dikirim dari aplikasi
+        $pesan = trim((string)($in['pesan'] ?? '')); // olah isi variabel $pesan
+        if ($pesan === '') { // cek kondisi sebelum lanjut
+            jsonError('Isi pesan tidak boleh kosong.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        if ($user['role'] === 'admin') { // Pengecekan kondisi logika endpoint
-            $idPenerima = (int)($in['id_penerima'] ?? 0); // Eksekusi instruksi backend PHP
-            if ($idPenerima <= 0) { // Pengecekan kondisi logika endpoint
-                jsonError('Pilih penyewa penerima pesan terlebih dahulu.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($user['role'] === 'admin') { // cek kondisi sebelum lanjut
+            $idPenerima = (int)($in['id_penerima'] ?? 0); // olah isi variabel $idPenerima
+            if ($idPenerima <= 0) { // cek kondisi sebelum lanjut
+                jsonError('Pilih penyewa penerima pesan terlebih dahulu.'); // kirim pesan error ke aplikasi dalam bentuk JSON
             }
-        } else { // Eksekusi instruksi backend PHP
-            $idPenerima = $adminId; // Eksekusi instruksi backend PHP
+        } else { // jalankan perintah PHP ini
+            $idPenerima = $adminId; // olah isi variabel $idPenerima
         }
 
-        $ins = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-            'INSERT INTO pesan_chat (id_pengirim, id_penerima, pesan, waktu) VALUES (?, ?, ?, NOW())' // Eksekusi instruksi backend PHP
+        $ins = $pdo->prepare( // siapkan perintah SQL ke database
+            'INSERT INTO pesan_chat (id_pengirim, id_penerima, pesan, waktu) VALUES (?, ?, ?, NOW())' // jalankan perintah PHP ini
         );
-        $ins->execute([$user['id_user'], $idPenerima, $pesan]); // Jalankan query SQL dengan parameter yang diikat
+        $ins->execute([$user['id_user'], $idPenerima, $pesan]); // jalankan perintah SQL tadi dengan datanya
 
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'id_chat' => (int)$pdo->lastInsertId(), // Eksekusi instruksi backend PHP
-            'waktu' => date('Y-m-d H:i:s'), // Eksekusi instruksi backend PHP
-        ], 201); // Eksekusi instruksi backend PHP
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'id_chat' => (int)$pdo->lastInsertId(), // jalankan perintah PHP ini
+            'waktu' => date('Y-m-d H:i:s'), // jalankan perintah PHP ini
+        ], 201); // jalankan perintah PHP ini
     }
 
-    jsonError('Metode tidak didukung.', 405); // Kirim pesan error berformat JSON ke aplikasi
-} catch (Throwable $e) { // Tangani error dan kembalikan respon JSON error
-    jsonError('Kesalahan server chat: ' . $e->getMessage(), 500); // Kirim pesan error berformat JSON ke aplikasi
+    jsonError('Metode tidak didukung.', 405); // kirim pesan error ke aplikasi dalam bentuk JSON
+} catch (Throwable $e) { // kalau ada error, kirim pesan gagalnya
+    jsonError('Kesalahan server chat: ' . $e->getMessage(), 500); // kirim pesan error ke aplikasi dalam bentuk JSON
 }

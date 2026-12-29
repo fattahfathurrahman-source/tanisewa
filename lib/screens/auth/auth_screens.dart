@@ -1,51 +1,51 @@
-import 'package:flutter/material.dart'; // Import pustaka/modul package:flutter/material.dart
+import 'package:flutter/material.dart'; // ambil modul material.dart
 
-import '../../models/tanisewa_models.dart'; // Import pustaka/modul ../../models/tanisewa_models.dart
-import '../../routes/tanisewa_routes.dart'; // Import pustaka/modul ../../routes/tanisewa_routes.dart
-import '../../services/tanisewa_api.dart'; // Import pustaka/modul ../../services/tanisewa_api.dart
-import '../../state/tanisewa_state.dart'; // Import pustaka/modul ../../state/tanisewa_state.dart
-import '../../theme/tanisewa_theme.dart'; // Import pustaka/modul ../../theme/tanisewa_theme.dart
-import '../../widgets/tanisewa_widgets.dart'; // Import pustaka/modul ../../widgets/tanisewa_widgets.dart
+import '../../models/tanisewa_models.dart'; // ambil modul tanisewa_models.dart
+import '../../routes/tanisewa_routes.dart'; // ambil modul tanisewa_routes.dart
+import '../../services/tanisewa_api.dart'; // ambil modul tanisewa_api.dart
+import '../../state/tanisewa_state.dart'; // ambil modul tanisewa_state.dart
+import '../../theme/tanisewa_theme.dart'; // ambil modul tanisewa_theme.dart
+import '../../widgets/tanisewa_widgets.dart'; // ambil modul tanisewa_widgets.dart
 
 /// Real Authentication Login Screen (`/login`) connected to XAMPP MySQL `users`.
 
-part 'login_screen.dart'; // Sertakan sub-file login_screen.dart
-part 'register_screen.dart'; // Sertakan sub-file register_screen.dart
+part 'login_screen.dart'; // masukkan bagian file login_screen.dart
+part 'register_screen.dart'; // masukkan bagian file register_screen.dart
 
-class _AuthSegmentedSwitcher extends StatelessWidget { // Definisi class _AuthSegmentedSwitcher
-  final bool isLoginActive; // Inisialisasi nilai variabel
-  final VoidCallback onTapLogin; // Inisialisasi nilai variabel
-  final VoidCallback onTapRegister; // Inisialisasi nilai variabel
+class _AuthSegmentedSwitcher extends StatelessWidget { // cetakan data _AuthSegmentedSwitcher
+  final bool isLoginActive; // siapkan variabel data
+  final VoidCallback onTapLogin; // siapkan variabel data
+  final VoidCallback onTapRegister; // siapkan variabel data
 
-  const _AuthSegmentedSwitcher({ // Inisialisasi nilai variabel
-    required this.isLoginActive, // Parameter properti yang diterima oleh class ini
-    required this.onTapLogin, // Parameter properti yang diterima oleh class ini
-    required this.onTapRegister, // Parameter properti yang diterima oleh class ini
+  const _AuthSegmentedSwitcher({ // siapkan variabel data
+    required this.isLoginActive, // data wajib yang diterima bagian ini
+    required this.onTapLogin, // data wajib yang diterima bagian ini
+    required this.onTapRegister, // data wajib yang diterima bagian ini
   });
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
-    return Container( // Kembalikan hasil widget/nilai dari fungsi ini
-      padding: const EdgeInsets.all(TaniSewaSpacing.gutterXs), // Pengaturan jarak isi di dalam elemen
-      decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
-        color: TaniSewaColors.surfaceContainer, // Pengaturan warna elemen
-        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // Pembulatan sudut kotak
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
+    return Container( // kirim hasil baliknya
+      padding: const EdgeInsets.all(TaniSewaSpacing.gutterXs), // atur jarak di dalam kotak
+      decoration: BoxDecoration( // pengaturan warna dan sudut kotak
+        color: TaniSewaColors.surfaceContainer, // atur warna
+        borderRadius: BorderRadius.circular(TaniSewaRadius.def), // bikin sudut kotak agak melengkung
       ),
-      child: Row( // Susun widget anak secara horizontal (kiri ke kanan)
-        children: [ // Daftar widget anak di dalam tata letak ini
-          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
-            child: _SegmentButton( // Widget anak di dalam pembungkus ini
-              label: 'Masuk', // Teks label yang ditampilkan pada komponen
-              active: isLoginActive, // Eksekusi pernyataan/properti program
-              onTap: onTapLogin, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+      child: Row( // susun ke samping (kiri ke kanan)
+        children: [ // isi komponen di dalamnya
+          Expanded( // isi sisa ruang yang masih kosong
+            child: _SegmentButton( // komponen tunggal di dalamnya
+              label: 'Masuk', // tulisan pada tombol/label
+              active: isLoginActive, // isi nilai untuk active
+              onTap: onTapLogin, // aksi saat tombol ditekan atau diubah
             ),
           ),
-          const SizedBox(width: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
-          Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
-            child: _SegmentButton( // Widget anak di dalam pembungkus ini
-              label: 'Register', // Teks label yang ditampilkan pada komponen
-              active: !isLoginActive, // Eksekusi pernyataan/properti program
-              onTap: onTapRegister, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
+          const SizedBox(width: TaniSewaSpacing.gutterXs), // siapkan variabel data
+          Expanded( // isi sisa ruang yang masih kosong
+            child: _SegmentButton( // komponen tunggal di dalamnya
+              label: 'Register', // tulisan pada tombol/label
+              active: !isLoginActive, // isi nilai untuk active
+              onTap: onTapRegister, // aksi saat tombol ditekan atau diubah
             ),
           ),
         ],
@@ -54,38 +54,38 @@ class _AuthSegmentedSwitcher extends StatelessWidget { // Definisi class _AuthSe
   }
 }
 
-class _SegmentButton extends StatelessWidget { // Definisi class _SegmentButton
-  final String label; // Inisialisasi nilai variabel
-  final bool active; // Inisialisasi nilai variabel
-  final VoidCallback onTap; // Inisialisasi nilai variabel
+class _SegmentButton extends StatelessWidget { // cetakan data _SegmentButton
+  final String label; // siapkan variabel data
+  final bool active; // siapkan variabel data
+  final VoidCallback onTap; // siapkan variabel data
 
-  const _SegmentButton({ // Inisialisasi nilai variabel
-    required this.label, // Parameter properti yang diterima oleh class ini
-    required this.active, // Parameter properti yang diterima oleh class ini
-    required this.onTap, // Parameter properti yang diterima oleh class ini
+  const _SegmentButton({ // siapkan variabel data
+    required this.label, // data wajib yang diterima bagian ini
+    required this.active, // data wajib yang diterima bagian ini
+    required this.onTap, // data wajib yang diterima bagian ini
   });
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
-    return Material( // Kembalikan hasil widget/nilai dari fungsi ini
-      color: active // Pengaturan warna elemen
-          ? TaniSewaColors.surfaceContainerLowest // Eksekusi pernyataan/properti program
-          : Colors.transparent, // Eksekusi pernyataan/properti program
-      borderRadius: BorderRadius.circular(TaniSewaRadius.sm), // Pembulatan sudut kotak
-      child: InkWell( // Widget anak di dalam pembungkus ini
-        borderRadius: BorderRadius.circular(TaniSewaRadius.sm), // Pembulatan sudut kotak
-        onTap: onTap, // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-        child: Padding( // Beri jarak ruang di sekeliling widget anak
-          padding: const EdgeInsets.symmetric( // Pengaturan jarak isi di dalam elemen
-            vertical: TaniSewaSpacing.gutterSm, // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
+    return Material( // kirim hasil baliknya
+      color: active // atur warna
+          ? TaniSewaColors.surfaceContainerLowest // jalankan perintah ini
+          : Colors.transparent, // isi nilai untuk 
+      borderRadius: BorderRadius.circular(TaniSewaRadius.sm), // bikin sudut kotak agak melengkung
+      child: InkWell( // komponen tunggal di dalamnya
+        borderRadius: BorderRadius.circular(TaniSewaRadius.sm), // bikin sudut kotak agak melengkung
+        onTap: onTap, // aksi saat tombol ditekan atau diubah
+        child: Padding( // beri jarak di sekeliling isi
+          padding: const EdgeInsets.symmetric( // atur jarak di dalam kotak
+            vertical: TaniSewaSpacing.gutterSm, // isi nilai untuk vertical
           ),
-          child: Text( // Tampilkan widget teks di layar
-            label, // Eksekusi pernyataan/properti program
-            textAlign: TextAlign.center, // Eksekusi pernyataan/properti program
-            style: TaniSewaTextStyles.labelLg.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
-              color: active // Pengaturan warna elemen
-                  ? TaniSewaColors.primary // Eksekusi pernyataan/properti program
-                  : TaniSewaColors.onSurfaceVariant, // Eksekusi pernyataan/properti program
+          child: Text( // tulisan yang tampil di layar
+            label, // jalankan perintah ini
+            textAlign: TextAlign.center, // isi nilai untuk textAlign
+            style: TaniSewaTextStyles.labelLg.copyWith( // atur bentuk, ukuran, dan warna tulisan
+              color: active // atur warna
+                  ? TaniSewaColors.primary // jalankan perintah ini
+                  : TaniSewaColors.onSurfaceVariant, // isi nilai untuk 
             ),
           ),
         ),
@@ -94,25 +94,25 @@ class _SegmentButton extends StatelessWidget { // Definisi class _SegmentButton
   }
 }
 
-class _LabeledField extends StatelessWidget { // Definisi class _LabeledField
-  final String label; // Inisialisasi nilai variabel
-  final TextStyle labelStyle; // Inisialisasi nilai variabel
-  final Widget child; // Inisialisasi nilai variabel
+class _LabeledField extends StatelessWidget { // cetakan data _LabeledField
+  final String label; // siapkan variabel data
+  final TextStyle labelStyle; // siapkan variabel data
+  final Widget child; // siapkan variabel data
 
-  const _LabeledField({ // Inisialisasi nilai variabel
-    required this.label, // Parameter properti yang diterima oleh class ini
-    required this.labelStyle, // Parameter properti yang diterima oleh class ini
-    required this.child, // Parameter properti yang diterima oleh class ini
+  const _LabeledField({ // siapkan variabel data
+    required this.label, // data wajib yang diterima bagian ini
+    required this.labelStyle, // data wajib yang diterima bagian ini
+    required this.child, // data wajib yang diterima bagian ini
   });
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
-    return Column( // Kembalikan hasil widget/nilai dari fungsi ini
-      crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
-      children: [ // Daftar widget anak di dalam tata letak ini
-        Text(label, style: labelStyle), // Tampilkan widget teks di layar
-        const SizedBox(height: TaniSewaSpacing.gutterXs), // Inisialisasi nilai variabel
-        child, // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
+    return Column( // kirim hasil baliknya
+      crossAxisAlignment: CrossAxisAlignment.start, // atur posisi rata kiri/tengah/kanan
+      children: [ // isi komponen di dalamnya
+        Text(label, style: labelStyle), // tulisan yang tampil di layar
+        const SizedBox(height: TaniSewaSpacing.gutterXs), // siapkan variabel data
+        child, // jalankan perintah ini
       ],
     );
   }

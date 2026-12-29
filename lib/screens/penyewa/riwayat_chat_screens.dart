@@ -1,99 +1,99 @@
-import 'dart:async'; // Import pustaka/modul dart:async
+import 'dart:async'; // ambil modul dart:async
 
-import 'package:flutter/material.dart'; // Import pustaka/modul package:flutter/material.dart
+import 'package:flutter/material.dart'; // ambil modul material.dart
 
-import '../../models/tanisewa_models.dart'; // Import pustaka/modul ../../models/tanisewa_models.dart
-import '../../routes/tanisewa_routes.dart'; // Import pustaka/modul ../../routes/tanisewa_routes.dart
-import '../../services/tanisewa_api.dart'; // Import pustaka/modul ../../services/tanisewa_api.dart
-import '../../state/tanisewa_state.dart'; // Import pustaka/modul ../../state/tanisewa_state.dart
-import '../../theme/tanisewa_theme.dart'; // Import pustaka/modul ../../theme/tanisewa_theme.dart
-import '../../widgets/tanisewa_widgets.dart'; // Import pustaka/modul ../../widgets/tanisewa_widgets.dart
+import '../../models/tanisewa_models.dart'; // ambil modul tanisewa_models.dart
+import '../../routes/tanisewa_routes.dart'; // ambil modul tanisewa_routes.dart
+import '../../services/tanisewa_api.dart'; // ambil modul tanisewa_api.dart
+import '../../state/tanisewa_state.dart'; // ambil modul tanisewa_state.dart
+import '../../theme/tanisewa_theme.dart'; // ambil modul tanisewa_theme.dart
+import '../../widgets/tanisewa_widgets.dart'; // ambil modul tanisewa_widgets.dart
 
 /// Riwayat Sewa & Kondisi Alat (`/riwayat`) with real-time automatic updates
 /// whenever Admin verifies payment or uploads condition photos!
 
-part 'riwayat_screen.dart'; // Sertakan sub-file riwayat_screen.dart
-part 'detail_pesanan_screen.dart'; // Sertakan sub-file detail_pesanan_screen.dart
-part 'chat_admin_screen.dart'; // Sertakan sub-file chat_admin_screen.dart
+part 'riwayat_screen.dart'; // masukkan bagian file riwayat_screen.dart
+part 'detail_pesanan_screen.dart'; // masukkan bagian file detail_pesanan_screen.dart
+part 'chat_admin_screen.dart'; // masukkan bagian file chat_admin_screen.dart
 
-class ConditionPhotoPair extends StatelessWidget { // Definisi class ConditionPhotoPair
-  final RentalTransaction tx; // Inisialisasi nilai variabel
+class ConditionPhotoPair extends StatelessWidget { // cetakan data ConditionPhotoPair
+  final RentalTransaction tx; // siapkan variabel data
 
-  const ConditionPhotoPair({super.key, required this.tx}); // Inisialisasi nilai variabel
+  const ConditionPhotoPair({super.key, required this.tx}); // siapkan variabel data
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
-    final awal = tx.kondisiAwalEntry; // Inisialisasi nilai awal
-    final akhir = tx.kondisiAkhirEntry; // Inisialisasi nilai akhir
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
+    final awal = tx.kondisiAwalEntry; // siapkan variabel awal
+    final akhir = tx.kondisiAkhirEntry; // siapkan variabel akhir
 
-    return Row( // Kembalikan hasil widget/nilai dari fungsi ini
-      children: [ // Daftar widget anak di dalam tata letak ini
-        Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
-          child: Column( // Susun widget anak secara vertikal (atas ke bawah)
-            crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
-            children: [ // Daftar widget anak di dalam tata letak ini
-              if (awal != null && awal.fotoKondisi.isNotEmpty) // Pengecekan kondisi percabangan
-                GestureDetector( // Eksekusi pernyataan/properti program
-                  onTap: () => showFullImagePreviewDialog( // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                    context, // Eksekusi pernyataan/properti program
-                    title: 'Kondisi Awal #${tx.code}', // Judul utama yang ditampilkan
-                    imageSource: awal.fotoKondisi, // Eksekusi pernyataan/properti program
-                    caption: // Eksekusi pernyataan/properti program
-                        '${awal.statusKondisi}\n${awal.catatan}\nWaktu: ${awal.waktu}', // Eksekusi pernyataan/properti program
+    return Row( // kirim hasil baliknya
+      children: [ // isi komponen di dalamnya
+        Expanded( // isi sisa ruang yang masih kosong
+          child: Column( // susun ke bawah (atas ke bawah)
+            crossAxisAlignment: CrossAxisAlignment.start, // atur posisi rata kiri/tengah/kanan
+            children: [ // isi komponen di dalamnya
+              if (awal != null && awal.fotoKondisi.isNotEmpty) // cek kalau datanya sudah ada
+                GestureDetector( // jalankan perintah ini
+                  onTap: () => showFullImagePreviewDialog( // aksi saat tombol ditekan atau diubah
+                    context, // jalankan perintah ini
+                    title: 'Kondisi Awal #${tx.code}', // judul utama
+                    imageSource: awal.fotoKondisi, // isi nilai untuk imageSource
+                    caption: // isi nilai untuk caption
+                        '${awal.statusKondisi}\n${awal.catatan}\nWaktu: ${awal.waktu}', // teks yang dikirim atau ditampilkan
                   ),
-                  child: TaniSewaSmartImage( // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
-                    source: awal.fotoKondisi, // Eksekusi pernyataan/properti program
-                    width: double.infinity, // Pengaturan ukuran lebar/tinggi elemen
-                    height: 96, // Pengaturan ukuran lebar/tinggi elemen
-                    borderRadius: TaniSewaRadius.sm, // Pembulatan sudut kotak
-                    showBorder: true, // Eksekusi pernyataan/properti program
+                  child: TaniSewaSmartImage( // tampilkan foto dari aset, base64, atau server
+                    source: awal.fotoKondisi, // isi nilai untuk source
+                    width: double.infinity, // atur ukuran lebar atau tinggi
+                    height: 96, // atur ukuran lebar atau tinggi
+                    borderRadius: TaniSewaRadius.sm, // bikin sudut kotak agak melengkung
+                    showBorder: true, // isi nilai untuk showBorder
                   ),
                 )
-              else // Eksekusi pernyataan/properti program
-                const _WaitingAdminPhotoBox(), // Inisialisasi nilai variabel
-              const SizedBox(height: 4), // Inisialisasi nilai variabel
-              Text( // Tampilkan widget teks di layar
-                awal != null ? awal.statusKondisi : 'Foto Serah Terima', // Eksekusi pernyataan/properti program
-                maxLines: 1, // Eksekusi pernyataan/properti program
-                overflow: TextOverflow.ellipsis, // Eksekusi pernyataan/properti program
-                style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
-                  color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
+              else // jalankan perintah ini
+                const _WaitingAdminPhotoBox(), // siapkan variabel data
+              const SizedBox(height: 4), // siapkan variabel data
+              Text( // tulisan yang tampil di layar
+                awal != null ? awal.statusKondisi : 'Foto Serah Terima', // isi nilai untuk awal != null ? awal.statusKondisi
+                maxLines: 1, // isi nilai untuk maxLines
+                overflow: TextOverflow.ellipsis, // isi nilai untuk overflow
+                style: TaniSewaTextStyles.labelSm.copyWith( // atur bentuk, ukuran, dan warna tulisan
+                  color: TaniSewaColors.onSurfaceVariant, // atur warna
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(width: TaniSewaSpacing.gutterSm), // Inisialisasi nilai variabel
-        Expanded( // Perluas widget anak mengisi sisa ruang yang tersedia
-          child: Column( // Susun widget anak secara vertikal (atas ke bawah)
-            crossAxisAlignment: CrossAxisAlignment.start, // Pengaturan perataan posisi elemen anak
-            children: [ // Daftar widget anak di dalam tata letak ini
-              if (akhir != null && akhir.fotoKondisi.isNotEmpty) // Pengecekan kondisi percabangan
-                GestureDetector( // Eksekusi pernyataan/properti program
-                  onTap: () => showFullImagePreviewDialog( // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-                    context, // Eksekusi pernyataan/properti program
-                    title: 'Kondisi Kembali #${tx.code}', // Judul utama yang ditampilkan
-                    imageSource: akhir.fotoKondisi, // Eksekusi pernyataan/properti program
-                    caption: // Eksekusi pernyataan/properti program
-                        '${akhir.statusKondisi}\n${akhir.catatan}\nWaktu: ${akhir.waktu}', // Eksekusi pernyataan/properti program
+        const SizedBox(width: TaniSewaSpacing.gutterSm), // siapkan variabel data
+        Expanded( // isi sisa ruang yang masih kosong
+          child: Column( // susun ke bawah (atas ke bawah)
+            crossAxisAlignment: CrossAxisAlignment.start, // atur posisi rata kiri/tengah/kanan
+            children: [ // isi komponen di dalamnya
+              if (akhir != null && akhir.fotoKondisi.isNotEmpty) // cek kalau datanya sudah ada
+                GestureDetector( // jalankan perintah ini
+                  onTap: () => showFullImagePreviewDialog( // aksi saat tombol ditekan atau diubah
+                    context, // jalankan perintah ini
+                    title: 'Kondisi Kembali #${tx.code}', // judul utama
+                    imageSource: akhir.fotoKondisi, // isi nilai untuk imageSource
+                    caption: // isi nilai untuk caption
+                        '${akhir.statusKondisi}\n${akhir.catatan}\nWaktu: ${akhir.waktu}', // teks yang dikirim atau ditampilkan
                   ),
-                  child: TaniSewaSmartImage( // Tampilkan gambar otomatis dari aset lokal, Base64, atau URL
-                    source: akhir.fotoKondisi, // Eksekusi pernyataan/properti program
-                    width: double.infinity, // Pengaturan ukuran lebar/tinggi elemen
-                    height: 96, // Pengaturan ukuran lebar/tinggi elemen
-                    borderRadius: TaniSewaRadius.sm, // Pembulatan sudut kotak
-                    showBorder: true, // Eksekusi pernyataan/properti program
+                  child: TaniSewaSmartImage( // tampilkan foto dari aset, base64, atau server
+                    source: akhir.fotoKondisi, // isi nilai untuk source
+                    width: double.infinity, // atur ukuran lebar atau tinggi
+                    height: 96, // atur ukuran lebar atau tinggi
+                    borderRadius: TaniSewaRadius.sm, // bikin sudut kotak agak melengkung
+                    showBorder: true, // isi nilai untuk showBorder
                   ),
                 )
-              else // Eksekusi pernyataan/properti program
-                const _WaitingAdminPhotoBox(), // Inisialisasi nilai variabel
-              const SizedBox(height: 4), // Inisialisasi nilai variabel
-              Text( // Tampilkan widget teks di layar
-                akhir != null ? akhir.statusKondisi : 'Foto Pengembalian', // Eksekusi pernyataan/properti program
-                maxLines: 1, // Eksekusi pernyataan/properti program
-                overflow: TextOverflow.ellipsis, // Eksekusi pernyataan/properti program
-                style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
-                  color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
+              else // jalankan perintah ini
+                const _WaitingAdminPhotoBox(), // siapkan variabel data
+              const SizedBox(height: 4), // siapkan variabel data
+              Text( // tulisan yang tampil di layar
+                akhir != null ? akhir.statusKondisi : 'Foto Pengembalian', // isi nilai untuk akhir != null ? akhir.statusKondisi
+                maxLines: 1, // isi nilai untuk maxLines
+                overflow: TextOverflow.ellipsis, // isi nilai untuk overflow
+                style: TaniSewaTextStyles.labelSm.copyWith( // atur bentuk, ukuran, dan warna tulisan
+                  color: TaniSewaColors.onSurfaceVariant, // atur warna
                 ),
               ),
             ],
@@ -104,36 +104,36 @@ class ConditionPhotoPair extends StatelessWidget { // Definisi class ConditionPh
   }
 }
 
-class _WaitingAdminPhotoBox extends StatelessWidget { // Definisi class _WaitingAdminPhotoBox
-  const _WaitingAdminPhotoBox(); // Inisialisasi nilai variabel
+class _WaitingAdminPhotoBox extends StatelessWidget { // cetakan data _WaitingAdminPhotoBox
+  const _WaitingAdminPhotoBox(); // siapkan variabel data
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
-    return CustomPaint( // Kembalikan hasil widget/nilai dari fungsi ini
-      painter: _DashedBorderPainter( // Eksekusi pernyataan/properti program
-        color: TaniSewaColors.outline, // Pengaturan warna elemen
-        radius: TaniSewaRadius.sm, // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
+    return CustomPaint( // kirim hasil baliknya
+      painter: _DashedBorderPainter( // isi nilai untuk painter
+        color: TaniSewaColors.outline, // atur warna
+        radius: TaniSewaRadius.sm, // isi nilai untuk radius
       ),
-      child: Container( // Wadah pembungkus dengan padding, warna latar, atau border
-        width: double.infinity, // Pengaturan ukuran lebar/tinggi elemen
-        height: 96, // Pengaturan ukuran lebar/tinggi elemen
-        decoration: BoxDecoration( // Dekorasi kotak (warna latar, sudut melengkung, garis tepi)
-          color: TaniSewaColors.surfaceContainerLow, // Pengaturan warna elemen
-          borderRadius: BorderRadius.circular(TaniSewaRadius.sm), // Pembulatan sudut kotak
+      child: Container( // kotak pembungkus tampilan
+        width: double.infinity, // atur ukuran lebar atau tinggi
+        height: 96, // atur ukuran lebar atau tinggi
+        decoration: BoxDecoration( // pengaturan warna dan sudut kotak
+          color: TaniSewaColors.surfaceContainerLow, // atur warna
+          borderRadius: BorderRadius.circular(TaniSewaRadius.sm), // bikin sudut kotak agak melengkung
         ),
-        child: Column( // Susun widget anak secara vertikal (atas ke bawah)
-          mainAxisAlignment: MainAxisAlignment.center, // Pengaturan perataan posisi elemen anak
-          children: [ // Daftar widget anak di dalam tata letak ini
-            Icon( // Tampilkan ikon Material di layar
-              Icons.photo_camera_outlined, // Eksekusi pernyataan/properti program
-              size: 22, // Eksekusi pernyataan/properti program
-              color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
+        child: Column( // susun ke bawah (atas ke bawah)
+          mainAxisAlignment: MainAxisAlignment.center, // atur posisi rata kiri/tengah/kanan
+          children: [ // isi komponen di dalamnya
+            Icon( // gambar ikon
+              Icons.photo_camera_outlined, // jalankan perintah ini
+              size: 22, // isi nilai untuk size
+              color: TaniSewaColors.onSurfaceVariant, // atur warna
             ),
-            const SizedBox(height: 4), // Inisialisasi nilai variabel
-            Text( // Tampilkan widget teks di layar
-              'Menunggu Admin', // Eksekusi pernyataan/properti program
-              style: TaniSewaTextStyles.labelSm.copyWith( // Pengaturan gaya huruf, ukuran, dan warna teks
-                color: TaniSewaColors.onSurfaceVariant, // Pengaturan warna elemen
+            const SizedBox(height: 4), // siapkan variabel data
+            Text( // tulisan yang tampil di layar
+              'Menunggu Admin', // teks yang dikirim atau ditampilkan
+              style: TaniSewaTextStyles.labelSm.copyWith( // atur bentuk, ukuran, dan warna tulisan
+                color: TaniSewaColors.onSurfaceVariant, // atur warna
               ),
             ),
           ],
@@ -143,36 +143,36 @@ class _WaitingAdminPhotoBox extends StatelessWidget { // Definisi class _Waiting
   }
 }
 
-class _DashedBorderPainter extends CustomPainter { // Definisi class _DashedBorderPainter
-  final Color color; // Inisialisasi nilai variabel
-  final double radius; // Inisialisasi nilai variabel
+class _DashedBorderPainter extends CustomPainter { // cetakan data _DashedBorderPainter
+  final Color color; // siapkan variabel data
+  final double radius; // siapkan variabel data
 
-  const _DashedBorderPainter({required this.color, required this.radius}); // Inisialisasi nilai variabel
+  const _DashedBorderPainter({required this.color, required this.radius}); // siapkan variabel data
 
-  @override // Menimpa (override) method bawaan class induk
-  void paint(Canvas canvas, Size size) { // Eksekusi pernyataan/properti program
-    final paint = Paint() // Inisialisasi nilai paint
-      ..color = color // Eksekusi pernyataan/properti program
-      ..style = PaintingStyle.stroke // Eksekusi pernyataan/properti program
-      ..strokeWidth = 1.0; // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  void paint(Canvas canvas, Size size) { // jalankan perintah ini
+    final paint = Paint() // siapkan variabel paint
+      ..color = color // jalankan perintah ini
+      ..style = PaintingStyle.stroke // jalankan perintah ini
+      ..strokeWidth = 1.0; // jalankan perintah ini
 
-    final rrect = RRect.fromRectAndRadius( // Inisialisasi nilai rrect
-      Offset.zero & size, // Eksekusi pernyataan/properti program
-      Radius.circular(radius), // Eksekusi pernyataan/properti program
+    final rrect = RRect.fromRectAndRadius( // siapkan variabel rrect
+      Offset.zero & size, // jalankan perintah ini
+      Radius.circular(radius), // jalankan perintah ini
     );
-    final path = Path()..addRRect(rrect); // Inisialisasi nilai path
-    for (final metric in path.computeMetrics()) { // Perulangan untuk memproses setiap item dalam daftar
-      double dist = 0; // Eksekusi pernyataan/properti program
-      while (dist < metric.length) { // Eksekusi pernyataan/properti program
-        final next = (dist + 5).clamp(0.0, metric.length); // Inisialisasi nilai next
-        canvas.drawPath(metric.extractPath(dist, next), paint); // Eksekusi pernyataan/properti program
-        dist += 9; // Eksekusi pernyataan/properti program
+    final path = Path()..addRRect(rrect); // siapkan variabel path
+    for (final metric in path.computeMetrics()) { // ulang untuk semua data di daftar
+      double dist = 0; // jalankan perintah ini
+      while (dist < metric.length) { // jalankan perintah ini
+        final next = (dist + 5).clamp(0.0, metric.length); // siapkan variabel next
+        canvas.drawPath(metric.extractPath(dist, next), paint); // jalankan perintah ini
+        dist += 9; // jalankan perintah ini
       }
     }
   }
 
-  @override // Menimpa (override) method bawaan class induk
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false; // Eksekusi pernyataan/properti program
+  @override // ubah fungsi bawaan
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false; // jalankan perintah ini
 }
 
 /// Detail Pesanan Penyewa (`/riwayat/detail`) with live real-time photo & status sync!

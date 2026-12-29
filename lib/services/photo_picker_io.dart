@@ -1,120 +1,120 @@
-import 'dart:convert'; // Import pustaka/modul dart:convert
-import 'dart:io'; // Import pustaka/modul dart:io
+import 'dart:convert'; // ambil modul dart:convert
+import 'dart:io'; // ambil modul dart:io
 
-import 'package:flutter/material.dart'; // Import pustaka/modul package:flutter/material.dart
+import 'package:flutter/material.dart'; // ambil modul material.dart
 
-Future<String?> pickPlatformImageDataUri({bool preferCamera = false}) async { // Fungsi asynchronous yang mengembalikan Future
-  if (!Platform.isWindows) return null; // Pengecekan kondisi percabangan
-  try { // Blok eksekusi yang dijaga agar error bisa ditangani
-    final result = await Process.run('powershell', [ // Inisialisasi nilai result
-      '-NoProfile', // Eksekusi pernyataan/properti program
-      '-STA', // Eksekusi pernyataan/properti program
-      '-Command', // Eksekusi pernyataan/properti program
-      r"Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.OpenFileDialog; $f.Filter = 'Gambar (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp'; if ($f.ShowDialog() -eq 'OK') { Write-Output $f.FileName }", // Eksekusi pernyataan/properti program
+Future<String?> pickPlatformImageDataUri({bool preferCamera = false}) async { // proses yang menunggu hasil dari server atau perangkat
+  if (!Platform.isWindows) return null; // cek kondisi sebelum lanjut
+  try { // coba jalankan proses berikut
+    final result = await Process.run('powershell', [ // siapkan variabel result
+      '-NoProfile', // teks yang dikirim atau ditampilkan
+      '-STA', // teks yang dikirim atau ditampilkan
+      '-Command', // teks yang dikirim atau ditampilkan
+      r"Add-Type -AssemblyName System.Windows.Forms; $f = New-Object System.Windows.Forms.OpenFileDialog; $f.Filter = 'Gambar (*.jpg;*.jpeg;*.png;*.webp)|*.jpg;*.jpeg;*.png;*.webp'; if ($f.ShowDialog() -eq 'OK') { Write-Output $f.FileName }", // jalankan perintah ini
     ]);
-    final path = result.stdout.toString().trim(); // Inisialisasi nilai path
-    if (path.isEmpty) return null; // Pengecekan kondisi percabangan
-    final file = File(path); // Inisialisasi nilai file
-    if (!await file.exists()) return null; // Pengecekan kondisi percabangan
-    final bytes = await file.readAsBytes(); // Inisialisasi nilai bytes
-    final lower = path.toLowerCase(); // Inisialisasi nilai lower
-    final mime = lower.endsWith('.png') // Inisialisasi nilai mime
-        ? 'image/png' // Eksekusi pernyataan/properti program
-        : lower.endsWith('.webp') // Eksekusi pernyataan/properti program
-            ? 'image/webp' // Eksekusi pernyataan/properti program
-            : 'image/jpeg'; // Eksekusi pernyataan/properti program
-    return 'data:$mime;base64,${base64Encode(bytes)}'; // Kembalikan hasil widget/nilai dari fungsi ini
-  } catch (_) { // Tangani error jika proses di dalam try gagal
-    return null; // Kembalikan hasil widget/nilai dari fungsi ini
+    final path = result.stdout.toString().trim(); // siapkan variabel path
+    if (path.isEmpty) return null; // cek kalau isiannya masih kosong
+    final file = File(path); // siapkan variabel file
+    if (!await file.exists()) return null; // cek kondisi sebelum lanjut
+    final bytes = await file.readAsBytes(); // siapkan variabel bytes
+    final lower = path.toLowerCase(); // siapkan variabel lower
+    final mime = lower.endsWith('.png') // siapkan variabel mime
+        ? 'image/png' // jalankan perintah ini
+        : lower.endsWith('.webp') // isi nilai untuk 
+            ? 'image/webp' // jalankan perintah ini
+            : 'image/jpeg'; // jalankan perintah ini
+    return 'data:$mime;base64,${base64Encode(bytes)}'; // kirim hasil baliknya
+  } catch (_) { // tangkap pesan gagalnya kalau error
+    return null; // kirim hasil baliknya
   }
 }
 
 /// On Windows Desktop, launches the native Windows Camera app (`microsoft.windows.camera:`)
 /// and lets the user import the newly captured photo from Camera Roll automatically.
-Future<String?> openPlatformLiveCamera(BuildContext context) async { // Fungsi asynchronous yang mengembalikan Future
-  if (!Platform.isWindows) { // Pengecekan kondisi percabangan
-    return pickPlatformImageDataUri(preferCamera: true); // Kembalikan hasil widget/nilai dari fungsi ini
+Future<String?> openPlatformLiveCamera(BuildContext context) async { // proses yang menunggu hasil dari server atau perangkat
+  if (!Platform.isWindows) { // cek kondisi sebelum lanjut
+    return pickPlatformImageDataUri(preferCamera: true); // kirim hasil baliknya
   }
 
-  final startedAt = DateTime.now(); // Inisialisasi nilai startedAt
-  try { // Blok eksekusi yang dijaga agar error bisa ditangani
-    await Process.run('cmd', ['/c', 'start', 'microsoft.windows.camera:']); // Tunggu proses asynchronous hingga selesai
-  } catch (_) {} // Tangani error jika proses di dalam try gagal
+  final startedAt = DateTime.now(); // siapkan variabel startedAt
+  try { // coba jalankan proses berikut
+    await Process.run('cmd', ['/c', 'start', 'microsoft.windows.camera:']); // tunggu sampai prosesnya selesai
+  } catch (_) {} // tangkap pesan gagalnya kalau error
 
-  if (!context.mounted) return null; // Pengecekan kondisi percabangan
+  if (!context.mounted) return null; // cek kondisi sebelum lanjut
 
-  return showDialog<String>( // Tampilkan jendela pop-up dialog konfirmasi/input
-    context: context, // Eksekusi pernyataan/properti program
-    builder: (ctx) => AlertDialog( // Eksekusi pernyataan/properti program
-      title: const Text('Kamera Windows Dibuka'), // Tampilkan widget teks di layar
-      content: const Text( // Tampilkan widget teks di layar
-        'Silakan ambil foto menggunakan aplikasi Kamera Windows yang baru terbuka, lalu tekan "Gunakan Foto Terbaru" di bawah ini.', // Eksekusi pernyataan/properti program
+  return showDialog<String>( // munculkan jendela pop-up
+    context: context, // isi nilai untuk context
+    builder: (ctx) => AlertDialog( // isi nilai untuk builder
+      title: const Text('Kamera Windows Dibuka'), // tulisan yang tampil di layar
+      content: const Text( // tulisan yang tampil di layar
+        'Silakan ambil foto menggunakan aplikasi Kamera Windows yang baru terbuka, lalu tekan "Gunakan Foto Terbaru" di bawah ini.', // teks yang dikirim atau ditampilkan
       ),
-      actions: [ // Eksekusi pernyataan/properti program
-        TextButton( // Eksekusi pernyataan/properti program
-          onPressed: () => Navigator.pop(ctx), // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
-          child: const Text('Batal'), // Tampilkan widget teks di layar
+      actions: [ // isi nilai untuk actions
+        TextButton( // jalankan perintah ini
+          onPressed: () => Navigator.pop(ctx), // tutup halaman ini dan kembali
+          child: const Text('Batal'), // tulisan yang tampil di layar
         ),
-        TextButton( // Eksekusi pernyataan/properti program
-          onPressed: () async { // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-            final picked = await pickPlatformImageDataUri(preferCamera: false); // Inisialisasi nilai picked
-            if (ctx.mounted) Navigator.pop(ctx, picked); // Pengecekan kondisi percabangan
+        TextButton( // jalankan perintah ini
+          onPressed: () async { // aksi saat tombol ditekan atau diubah
+            final picked = await pickPlatformImageDataUri(preferCamera: false); // siapkan variabel picked
+            if (ctx.mounted) Navigator.pop(ctx, picked); // cek kondisi sebelum lanjut
           },
-          child: const Text('Pilih File'), // Tampilkan widget teks di layar
+          child: const Text('Pilih File'), // tulisan yang tampil di layar
         ),
-        FilledButton( // Eksekusi pernyataan/properti program
-          onPressed: () async { // Aksi yang dijalankan saat pengguna menekan/mengubah elemen
-            final latest = await _findLatestCameraRollImage(startedAt); // Inisialisasi nilai latest
-            if (!ctx.mounted) return; // Pengecekan kondisi percabangan
-            if (latest != null) { // Pengecekan kondisi percabangan
-              Navigator.pop(ctx, latest); // Tutup halaman/dialog ini dan kembali ke halaman sebelumnya
-            } else { // Cabang alternatif jika kondisi di atas tidak terpenuhi
-              ScaffoldMessenger.of(ctx).showSnackBar( // Tampilkan notifikasi pesan singkat (SnackBar) di bawah layar
-                const SnackBar( // Inisialisasi nilai variabel
-                  content: Text( // Tampilkan widget teks di layar
-                    'Belum ada foto baru di Camera Roll. Ambil foto dulu di Kamera Windows.', // Eksekusi pernyataan/properti program
+        FilledButton( // jalankan perintah ini
+          onPressed: () async { // aksi saat tombol ditekan atau diubah
+            final latest = await _findLatestCameraRollImage(startedAt); // siapkan variabel latest
+            if (!ctx.mounted) return; // cek kondisi sebelum lanjut
+            if (latest != null) { // cek kalau datanya sudah ada
+              Navigator.pop(ctx, latest); // tutup halaman ini dan kembali
+            } else { // kalau kondisi di atas gak terpenuhi, jalankan ini
+              ScaffoldMessenger.of(ctx).showSnackBar( // munculkan pesan info singkat di bawah layar
+                const SnackBar( // siapkan variabel data
+                  content: Text( // tulisan yang tampil di layar
+                    'Belum ada foto baru di Camera Roll. Ambil foto dulu di Kamera Windows.', // teks yang dikirim atau ditampilkan
                   ),
                 ),
               );
             }
           },
-          child: const Text('Gunakan Foto Terbaru'), // Tampilkan widget teks di layar
+          child: const Text('Gunakan Foto Terbaru'), // tulisan yang tampil di layar
         ),
       ],
     ),
   );
 }
 
-Future<String?> _findLatestCameraRollImage(DateTime since) async { // Fungsi asynchronous yang mengembalikan Future
-  final userProfile = Platform.environment['USERPROFILE']; // Inisialisasi nilai userProfile
-  if (userProfile == null || userProfile.isEmpty) return null; // Pengecekan kondisi percabangan
-  final dir = Directory( // Inisialisasi nilai dir
-    '$userProfile${Platform.pathSeparator}Pictures${Platform.pathSeparator}Camera Roll', // Eksekusi pernyataan/properti program
+Future<String?> _findLatestCameraRollImage(DateTime since) async { // proses yang menunggu hasil dari server atau perangkat
+  final userProfile = Platform.environment['USERPROFILE']; // siapkan variabel userProfile
+  if (userProfile == null || userProfile.isEmpty) return null; // cek kalau isiannya masih kosong
+  final dir = Directory( // siapkan variabel dir
+    '$userProfile${Platform.pathSeparator}Pictures${Platform.pathSeparator}Camera Roll', // teks yang dikirim atau ditampilkan
   );
-  if (!await dir.exists()) return null; // Pengecekan kondisi percabangan
+  if (!await dir.exists()) return null; // cek kondisi sebelum lanjut
 
-  File? newest; // Eksekusi pernyataan/properti program
-  DateTime? newestTime; // Eksekusi pernyataan/properti program
-  await for (final entity in dir.list()) { // Tunggu proses asynchronous hingga selesai
-    if (entity is! File) continue; // Pengecekan kondisi percabangan
-    final lower = entity.path.toLowerCase(); // Inisialisasi nilai lower
-    if (!lower.endsWith('.jpg') && // Pengecekan kondisi percabangan
-        !lower.endsWith('.jpeg') && // Eksekusi pernyataan/properti program
-        !lower.endsWith('.png')) { // Eksekusi pernyataan/properti program
-      continue; // Eksekusi pernyataan/properti program
+  File? newest; // jalankan perintah ini
+  DateTime? newestTime; // jalankan perintah ini
+  await for (final entity in dir.list()) { // tunggu sampai prosesnya selesai
+    if (entity is! File) continue; // cek kondisi sebelum lanjut
+    final lower = entity.path.toLowerCase(); // siapkan variabel lower
+    if (!lower.endsWith('.jpg') && // cek kondisi sebelum lanjut
+        !lower.endsWith('.jpeg') && // jalankan perintah ini
+        !lower.endsWith('.png')) { // jalankan perintah ini
+      continue; // jalankan perintah ini
     }
-    final stat = await entity.stat(); // Inisialisasi nilai stat
-    if (stat.modified.isAfter(since.subtract(const Duration(seconds: 5))) && // Pengecekan kondisi percabangan
-        (newestTime == null || stat.modified.isAfter(newestTime))) { // Eksekusi pernyataan/properti program
-      newest = entity; // Eksekusi pernyataan/properti program
-      newestTime = stat.modified; // Eksekusi pernyataan/properti program
+    final stat = await entity.stat(); // siapkan variabel stat
+    if (stat.modified.isAfter(since.subtract(const Duration(seconds: 5))) && // cek kondisi sebelum lanjut
+        (newestTime == null || stat.modified.isAfter(newestTime))) { // jalankan perintah ini
+      newest = entity; // jalankan perintah ini
+      newestTime = stat.modified; // jalankan perintah ini
     }
   }
 
-  if (newest == null) return null; // Pengecekan kondisi percabangan
-  final bytes = await newest.readAsBytes(); // Inisialisasi nilai bytes
-  final mime = newest.path.toLowerCase().endsWith('.png') // Inisialisasi nilai mime
-      ? 'image/png' // Eksekusi pernyataan/properti program
-      : 'image/jpeg'; // Eksekusi pernyataan/properti program
-  return 'data:$mime;base64,${base64Encode(bytes)}'; // Kembalikan hasil widget/nilai dari fungsi ini
+  if (newest == null) return null; // cek kalau datanya belum ada
+  final bytes = await newest.readAsBytes(); // siapkan variabel bytes
+  final mime = newest.path.toLowerCase().endsWith('.png') // siapkan variabel mime
+      ? 'image/png' // jalankan perintah ini
+      : 'image/jpeg'; // jalankan perintah ini
+  return 'data:$mime;base64,${base64Encode(bytes)}'; // kirim hasil baliknya
 }

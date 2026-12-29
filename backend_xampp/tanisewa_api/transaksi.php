@@ -1,18 +1,18 @@
 <?php
-declare(strict_types=1); // Aktifkan mode tipe data ketat di PHP
-require_once __DIR__ . '/config.php'; // Muat file konfigurasi dan helper utama API
+declare(strict_types=1); // aktifkan aturan tipe data ketat di PHP
+require_once __DIR__ . '/config.php'; // panggil file pengaturan koneksi database
 
 /**
  * Hydrates detail_transaksi and riwayat_kondisi for a list of transaksi_sewa rows.
  */
-function hydrateTransactions(PDO $pdo, array $txRows): array { // Definisi fungsi pembantu di backend PHP
-    if (empty($txRows)) { // Pengecekan kondisi logika endpoint
-        return []; // Kembalikan nilai hasil fungsi
+function hydrateTransactions(PDO $pdo, array $txRows): array { // buat fungsi bantu hydrateTransactions
+    if (empty($txRows)) { // cek kondisi sebelum lanjut
+        return []; // kembalikan hasil fungsinya
     }
-    $ids = array_map(fn($r) => (int)$r['id_transaksi'], $txRows); // Eksekusi instruksi backend PHP
-    $placeholders = implode(',', array_fill(0, count($ids), '?')); // Eksekusi instruksi backend PHP
+    $ids = array_map(fn($r) => (int)$r['id_transaksi'], $txRows); // olah isi variabel $ids
+    $placeholders = implode(',', array_fill(0, count($ids), '?')); // olah isi variabel $placeholders
 
-    $detailStmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+    $detailStmt = $pdo->prepare( // siapkan perintah SQL ke database
         "SELECT d.id_detail, d.id_transaksi, d.id_alat, d.id_paket, d.jumlah, d.subtotal,
                 COALESCE(a.nama_alat, p.nama_paket, 'Item Sewa') AS nama_item,
                 COALESCE(a.gambar, p.gambar, '') AS gambar_item,
@@ -23,80 +23,80 @@ function hydrateTransactions(PDO $pdo, array $txRows): array { // Definisi fungs
          WHERE d.id_transaksi IN ($placeholders)
          ORDER BY d.id_detail ASC"
     );
-    $detailStmt->execute($ids); // Jalankan query SQL dengan parameter yang diikat
-    $detailsByTx = []; // Eksekusi instruksi backend PHP
-    foreach ($detailStmt->fetchAll() as $d) { // Ambil baris hasil query dari database MySQL
-        $txId = (int)$d['id_transaksi']; // Eksekusi instruksi backend PHP
-        $detailsByTx[$txId][] = [ // Eksekusi instruksi backend PHP
-            'id_detail' => (int)$d['id_detail'], // Eksekusi instruksi backend PHP
-            'id_alat' => $d['id_alat'] !== null ? (int)$d['id_alat'] : null, // Eksekusi instruksi backend PHP
-            'id_paket' => $d['id_paket'] !== null ? (int)$d['id_paket'] : null, // Eksekusi instruksi backend PHP
-            'nama_item' => $d['nama_item'], // Eksekusi instruksi backend PHP
-            'gambar_item' => $d['gambar_item'], // Eksekusi instruksi backend PHP
-            'harga_satuan' => (float)$d['harga_satuan'], // Eksekusi instruksi backend PHP
-            'jumlah' => (int)$d['jumlah'], // Eksekusi instruksi backend PHP
-            'subtotal' => (float)$d['subtotal'], // Eksekusi instruksi backend PHP
+    $detailStmt->execute($ids); // jalankan perintah SQL tadi dengan datanya
+    $detailsByTx = []; // olah isi variabel $detailsByTx
+    foreach ($detailStmt->fetchAll() as $d) { // ambil hasil datanya dari database
+        $txId = (int)$d['id_transaksi']; // olah isi variabel $txId
+        $detailsByTx[$txId][] = [ // olah isi variabel $detailsByTx[$txId][]
+            'id_detail' => (int)$d['id_detail'], // jalankan perintah PHP ini
+            'id_alat' => $d['id_alat'] !== null ? (int)$d['id_alat'] : null, // jalankan perintah PHP ini
+            'id_paket' => $d['id_paket'] !== null ? (int)$d['id_paket'] : null, // jalankan perintah PHP ini
+            'nama_item' => $d['nama_item'], // jalankan perintah PHP ini
+            'gambar_item' => $d['gambar_item'], // jalankan perintah PHP ini
+            'harga_satuan' => (float)$d['harga_satuan'], // jalankan perintah PHP ini
+            'jumlah' => (int)$d['jumlah'], // jalankan perintah PHP ini
+            'subtotal' => (float)$d['subtotal'], // jalankan perintah PHP ini
         ];
     }
 
-    $kondisiStmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+    $kondisiStmt = $pdo->prepare( // siapkan perintah SQL ke database
         "SELECT id_riwayat, id_transaksi, id_alat, status_kondisi, foto_kondisi, catatan, waktu
          FROM riwayat_kondisi
          WHERE id_transaksi IN ($placeholders)
          ORDER BY waktu ASC, id_riwayat ASC"
     );
-    $kondisiStmt->execute($ids); // Jalankan query SQL dengan parameter yang diikat
-    $kondisiByTx = []; // Eksekusi instruksi backend PHP
-    foreach ($kondisiStmt->fetchAll() as $k) { // Ambil baris hasil query dari database MySQL
-        $txId = (int)$k['id_transaksi']; // Eksekusi instruksi backend PHP
-        $kondisiByTx[$txId][] = [ // Eksekusi instruksi backend PHP
-            'id_riwayat' => (int)$k['id_riwayat'], // Eksekusi instruksi backend PHP
-            'id_alat' => $k['id_alat'] !== null ? (int)$k['id_alat'] : null, // Eksekusi instruksi backend PHP
-            'status_kondisi' => $k['status_kondisi'], // Eksekusi instruksi backend PHP
-            'foto_kondisi' => $k['foto_kondisi'], // Eksekusi instruksi backend PHP
-            'catatan' => (string)($k['catatan'] ?? ''), // Eksekusi instruksi backend PHP
-            'waktu' => $k['waktu'], // Eksekusi instruksi backend PHP
+    $kondisiStmt->execute($ids); // jalankan perintah SQL tadi dengan datanya
+    $kondisiByTx = []; // olah isi variabel $kondisiByTx
+    foreach ($kondisiStmt->fetchAll() as $k) { // ambil hasil datanya dari database
+        $txId = (int)$k['id_transaksi']; // olah isi variabel $txId
+        $kondisiByTx[$txId][] = [ // olah isi variabel $kondisiByTx[$txId][]
+            'id_riwayat' => (int)$k['id_riwayat'], // jalankan perintah PHP ini
+            'id_alat' => $k['id_alat'] !== null ? (int)$k['id_alat'] : null, // jalankan perintah PHP ini
+            'status_kondisi' => $k['status_kondisi'], // jalankan perintah PHP ini
+            'foto_kondisi' => $k['foto_kondisi'], // jalankan perintah PHP ini
+            'catatan' => (string)($k['catatan'] ?? ''), // jalankan perintah PHP ini
+            'waktu' => $k['waktu'], // jalankan perintah PHP ini
         ];
     }
 
-    $result = []; // Eksekusi instruksi backend PHP
-    foreach ($txRows as $r) { // Perulangan memproses setiap baris data
-        $txId = (int)$r['id_transaksi']; // Eksekusi instruksi backend PHP
-        $result[] = [ // Eksekusi instruksi backend PHP
-            'id_transaksi' => $txId, // Eksekusi instruksi backend PHP
-            'id_user' => (int)$r['id_user'], // Eksekusi instruksi backend PHP
-            'nama_penyewa' => $r['nama_penyewa'], // Eksekusi instruksi backend PHP
-            'email_penyewa' => $r['email_penyewa'], // Eksekusi instruksi backend PHP
-            'tanggal_sewa' => $r['tanggal_sewa'], // Eksekusi instruksi backend PHP
-            'durasi_hari' => (int)$r['durasi_hari'], // Eksekusi instruksi backend PHP
-            'total_harga' => (float)$r['total_harga'], // Eksekusi instruksi backend PHP
-            'status' => $r['status'], // Eksekusi instruksi backend PHP
-            'metode_bayar' => (string)($r['metode_bayar'] ?? ''), // Eksekusi instruksi backend PHP
-            'bukti_bayar' => $r['bukti_bayar'], // Eksekusi instruksi backend PHP
-            'denda_nominal' => (float)($r['denda_nominal'] ?? 0), // Eksekusi instruksi backend PHP
-            'bukti_denda' => $r['bukti_denda'], // Eksekusi instruksi backend PHP
-            'no_hp_penyewa' => (string)($r['no_hp_penyewa'] ?? $r['user_hp'] ?? ''), // Eksekusi instruksi backend PHP
-            'alamat_pengiriman' => (string)($r['alamat_pengiriman'] ?? $r['user_alamat'] ?? ''), // Eksekusi instruksi backend PHP
-            'waktu_bayar' => $r['waktu_bayar'], // Eksekusi instruksi backend PHP
-            'created_at' => $r['created_at'], // Eksekusi instruksi backend PHP
-            'details' => $detailsByTx[$txId] ?? [], // Eksekusi instruksi backend PHP
-            'riwayat_kondisi' => $kondisiByTx[$txId] ?? [], // Eksekusi instruksi backend PHP
+    $result = []; // olah isi variabel $result
+    foreach ($txRows as $r) { // ulang untuk setiap baris data
+        $txId = (int)$r['id_transaksi']; // olah isi variabel $txId
+        $result[] = [ // olah isi variabel $result[]
+            'id_transaksi' => $txId, // jalankan perintah PHP ini
+            'id_user' => (int)$r['id_user'], // jalankan perintah PHP ini
+            'nama_penyewa' => $r['nama_penyewa'], // jalankan perintah PHP ini
+            'email_penyewa' => $r['email_penyewa'], // jalankan perintah PHP ini
+            'tanggal_sewa' => $r['tanggal_sewa'], // jalankan perintah PHP ini
+            'durasi_hari' => (int)$r['durasi_hari'], // jalankan perintah PHP ini
+            'total_harga' => (float)$r['total_harga'], // jalankan perintah PHP ini
+            'status' => $r['status'], // jalankan perintah PHP ini
+            'metode_bayar' => (string)($r['metode_bayar'] ?? ''), // jalankan perintah PHP ini
+            'bukti_bayar' => $r['bukti_bayar'], // jalankan perintah PHP ini
+            'denda_nominal' => (float)($r['denda_nominal'] ?? 0), // jalankan perintah PHP ini
+            'bukti_denda' => $r['bukti_denda'], // jalankan perintah PHP ini
+            'no_hp_penyewa' => (string)($r['no_hp_penyewa'] ?? $r['user_hp'] ?? ''), // jalankan perintah PHP ini
+            'alamat_pengiriman' => (string)($r['alamat_pengiriman'] ?? $r['user_alamat'] ?? ''), // jalankan perintah PHP ini
+            'waktu_bayar' => $r['waktu_bayar'], // jalankan perintah PHP ini
+            'created_at' => $r['created_at'], // jalankan perintah PHP ini
+            'details' => $detailsByTx[$txId] ?? [], // jalankan perintah PHP ini
+            'riwayat_kondisi' => $kondisiByTx[$txId] ?? [], // jalankan perintah PHP ini
         ];
     }
-    return $result; // Kembalikan nilai hasil fungsi
+    return $result; // kembalikan hasil fungsinya
 }
 
-try { // Blok eksekusi aman untuk menangkap error server
-    $pdo = getPdo(); // Buka koneksi PDO ke database MySQL
-    $user = requireAuth($pdo); // Verifikasi token login user yang sedang mengakses API
+try { // coba jalankan perintah di bawah ini
+    $pdo = getPdo(); // buka sambungan ke database MySQL
+    $user = requireAuth($pdo); // pastikan user sudah login dan tokennya sah
 
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') { // Pengecekan kondisi logika endpoint
-        $action = $_GET['action'] ?? ''; // Eksekusi instruksi backend PHP
-        if ($action === 'laporan') { // Pengecekan kondisi logika endpoint
-            if ($user['role'] !== 'admin') { // Pengecekan kondisi logika endpoint
-                jsonError('Hanya Admin yang dapat mengakses laporan pendapatan.', 403); // Kirim pesan error berformat JSON ke aplikasi
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') { // cek kondisi sebelum lanjut
+        $action = $_GET['action'] ?? ''; // olah isi variabel $action
+        if ($action === 'laporan') { // cek kondisi sebelum lanjut
+            if ($user['role'] !== 'admin') { // cek kondisi sebelum lanjut
+                jsonError('Hanya Admin yang dapat mengakses laporan pendapatan.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
             }
-            $summaryStmt = $pdo->query( // Eksekusi instruksi backend PHP
+            $summaryStmt = $pdo->query( // olah isi variabel $summaryStmt
                 "SELECT
                     COALESCE(SUM(CASE WHEN status IN ('dipesan','disewa','dikembalikan') THEN total_harga ELSE 0 END), 0) AS total_pendapatan,
                     COALESCE(SUM(CASE WHEN status IN ('dipesan','disewa','dikembalikan')
@@ -106,9 +106,9 @@ try { // Blok eksekusi aman untuk menangkap error server
                     SUM(CASE WHEN status IN ('dipesan','disewa','dikembalikan') THEN 1 ELSE 0 END) AS total_transaksi_lunas,
                     SUM(CASE WHEN status = 'disewa' AND DATE_ADD(tanggal_sewa, INTERVAL durasi_hari DAY) < CURDATE() THEN 1 ELSE 0 END) AS total_terlambat
                  FROM transaksi_sewa"
-            )->fetch(); // Ambil baris hasil query dari database MySQL
+            )->fetch(); // ambil hasil datanya dari database
 
-            $topItems = $pdo->query( // Eksekusi instruksi backend PHP
+            $topItems = $pdo->query( // olah isi variabel $topItems
                 "SELECT COALESCE(a.nama_alat, p.nama_paket, 'Item Sewa') AS nama_item,
                         SUM(d.jumlah) AS total_unit,
                         COUNT(DISTINCT d.id_transaksi) AS total_order,
@@ -121,486 +121,486 @@ try { // Blok eksekusi aman untuk menangkap error server
                  GROUP BY nama_item
                  ORDER BY total_unit DESC, total_omzet DESC
                  LIMIT 5"
-            )->fetchAll(); // Ambil baris hasil query dari database MySQL
+            )->fetchAll(); // ambil hasil datanya dari database
 
-            foreach ($topItems as &$ti) { // Perulangan memproses setiap baris data
-                $ti['total_unit'] = (int)$ti['total_unit']; // Eksekusi instruksi backend PHP
-                $ti['total_order'] = (int)$ti['total_order']; // Eksekusi instruksi backend PHP
-                $ti['total_omzet'] = (float)$ti['total_omzet']; // Eksekusi instruksi backend PHP
+            foreach ($topItems as &$ti) { // ulang untuk setiap baris data
+                $ti['total_unit'] = (int)$ti['total_unit']; // olah isi variabel $ti['total_unit']
+                $ti['total_order'] = (int)$ti['total_order']; // olah isi variabel $ti['total_order']
+                $ti['total_omzet'] = (float)$ti['total_omzet']; // olah isi variabel $ti['total_omzet']
             }
 
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'laporan' => [ // Eksekusi instruksi backend PHP
-                    'total_pendapatan' => (float)($summaryStmt['total_pendapatan'] ?? 0), // Eksekusi instruksi backend PHP
-                    'pendapatan_bulan_ini' => (float)($summaryStmt['pendapatan_bulan_ini'] ?? 0), // Eksekusi instruksi backend PHP
-                    'total_transaksi_lunas' => (int)($summaryStmt['total_transaksi_lunas'] ?? 0), // Eksekusi instruksi backend PHP
-                    'total_terlambat' => (int)($summaryStmt['total_terlambat'] ?? 0), // Eksekusi instruksi backend PHP
-                    'top_items' => $topItems, // Eksekusi instruksi backend PHP
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'laporan' => [ // jalankan perintah PHP ini
+                    'total_pendapatan' => (float)($summaryStmt['total_pendapatan'] ?? 0), // jalankan perintah PHP ini
+                    'pendapatan_bulan_ini' => (float)($summaryStmt['pendapatan_bulan_ini'] ?? 0), // jalankan perintah PHP ini
+                    'total_transaksi_lunas' => (int)($summaryStmt['total_transaksi_lunas'] ?? 0), // jalankan perintah PHP ini
+                    'total_terlambat' => (int)($summaryStmt['total_terlambat'] ?? 0), // jalankan perintah PHP ini
+                    'top_items' => $topItems, // jalankan perintah PHP ini
                 ],
             ]);
         }
 
-        if ($user['role'] === 'admin') { // Pengecekan kondisi logika endpoint
-            $stmt = $pdo->query( // Eksekusi instruksi backend PHP
+        if ($user['role'] === 'admin') { // cek kondisi sebelum lanjut
+            $stmt = $pdo->query( // olah isi variabel $stmt
                 'SELECT t.*, u.nama AS nama_penyewa, u.email AS email_penyewa, u.no_hp AS user_hp, u.alamat AS user_alamat
                  FROM transaksi_sewa t
                  JOIN users u ON u.id_user = t.id_user
                  ORDER BY t.id_transaksi DESC'
             );
-            $rows = $stmt->fetchAll(); // Ambil baris hasil query dari database MySQL
-        } else { // Eksekusi instruksi backend PHP
-            $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+            $rows = $stmt->fetchAll(); // ambil hasil datanya dari database
+        } else { // jalankan perintah PHP ini
+            $stmt = $pdo->prepare( // siapkan perintah SQL ke database
                 'SELECT t.*, u.nama AS nama_penyewa, u.email AS email_penyewa, u.no_hp AS user_hp, u.alamat AS user_alamat
                  FROM transaksi_sewa t
                  JOIN users u ON u.id_user = t.id_user
                  WHERE t.id_user = ?
                  ORDER BY t.id_transaksi DESC'
             );
-            $stmt->execute([$user['id_user']]); // Jalankan query SQL dengan parameter yang diikat
-            $rows = $stmt->fetchAll(); // Ambil baris hasil query dari database MySQL
+            $stmt->execute([$user['id_user']]); // jalankan perintah SQL tadi dengan datanya
+            $rows = $stmt->fetchAll(); // ambil hasil datanya dari database
         }
 
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'transaksi' => hydrateTransactions($pdo, $rows), // Eksekusi instruksi backend PHP
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'transaksi' => hydrateTransactions($pdo, $rows), // jalankan perintah PHP ini
         ]);
     }
 
-    $action = $_GET['action'] ?? ''; // Eksekusi instruksi backend PHP
-    $in = readJsonInput(); // Baca dan parse data JSON yang dikirim dari aplikasi
+    $action = $_GET['action'] ?? ''; // olah isi variabel $action
+    $in = readJsonInput(); // ambil data JSON yang dikirim dari aplikasi
 
     // 1. Penyewa mengajukan sewa baru (Ajukan Sewa)
-    if ($action === 'create') { // Pengecekan kondisi logika endpoint
-        $tanggalSewa = trim((string)($in['tanggal_sewa'] ?? date('Y-m-d'))); // Eksekusi instruksi backend PHP
-        $durasiHari = max(1, (int)($in['durasi_hari'] ?? 1)); // Eksekusi instruksi backend PHP
-        $noHp = trim((string)($in['no_hp_penyewa'] ?? '')); // Eksekusi instruksi backend PHP
-        $alamat = trim((string)($in['alamat_pengiriman'] ?? '')); // Eksekusi instruksi backend PHP
-        $items = $in['items'] ?? []; // Eksekusi instruksi backend PHP
+    if ($action === 'create') { // cek kondisi sebelum lanjut
+        $tanggalSewa = trim((string)($in['tanggal_sewa'] ?? date('Y-m-d'))); // olah isi variabel $tanggalSewa
+        $durasiHari = max(1, (int)($in['durasi_hari'] ?? 1)); // olah isi variabel $durasiHari
+        $noHp = trim((string)($in['no_hp_penyewa'] ?? '')); // olah isi variabel $noHp
+        $alamat = trim((string)($in['alamat_pengiriman'] ?? '')); // olah isi variabel $alamat
+        $items = $in['items'] ?? []; // olah isi variabel $items
 
-        if (!is_array($items) || count($items) === 0) { // Pengecekan kondisi logika endpoint
-            jsonError('Pilih minimal 1 alat atau paket untuk disewa.'); // Kirim pesan error berformat JSON ke aplikasi
+        if (!is_array($items) || count($items) === 0) { // cek kondisi sebelum lanjut
+            jsonError('Pilih minimal 1 alat atau paket untuk disewa.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($noHp === '' || $alamat === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Nomor HP dan alamat lahan/pengiriman wajib diisi.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($noHp === '' || $alamat === '') { // cek kondisi sebelum lanjut
+            jsonError('Nomor HP dan alamat lahan/pengiriman wajib diisi.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $pdo->beginTransaction(); // Mulai transaksi database agar perubahan bersifat atomik
-        try { // Blok eksekusi aman untuk menangkap error server
-            $dailySum = 0.0; // Eksekusi instruksi backend PHP
-            $preparedDetails = []; // Eksekusi instruksi backend PHP
+        $pdo->beginTransaction(); // mulai transaksi database biar aman kalau gagal di tengah
+        try { // coba jalankan perintah di bawah ini
+            $dailySum = 0.0; // olah isi variabel $dailySum
+            $preparedDetails = []; // olah isi variabel $preparedDetails
 
-            foreach ($items as $it) { // Perulangan memproses setiap baris data
-                $idAlat = isset($it['id_alat']) && (int)$it['id_alat'] > 0 ? (int)$it['id_alat'] : null; // Eksekusi instruksi backend PHP
-                $idPaket = isset($it['id_paket']) && (int)$it['id_paket'] > 0 ? (int)$it['id_paket'] : null; // Eksekusi instruksi backend PHP
-                $jumlah = max(1, (int)($it['jumlah'] ?? 1)); // Eksekusi instruksi backend PHP
+            foreach ($items as $it) { // ulang untuk setiap baris data
+                $idAlat = isset($it['id_alat']) && (int)$it['id_alat'] > 0 ? (int)$it['id_alat'] : null; // olah isi variabel $idAlat
+                $idPaket = isset($it['id_paket']) && (int)$it['id_paket'] > 0 ? (int)$it['id_paket'] : null; // olah isi variabel $idPaket
+                $jumlah = max(1, (int)($it['jumlah'] ?? 1)); // olah isi variabel $jumlah
 
-                if ($idAlat !== null) { // Pengecekan kondisi logika endpoint
-                    $lock = $pdo->prepare('SELECT id_alat, nama_alat, harga_sewa, stok FROM alat WHERE id_alat = ? FOR UPDATE'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    $lock->execute([$idAlat]); // Jalankan query SQL dengan parameter yang diikat
-                    $alatRow = $lock->fetch(); // Ambil baris hasil query dari database MySQL
-                    if (!$alatRow) { // Pengecekan kondisi logika endpoint
-                        throw new RuntimeException('Alat tidak ditemukan di database.'); // Eksekusi instruksi backend PHP
+                if ($idAlat !== null) { // cek kondisi sebelum lanjut
+                    $lock = $pdo->prepare('SELECT id_alat, nama_alat, harga_sewa, stok FROM alat WHERE id_alat = ? FOR UPDATE'); // siapkan perintah SQL ke database
+                    $lock->execute([$idAlat]); // jalankan perintah SQL tadi dengan datanya
+                    $alatRow = $lock->fetch(); // ambil hasil datanya dari database
+                    if (!$alatRow) { // cek kondisi sebelum lanjut
+                        throw new RuntimeException('Alat tidak ditemukan di database.'); // jalankan perintah PHP ini
                     }
-                    if ((int)$alatRow['stok'] < $jumlah) { // Pengecekan kondisi logika endpoint
-                        throw new RuntimeException("Stok {$alatRow['nama_alat']} tidak mencukupi (tersisa {$alatRow['stok']} unit)."); // Eksekusi instruksi backend PHP
+                    if ((int)$alatRow['stok'] < $jumlah) { // cek kondisi sebelum lanjut
+                        throw new RuntimeException("Stok {$alatRow['nama_alat']} tidak mencukupi (tersisa {$alatRow['stok']} unit)."); // jalankan perintah PHP ini
                     }
-                    $pdo->prepare('UPDATE alat SET stok = stok - ? WHERE id_alat = ?')->execute([$jumlah, $idAlat]); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    $unitDaily = (float)$alatRow['harga_sewa']; // Eksekusi instruksi backend PHP
-                    $subtotal = $unitDaily * $jumlah * $durasiHari; // Eksekusi instruksi backend PHP
-                    $dailySum += $unitDaily * $jumlah; // Eksekusi instruksi backend PHP
-                    $preparedDetails[] = [ // Eksekusi instruksi backend PHP
-                        'id_alat' => $idAlat, // Eksekusi instruksi backend PHP
-                        'id_paket' => null, // Eksekusi instruksi backend PHP
-                        'jumlah' => $jumlah, // Eksekusi instruksi backend PHP
-                        'subtotal' => $subtotal, // Eksekusi instruksi backend PHP
+                    $pdo->prepare('UPDATE alat SET stok = stok - ? WHERE id_alat = ?')->execute([$jumlah, $idAlat]); // siapkan perintah SQL ke database
+                    $unitDaily = (float)$alatRow['harga_sewa']; // olah isi variabel $unitDaily
+                    $subtotal = $unitDaily * $jumlah * $durasiHari; // olah isi variabel $subtotal
+                    $dailySum += $unitDaily * $jumlah; // olah isi variabel $dailySum +
+                    $preparedDetails[] = [ // olah isi variabel $preparedDetails[]
+                        'id_alat' => $idAlat, // jalankan perintah PHP ini
+                        'id_paket' => null, // jalankan perintah PHP ini
+                        'jumlah' => $jumlah, // jalankan perintah PHP ini
+                        'subtotal' => $subtotal, // jalankan perintah PHP ini
                     ];
-                } elseif ($idPaket !== null) { // Pengecekan kondisi logika endpoint
-                    $pStmt = $pdo->prepare('SELECT id_paket, nama_paket, durasi_hari, harga_paket FROM paket_sewa WHERE id_paket = ?'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    $pStmt->execute([$idPaket]); // Jalankan query SQL dengan parameter yang diikat
-                    $paketRow = $pStmt->fetch(); // Ambil baris hasil query dari database MySQL
-                    if (!$paketRow) { // Pengecekan kondisi logika endpoint
-                        throw new RuntimeException('Paket sewa tidak ditemukan di database.'); // Eksekusi instruksi backend PHP
+                } elseif ($idPaket !== null) { // cek kondisi sebelum lanjut
+                    $pStmt = $pdo->prepare('SELECT id_paket, nama_paket, durasi_hari, harga_paket FROM paket_sewa WHERE id_paket = ?'); // siapkan perintah SQL ke database
+                    $pStmt->execute([$idPaket]); // jalankan perintah SQL tadi dengan datanya
+                    $paketRow = $pStmt->fetch(); // ambil hasil datanya dari database
+                    if (!$paketRow) { // cek kondisi sebelum lanjut
+                        throw new RuntimeException('Paket sewa tidak ditemukan di database.'); // jalankan perintah PHP ini
                     }
-                    $paketDurasi = max(1, (int)$paketRow['durasi_hari']); // Eksekusi instruksi backend PHP
-                    $unitDaily = (float)$paketRow['harga_paket'] / $paketDurasi; // Eksekusi instruksi backend PHP
-                    $subtotal = $unitDaily * $jumlah * $durasiHari; // Eksekusi instruksi backend PHP
-                    $dailySum += $unitDaily * $jumlah; // Eksekusi instruksi backend PHP
-                    $preparedDetails[] = [ // Eksekusi instruksi backend PHP
-                        'id_alat' => null, // Eksekusi instruksi backend PHP
-                        'id_paket' => $idPaket, // Eksekusi instruksi backend PHP
-                        'jumlah' => $jumlah, // Eksekusi instruksi backend PHP
-                        'subtotal' => $subtotal, // Eksekusi instruksi backend PHP
+                    $paketDurasi = max(1, (int)$paketRow['durasi_hari']); // olah isi variabel $paketDurasi
+                    $unitDaily = (float)$paketRow['harga_paket'] / $paketDurasi; // olah isi variabel $unitDaily
+                    $subtotal = $unitDaily * $jumlah * $durasiHari; // olah isi variabel $subtotal
+                    $dailySum += $unitDaily * $jumlah; // olah isi variabel $dailySum +
+                    $preparedDetails[] = [ // olah isi variabel $preparedDetails[]
+                        'id_alat' => null, // jalankan perintah PHP ini
+                        'id_paket' => $idPaket, // jalankan perintah PHP ini
+                        'jumlah' => $jumlah, // jalankan perintah PHP ini
+                        'subtotal' => $subtotal, // jalankan perintah PHP ini
                     ];
                 }
             }
 
-            $totalHarga = $dailySum * $durasiHari; // Eksekusi instruksi backend PHP
+            $totalHarga = $dailySum * $durasiHari; // olah isi variabel $totalHarga
 
             // Update user contact details
-            $pdo->prepare('UPDATE users SET no_hp = ?, alamat = ? WHERE id_user = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                ->execute([$noHp, $alamat, $user['id_user']]); // Jalankan query SQL dengan parameter yang diikat
+            $pdo->prepare('UPDATE users SET no_hp = ?, alamat = ? WHERE id_user = ?') // siapkan perintah SQL ke database
+                ->execute([$noHp, $alamat, $user['id_user']]); // jalankan perintah SQL tadi dengan datanya
 
-            $insTx = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+            $insTx = $pdo->prepare( // siapkan perintah SQL ke database
                 'INSERT INTO transaksi_sewa (id_user, tanggal_sewa, durasi_hari, total_harga, status, no_hp_penyewa, alamat_pengiriman)
                  VALUES (?, ?, ?, ?, "belum_bayar", ?, ?)'
             );
-            $insTx->execute([ // Jalankan query SQL dengan parameter yang diikat
-                $user['id_user'], // Eksekusi instruksi backend PHP
-                $tanggalSewa, // Eksekusi instruksi backend PHP
-                $durasiHari, // Eksekusi instruksi backend PHP
-                $totalHarga, // Eksekusi instruksi backend PHP
-                $noHp, // Eksekusi instruksi backend PHP
-                $alamat, // Eksekusi instruksi backend PHP
+            $insTx->execute([ // jalankan perintah SQL tadi dengan datanya
+                $user['id_user'], // olah isi variabel $user['id_user'],
+                $tanggalSewa, // olah isi variabel $tanggalSewa,
+                $durasiHari, // olah isi variabel $durasiHari,
+                $totalHarga, // olah isi variabel $totalHarga,
+                $noHp, // olah isi variabel $noHp,
+                $alamat, // olah isi variabel $alamat,
             ]);
-            $idTransaksi = (int)$pdo->lastInsertId(); // Eksekusi instruksi backend PHP
+            $idTransaksi = (int)$pdo->lastInsertId(); // olah isi variabel $idTransaksi
 
-            $insDet = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                'INSERT INTO detail_transaksi (id_transaksi, id_alat, id_paket, jumlah, subtotal) VALUES (?, ?, ?, ?, ?)' // Eksekusi instruksi backend PHP
+            $insDet = $pdo->prepare( // siapkan perintah SQL ke database
+                'INSERT INTO detail_transaksi (id_transaksi, id_alat, id_paket, jumlah, subtotal) VALUES (?, ?, ?, ?, ?)' // jalankan perintah PHP ini
             );
-            foreach ($preparedDetails as $det) { // Perulangan memproses setiap baris data
-                $insDet->execute([ // Jalankan query SQL dengan parameter yang diikat
-                    $idTransaksi, // Eksekusi instruksi backend PHP
-                    $det['id_alat'], // Eksekusi instruksi backend PHP
-                    $det['id_paket'], // Eksekusi instruksi backend PHP
-                    $det['jumlah'], // Eksekusi instruksi backend PHP
-                    $det['subtotal'], // Eksekusi instruksi backend PHP
+            foreach ($preparedDetails as $det) { // ulang untuk setiap baris data
+                $insDet->execute([ // jalankan perintah SQL tadi dengan datanya
+                    $idTransaksi, // olah isi variabel $idTransaksi,
+                    $det['id_alat'], // olah isi variabel $det['id_alat'],
+                    $det['id_paket'], // olah isi variabel $det['id_paket'],
+                    $det['jumlah'], // olah isi variabel $det['jumlah'],
+                    $det['subtotal'], // olah isi variabel $det['subtotal'],
                 ]);
             }
 
-            $pdo->commit(); // Simpan permanen seluruh perubahan transaksi database
+            $pdo->commit(); // simpan permanen semua perubahan ke database
 
-            $fetch = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+            $fetch = $pdo->prepare( // siapkan perintah SQL ke database
                 'SELECT t.*, u.nama AS nama_penyewa, u.email AS email_penyewa, u.no_hp AS user_hp, u.alamat AS user_alamat
                  FROM transaksi_sewa t JOIN users u ON u.id_user = t.id_user WHERE t.id_transaksi = ?'
             );
-            $fetch->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            $hydrated = hydrateTransactions($pdo, $fetch->fetchAll()); // Ambil baris hasil query dari database MySQL
+            $fetch->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            $hydrated = hydrateTransactions($pdo, $fetch->fetchAll()); // ambil hasil datanya dari database
 
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'message' => 'Pengajuan sewa berhasil disimpan. Silakan lakukan pembayaran dan unggah bukti.', // Eksekusi instruksi backend PHP
-                'transaksi' => $hydrated[0], // Eksekusi instruksi backend PHP
-            ], 201); // Eksekusi instruksi backend PHP
-        } catch (Throwable $txErr) { // Tangani error dan kembalikan respon JSON error
-            if ($pdo->inTransaction()) { // Pengecekan kondisi logika endpoint
-                $pdo->rollBack(); // Batalkan perubahan database jika terjadi kegagalan
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'message' => 'Pengajuan sewa berhasil disimpan. Silakan lakukan pembayaran dan unggah bukti.', // jalankan perintah PHP ini
+                'transaksi' => $hydrated[0], // jalankan perintah PHP ini
+            ], 201); // jalankan perintah PHP ini
+        } catch (Throwable $txErr) { // kalau ada error, kirim pesan gagalnya
+            if ($pdo->inTransaction()) { // cek kondisi sebelum lanjut
+                $pdo->rollBack(); // batalkan semua perubahan kalau ada yang gagal
             }
-            jsonError($txErr->getMessage(), 400); // Kirim pesan error berformat JSON ke aplikasi
+            jsonError($txErr->getMessage(), 400); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
     }
 
     // 2. Penyewa mengunggah bukti pembayaran (Upload Bukti Pembayaran)
-    if ($action === 'upload_bukti') { // Pengecekan kondisi logika endpoint
-        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // Eksekusi instruksi backend PHP
-        $metodeBayar = trim((string)($in['metode_bayar'] ?? 'BRI Virtual Account')); // Eksekusi instruksi backend PHP
-        $buktiInput = trim((string)($in['bukti_bayar'] ?? '')); // Eksekusi instruksi backend PHP
+    if ($action === 'upload_bukti') { // cek kondisi sebelum lanjut
+        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // olah isi variabel $idTransaksi
+        $metodeBayar = trim((string)($in['metode_bayar'] ?? 'BRI Virtual Account')); // olah isi variabel $metodeBayar
+        $buktiInput = trim((string)($in['bukti_bayar'] ?? '')); // olah isi variabel $buktiInput
 
-        if ($idTransaksi <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('ID transaksi tidak valid.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($idTransaksi <= 0) { // cek kondisi sebelum lanjut
+            jsonError('ID transaksi tidak valid.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($buktiInput === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Mohon unggah foto atau tangkapan layar bukti pembayaran terlebih dahulu.'); // Kirim pesan error berformat JSON ke aplikasi
-        }
-
-        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $chk->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-        $tx = $chk->fetch(); // Ambil baris hasil query dari database MySQL
-        if (!$tx) { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi tidak ditemukan.', 404); // Kirim pesan error berformat JSON ke aplikasi
-        }
-        if ($user['role'] !== 'admin' && (int)$tx['id_user'] !== $user['id_user']) { // Pengecekan kondisi logika endpoint
-            jsonError('Anda tidak berhak mengubah transaksi ini.', 403); // Kirim pesan error berformat JSON ke aplikasi
+        if ($buktiInput === '') { // cek kondisi sebelum lanjut
+            jsonError('Mohon unggah foto atau tangkapan layar bukti pembayaran terlebih dahulu.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $buktiPath = saveBase64Image($buktiInput, 'bukti_bayar', 'bukti_' . $idTransaksi); // Simpan gambar Base64 dari aplikasi ke folder uploads/
+        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $chk->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+        $tx = $chk->fetch(); // ambil hasil datanya dari database
+        if (!$tx) { // cek kondisi sebelum lanjut
+            jsonError('Transaksi tidak ditemukan.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
+        }
+        if ($user['role'] !== 'admin' && (int)$tx['id_user'] !== $user['id_user']) { // cek kondisi sebelum lanjut
+            jsonError('Anda tidak berhak mengubah transaksi ini.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
+        }
 
-        $upd = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+        $buktiPath = saveBase64Image($buktiInput, 'bukti_bayar', 'bukti_' . $idTransaksi); // simpan foto kiriman aplikasi ke folder uploads
+
+        $upd = $pdo->prepare( // siapkan perintah SQL ke database
             'UPDATE transaksi_sewa
              SET metode_bayar = ?, bukti_bayar = ?, waktu_bayar = NOW(), status = "menunggu_verifikasi"
              WHERE id_transaksi = ?'
         );
-        $upd->execute([$metodeBayar, $buktiPath, $idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
+        $upd->execute([$metodeBayar, $buktiPath, $idTransaksi]); // jalankan perintah SQL tadi dengan datanya
 
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'message' => 'Bukti pembayaran berhasil diunggah dan menunggu verifikasi Admin.', // Eksekusi instruksi backend PHP
-            'bukti_bayar' => $buktiPath, // Eksekusi instruksi backend PHP
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'message' => 'Bukti pembayaran berhasil diunggah dan menunggu verifikasi Admin.', // jalankan perintah PHP ini
+            'bukti_bayar' => $buktiPath, // jalankan perintah PHP ini
         ]);
     }
 
     // 3. Admin memverifikasi pembayaran (Verifikasi Transaksi & Pembayaran)
-    if ($action === 'verifikasi_pembayaran') { // Pengecekan kondisi logika endpoint
-        if ($user['role'] !== 'admin') { // Pengecekan kondisi logika endpoint
-            jsonError('Hanya Admin yang dapat memverifikasi pembayaran.', 403); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'verifikasi_pembayaran') { // cek kondisi sebelum lanjut
+        if ($user['role'] !== 'admin') { // cek kondisi sebelum lanjut
+            jsonError('Hanya Admin yang dapat memverifikasi pembayaran.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // Eksekusi instruksi backend PHP
+        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // olah isi variabel $idTransaksi
         $keputusan = trim((string)($in['keputusan'] ?? 'setujui')); // 'setujui' | 'tolak'
 
-        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $chk->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-        $tx = $chk->fetch(); // Ambil baris hasil query dari database MySQL
-        if (!$tx) { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi tidak ditemukan.', 404); // Kirim pesan error berformat JSON ke aplikasi
+        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $chk->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+        $tx = $chk->fetch(); // ambil hasil datanya dari database
+        if (!$tx) { // cek kondisi sebelum lanjut
+            jsonError('Transaksi tidak ditemukan.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        if ($keputusan === 'tolak') { // Pengecekan kondisi logika endpoint
-            $pdo->beginTransaction(); // Mulai transaksi database agar perubahan bersifat atomik
-            $pdo->prepare('UPDATE transaksi_sewa SET status = "ditolak" WHERE id_transaksi = ?')->execute([$idTransaksi]); // Siapkan query SQL aman (prepared statement) anti SQL Injection
+        if ($keputusan === 'tolak') { // cek kondisi sebelum lanjut
+            $pdo->beginTransaction(); // mulai transaksi database biar aman kalau gagal di tengah
+            $pdo->prepare('UPDATE transaksi_sewa SET status = "ditolak" WHERE id_transaksi = ?')->execute([$idTransaksi]); // siapkan perintah SQL ke database
             // Restore stock when rejected
-            $dets = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ? AND id_alat IS NOT NULL'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-            $dets->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            foreach ($dets->fetchAll() as $d) { // Ambil baris hasil query dari database MySQL
-                $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    ->execute([(int)$d['jumlah'], (int)$d['id_alat']]); // Jalankan query SQL dengan parameter yang diikat
+            $dets = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ? AND id_alat IS NOT NULL'); // siapkan perintah SQL ke database
+            $dets->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            foreach ($dets->fetchAll() as $d) { // ambil hasil datanya dari database
+                $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // siapkan perintah SQL ke database
+                    ->execute([(int)$d['jumlah'], (int)$d['id_alat']]); // jalankan perintah SQL tadi dengan datanya
             }
-            $pdo->commit(); // Simpan permanen seluruh perubahan transaksi database
-            jsonResponse(['ok' => true, 'message' => 'Pembayaran ditolak dan stok alat telah dikembalikan.']); // Kirim hasil respon sukses berformat JSON ke aplikasi
-        } else { // Eksekusi instruksi backend PHP
-            $pdo->prepare('UPDATE transaksi_sewa SET status = "dipesan" WHERE id_transaksi = ?')->execute([$idTransaksi]); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-            jsonResponse(['ok' => true, 'message' => 'Pembayaran terverifikasi. Status pesanan kini "dipesan".']); // Kirim hasil respon sukses berformat JSON ke aplikasi
+            $pdo->commit(); // simpan permanen semua perubahan ke database
+            jsonResponse(['ok' => true, 'message' => 'Pembayaran ditolak dan stok alat telah dikembalikan.']); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+        } else { // jalankan perintah PHP ini
+            $pdo->prepare('UPDATE transaksi_sewa SET status = "dipesan" WHERE id_transaksi = ?')->execute([$idTransaksi]); // siapkan perintah SQL ke database
+            jsonResponse(['ok' => true, 'message' => 'Pembayaran terverifikasi. Status pesanan kini "dipesan".']); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
         }
     }
 
     // 4. Admin mengambil foto kondisi & memajukan status bertahap (dipesan -> disewa -> dikembalikan)
     // 4. Admin mengambil foto kondisi alat & memajukan status sewa (otomatis hitung denda jika terlambat)
-    if ($action === 'update_kondisi') { // Pengecekan kondisi logika endpoint
-        if ($user['role'] !== 'admin') { // Pengecekan kondisi logika endpoint
-            jsonError('Hanya Admin yang dapat mengunggah foto kondisi & mengubah status sewa.', 403); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'update_kondisi') { // cek kondisi sebelum lanjut
+        if ($user['role'] !== 'admin') { // cek kondisi sebelum lanjut
+            jsonError('Hanya Admin yang dapat mengunggah foto kondisi & mengubah status sewa.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // Eksekusi instruksi backend PHP
-        $statusKondisi = trim((string)($in['status_kondisi'] ?? 'Baik')); // Eksekusi instruksi backend PHP
-        $catatan = trim((string)($in['catatan'] ?? '')); // Eksekusi instruksi backend PHP
-        $fotoInput = trim((string)($in['foto_kondisi'] ?? '')); // Eksekusi instruksi backend PHP
+        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // olah isi variabel $idTransaksi
+        $statusKondisi = trim((string)($in['status_kondisi'] ?? 'Baik')); // olah isi variabel $statusKondisi
+        $catatan = trim((string)($in['catatan'] ?? '')); // olah isi variabel $catatan
+        $fotoInput = trim((string)($in['foto_kondisi'] ?? '')); // olah isi variabel $fotoInput
 
-        if ($idTransaksi <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('ID transaksi tidak valid.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($idTransaksi <= 0) { // cek kondisi sebelum lanjut
+            jsonError('ID transaksi tidak valid.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($fotoInput === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Foto kondisi alat wajib diambil atau diunggah.'); // Kirim pesan error berformat JSON ke aplikasi
-        }
-
-        $chk = $pdo->prepare('SELECT *, GREATEST(0, DATEDIFF(CURDATE(), DATE_ADD(tanggal_sewa, INTERVAL durasi_hari DAY))) AS late_days FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $chk->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-        $tx = $chk->fetch(); // Ambil baris hasil query dari database MySQL
-        if (!$tx) { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi tidak ditemukan.', 404); // Kirim pesan error berformat JSON ke aplikasi
+        if ($fotoInput === '') { // cek kondisi sebelum lanjut
+            jsonError('Foto kondisi alat wajib diambil atau diunggah.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $currentStatus = (string)$tx['status']; // Eksekusi instruksi backend PHP
-        $dendaNominal = 0.0; // Eksekusi instruksi backend PHP
+        $chk = $pdo->prepare('SELECT *, GREATEST(0, DATEDIFF(CURDATE(), DATE_ADD(tanggal_sewa, INTERVAL durasi_hari DAY))) AS late_days FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $chk->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+        $tx = $chk->fetch(); // ambil hasil datanya dari database
+        if (!$tx) { // cek kondisi sebelum lanjut
+            jsonError('Transaksi tidak ditemukan.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
+        }
+
+        $currentStatus = (string)$tx['status']; // olah isi variabel $currentStatus
+        $dendaNominal = 0.0; // olah isi variabel $dendaNominal
         if ($currentStatus === 'dipesan') { // Jika baru serah terima awal, status naik ke disewa
-            $nextStatus = 'disewa'; // Eksekusi instruksi backend PHP
-            $stageLabel = 'Serah Terima (' . $statusKondisi . ')'; // Eksekusi instruksi backend PHP
+            $nextStatus = 'disewa'; // olah isi variabel $nextStatus
+            $stageLabel = 'Serah Terima (' . $statusKondisi . ')'; // olah isi variabel $stageLabel
         } elseif ($currentStatus === 'disewa') { // Jika pengembalian alat, cek apakah melewati jatuh tempo
             $lateDays = (int)($tx['late_days'] ?? 0); // Hitung selisih hari keterlambatan
-            if ($lateDays > 0) { // Pengecekan kondisi logika endpoint
+            if ($lateDays > 0) { // cek kondisi sebelum lanjut
                 $dailyRate = (float)$tx['total_harga'] / max(1, (int)$tx['durasi_hari']); // Tarif sewa per hari
                 $dendaNominal = round($dailyRate * $lateDays, 0); // Total denda = tarif harian x hari terlambat
                 $nextStatus = 'menunggu_denda'; // Wajib bayar denda dulu sebelum status bisa selesai
-                $stageLabel = 'Pengembalian Terlambat ' . $lateDays . ' Hari (' . $statusKondisi . ')'; // Eksekusi instruksi backend PHP
-            } else { // Eksekusi instruksi backend PHP
+                $stageLabel = 'Pengembalian Terlambat ' . $lateDays . ' Hari (' . $statusKondisi . ')'; // olah isi variabel $stageLabel
+            } else { // jalankan perintah PHP ini
                 $nextStatus = 'dikembalikan'; // Tepat waktu -> langsung selesai & stok akan dikembalikan
-                $stageLabel = 'Pengembalian (' . $statusKondisi . ')'; // Eksekusi instruksi backend PHP
+                $stageLabel = 'Pengembalian (' . $statusKondisi . ')'; // olah isi variabel $stageLabel
             }
-        } else { // Eksekusi instruksi backend PHP
-            jsonError("Status saat ini ({$currentStatus}) tidak dapat dimajukan melalui kamera kondisi."); // Kirim pesan error berformat JSON ke aplikasi
+        } else { // jalankan perintah PHP ini
+            jsonError("Status saat ini ({$currentStatus}) tidak dapat dimajukan melalui kamera kondisi."); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $fotoPath = saveBase64Image($fotoInput, 'kondisi', 'kondisi_' . $idTransaksi); // Simpan gambar Base64 dari aplikasi ke folder uploads/
+        $fotoPath = saveBase64Image($fotoInput, 'kondisi', 'kondisi_' . $idTransaksi); // simpan foto kiriman aplikasi ke folder uploads
 
-        $pdo->beginTransaction(); // Mulai transaksi database agar perubahan bersifat atomik
-        try { // Blok eksekusi aman untuk menangkap error server
+        $pdo->beginTransaction(); // mulai transaksi database biar aman kalau gagal di tengah
+        try { // coba jalankan perintah di bawah ini
             // Find primary id_alat if any
-            $detStmt = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ?'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-            $detStmt->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            $detRows = $detStmt->fetchAll(); // Ambil baris hasil query dari database MySQL
-            $primaryIdAlat = null; // Eksekusi instruksi backend PHP
-            foreach ($detRows as $dr) { // Perulangan memproses setiap baris data
-                if ($dr['id_alat'] !== null) { // Pengecekan kondisi logika endpoint
-                    $primaryIdAlat = (int)$dr['id_alat']; // Eksekusi instruksi backend PHP
-                    break; // Eksekusi instruksi backend PHP
+            $detStmt = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ?'); // siapkan perintah SQL ke database
+            $detStmt->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            $detRows = $detStmt->fetchAll(); // ambil hasil datanya dari database
+            $primaryIdAlat = null; // olah isi variabel $primaryIdAlat
+            foreach ($detRows as $dr) { // ulang untuk setiap baris data
+                if ($dr['id_alat'] !== null) { // cek kondisi sebelum lanjut
+                    $primaryIdAlat = (int)$dr['id_alat']; // olah isi variabel $primaryIdAlat
+                    break; // jalankan perintah PHP ini
                 }
             }
 
-            $insKondisi = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+            $insKondisi = $pdo->prepare( // siapkan perintah SQL ke database
                 'INSERT INTO riwayat_kondisi (id_transaksi, id_alat, status_kondisi, foto_kondisi, catatan, waktu)
                  VALUES (?, ?, ?, ?, ?, NOW())'
             );
-            $insKondisi->execute([ // Jalankan query SQL dengan parameter yang diikat
-                $idTransaksi, // Eksekusi instruksi backend PHP
-                $primaryIdAlat, // Eksekusi instruksi backend PHP
-                $stageLabel, // Eksekusi instruksi backend PHP
-                $fotoPath, // Eksekusi instruksi backend PHP
-                $catatan !== '' ? $catatan : "Kondisi alat: {$statusKondisi}", // Eksekusi instruksi backend PHP
+            $insKondisi->execute([ // jalankan perintah SQL tadi dengan datanya
+                $idTransaksi, // olah isi variabel $idTransaksi,
+                $primaryIdAlat, // olah isi variabel $primaryIdAlat,
+                $stageLabel, // olah isi variabel $stageLabel,
+                $fotoPath, // olah isi variabel $fotoPath,
+                $catatan !== '' ? $catatan : "Kondisi alat: {$statusKondisi}", // olah isi variabel $catatan !
             ]);
 
-            if ($nextStatus === 'menunggu_denda') { // Pengecekan kondisi logika endpoint
-                $pdo->prepare('UPDATE transaksi_sewa SET status = ?, denda_nominal = ? WHERE id_transaksi = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    ->execute([$nextStatus, $dendaNominal, $idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            } else { // Eksekusi instruksi backend PHP
-                $pdo->prepare('UPDATE transaksi_sewa SET status = ? WHERE id_transaksi = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    ->execute([$nextStatus, $idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
+            if ($nextStatus === 'menunggu_denda') { // cek kondisi sebelum lanjut
+                $pdo->prepare('UPDATE transaksi_sewa SET status = ?, denda_nominal = ? WHERE id_transaksi = ?') // siapkan perintah SQL ke database
+                    ->execute([$nextStatus, $dendaNominal, $idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            } else { // jalankan perintah PHP ini
+                $pdo->prepare('UPDATE transaksi_sewa SET status = ? WHERE id_transaksi = ?') // siapkan perintah SQL ke database
+                    ->execute([$nextStatus, $idTransaksi]); // jalankan perintah SQL tadi dengan datanya
             }
 
             // Restore stock upon tool return
-            if ($nextStatus === 'dikembalikan') { // Pengecekan kondisi logika endpoint
-                foreach ($detRows as $dr) { // Perulangan memproses setiap baris data
-                    if ($dr['id_alat'] !== null) { // Pengecekan kondisi logika endpoint
-                        $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                            ->execute([(int)$dr['jumlah'], (int)$dr['id_alat']]); // Jalankan query SQL dengan parameter yang diikat
+            if ($nextStatus === 'dikembalikan') { // cek kondisi sebelum lanjut
+                foreach ($detRows as $dr) { // ulang untuk setiap baris data
+                    if ($dr['id_alat'] !== null) { // cek kondisi sebelum lanjut
+                        $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // siapkan perintah SQL ke database
+                            ->execute([(int)$dr['jumlah'], (int)$dr['id_alat']]); // jalankan perintah SQL tadi dengan datanya
                     }
                 }
             }
 
-            $pdo->commit(); // Simpan permanen seluruh perubahan transaksi database
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'message' => "Foto kondisi tersimpan dan status berubah menjadi \"{$nextStatus}\".", // Eksekusi instruksi backend PHP
-                'next_status' => $nextStatus, // Eksekusi instruksi backend PHP
-                'foto_kondisi' => $fotoPath, // Eksekusi instruksi backend PHP
+            $pdo->commit(); // simpan permanen semua perubahan ke database
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'message' => "Foto kondisi tersimpan dan status berubah menjadi \"{$nextStatus}\".", // jalankan perintah PHP ini
+                'next_status' => $nextStatus, // jalankan perintah PHP ini
+                'foto_kondisi' => $fotoPath, // jalankan perintah PHP ini
             ]);
-        } catch (Throwable $err) { // Tangani error dan kembalikan respon JSON error
-            if ($pdo->inTransaction()) { // Pengecekan kondisi logika endpoint
-                $pdo->rollBack(); // Batalkan perubahan database jika terjadi kegagalan
+        } catch (Throwable $err) { // kalau ada error, kirim pesan gagalnya
+            if ($pdo->inTransaction()) { // cek kondisi sebelum lanjut
+                $pdo->rollBack(); // batalkan semua perubahan kalau ada yang gagal
             }
-            jsonError('Gagal menyimpan riwayat kondisi: ' . $err->getMessage(), 500); // Kirim pesan error berformat JSON ke aplikasi
+            jsonError('Gagal menyimpan riwayat kondisi: ' . $err->getMessage(), 500); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
     }
 
     // 5. Penyewa / Admin membatalkan transaksi yang belum dibayar atau ditolak -> pulihkan stok
-    if ($action === 'cancel') { // Pengecekan kondisi logika endpoint
-        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // Eksekusi instruksi backend PHP
-        if ($idTransaksi <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('ID transaksi tidak valid.'); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'cancel') { // cek kondisi sebelum lanjut
+        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // olah isi variabel $idTransaksi
+        if ($idTransaksi <= 0) { // cek kondisi sebelum lanjut
+            jsonError('ID transaksi tidak valid.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $chk->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-        $tx = $chk->fetch(); // Ambil baris hasil query dari database MySQL
-        if (!$tx) { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi tidak ditemukan.', 404); // Kirim pesan error berformat JSON ke aplikasi
+        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $chk->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+        $tx = $chk->fetch(); // ambil hasil datanya dari database
+        if (!$tx) { // cek kondisi sebelum lanjut
+            jsonError('Transaksi tidak ditemukan.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($user['role'] !== 'admin' && (int)$tx['id_user'] !== $user['id_user']) { // Pengecekan kondisi logika endpoint
-            jsonError('Anda tidak berhak membatalkan transaksi ini.', 403); // Kirim pesan error berformat JSON ke aplikasi
+        if ($user['role'] !== 'admin' && (int)$tx['id_user'] !== $user['id_user']) { // cek kondisi sebelum lanjut
+            jsonError('Anda tidak berhak membatalkan transaksi ini.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if (!in_array($tx['status'], ['belum_bayar', 'ditolak'], true)) { // Pengecekan kondisi logika endpoint
-            jsonError('Hanya pesanan berstatus Belum Bayar atau Ditolak yang dapat dibatalkan.'); // Kirim pesan error berformat JSON ke aplikasi
+        if (!in_array($tx['status'], ['belum_bayar', 'ditolak'], true)) { // cek kondisi sebelum lanjut
+            jsonError('Hanya pesanan berstatus Belum Bayar atau Ditolak yang dapat dibatalkan.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $pdo->beginTransaction(); // Mulai transaksi database agar perubahan bersifat atomik
-        try { // Blok eksekusi aman untuk menangkap error server
-            $pdo->prepare('UPDATE transaksi_sewa SET status = "dibatalkan" WHERE id_transaksi = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                ->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            $dets = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ? AND id_alat IS NOT NULL'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-            $dets->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            foreach ($dets->fetchAll() as $d) { // Ambil baris hasil query dari database MySQL
-                $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    ->execute([(int)$d['jumlah'], (int)$d['id_alat']]); // Jalankan query SQL dengan parameter yang diikat
+        $pdo->beginTransaction(); // mulai transaksi database biar aman kalau gagal di tengah
+        try { // coba jalankan perintah di bawah ini
+            $pdo->prepare('UPDATE transaksi_sewa SET status = "dibatalkan" WHERE id_transaksi = ?') // siapkan perintah SQL ke database
+                ->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            $dets = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ? AND id_alat IS NOT NULL'); // siapkan perintah SQL ke database
+            $dets->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            foreach ($dets->fetchAll() as $d) { // ambil hasil datanya dari database
+                $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // siapkan perintah SQL ke database
+                    ->execute([(int)$d['jumlah'], (int)$d['id_alat']]); // jalankan perintah SQL tadi dengan datanya
             }
-            $pdo->commit(); // Simpan permanen seluruh perubahan transaksi database
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'message' => 'Pesanan berhasil dibatalkan dan stok alat telah dikembalikan.', // Eksekusi instruksi backend PHP
+            $pdo->commit(); // simpan permanen semua perubahan ke database
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'message' => 'Pesanan berhasil dibatalkan dan stok alat telah dikembalikan.', // jalankan perintah PHP ini
             ]);
-        } catch (Throwable $err) { // Tangani error dan kembalikan respon JSON error
-            if ($pdo->inTransaction()) { // Pengecekan kondisi logika endpoint
-                $pdo->rollBack(); // Batalkan perubahan database jika terjadi kegagalan
+        } catch (Throwable $err) { // kalau ada error, kirim pesan gagalnya
+            if ($pdo->inTransaction()) { // cek kondisi sebelum lanjut
+                $pdo->rollBack(); // batalkan semua perubahan kalau ada yang gagal
             }
-            jsonError('Gagal membatalkan pesanan: ' . $err->getMessage(), 500); // Kirim pesan error berformat JSON ke aplikasi
+            jsonError('Gagal membatalkan pesanan: ' . $err->getMessage(), 500); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
     }
 
     // 6. Penyewa mengunggah bukti pembayaran denda keterlambatan
-    if ($action === 'upload_bukti_denda') { // Pengecekan kondisi logika endpoint
-        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // Eksekusi instruksi backend PHP
-        $metodeBayar = trim((string)($in['metode_bayar'] ?? 'BRI Virtual Account')); // Eksekusi instruksi backend PHP
-        $buktiInput = trim((string)($in['bukti_denda'] ?? $in['bukti_bayar'] ?? '')); // Eksekusi instruksi backend PHP
+    if ($action === 'upload_bukti_denda') { // cek kondisi sebelum lanjut
+        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // olah isi variabel $idTransaksi
+        $metodeBayar = trim((string)($in['metode_bayar'] ?? 'BRI Virtual Account')); // olah isi variabel $metodeBayar
+        $buktiInput = trim((string)($in['bukti_denda'] ?? $in['bukti_bayar'] ?? '')); // olah isi variabel $buktiInput
 
-        if ($idTransaksi <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('ID transaksi tidak valid.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($idTransaksi <= 0) { // cek kondisi sebelum lanjut
+            jsonError('ID transaksi tidak valid.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($buktiInput === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Mohon unggah bukti pembayaran denda terlebih dahulu.'); // Kirim pesan error berformat JSON ke aplikasi
-        }
-
-        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $chk->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-        $tx = $chk->fetch(); // Ambil baris hasil query dari database MySQL
-        if (!$tx) { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi tidak ditemukan.', 404); // Kirim pesan error berformat JSON ke aplikasi
-        }
-        if ($user['role'] !== 'admin' && (int)$tx['id_user'] !== $user['id_user']) { // Pengecekan kondisi logika endpoint
-            jsonError('Anda tidak berhak mengubah transaksi ini.', 403); // Kirim pesan error berformat JSON ke aplikasi
-        }
-        if ((string)$tx['status'] !== 'menunggu_denda') { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi ini tidak sedang menunggu pembayaran denda.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($buktiInput === '') { // cek kondisi sebelum lanjut
+            jsonError('Mohon unggah bukti pembayaran denda terlebih dahulu.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $buktiPath = saveBase64Image($buktiInput, 'bukti_bayar', 'denda_' . $idTransaksi); // Simpan gambar Base64 dari aplikasi ke folder uploads/
+        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $chk->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+        $tx = $chk->fetch(); // ambil hasil datanya dari database
+        if (!$tx) { // cek kondisi sebelum lanjut
+            jsonError('Transaksi tidak ditemukan.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
+        }
+        if ($user['role'] !== 'admin' && (int)$tx['id_user'] !== $user['id_user']) { // cek kondisi sebelum lanjut
+            jsonError('Anda tidak berhak mengubah transaksi ini.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
+        }
+        if ((string)$tx['status'] !== 'menunggu_denda') { // cek kondisi sebelum lanjut
+            jsonError('Transaksi ini tidak sedang menunggu pembayaran denda.'); // kirim pesan error ke aplikasi dalam bentuk JSON
+        }
 
-        $upd = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
+        $buktiPath = saveBase64Image($buktiInput, 'bukti_bayar', 'denda_' . $idTransaksi); // simpan foto kiriman aplikasi ke folder uploads
+
+        $upd = $pdo->prepare( // siapkan perintah SQL ke database
             'UPDATE transaksi_sewa
              SET metode_bayar = ?, bukti_denda = ?, waktu_bayar = NOW(), status = "verifikasi_denda"
              WHERE id_transaksi = ?'
         );
-        $upd->execute([$metodeBayar, $buktiPath, $idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
+        $upd->execute([$metodeBayar, $buktiPath, $idTransaksi]); // jalankan perintah SQL tadi dengan datanya
 
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'message' => 'Bukti pembayaran denda berhasil diunggah dan menunggu verifikasi Admin.', // Eksekusi instruksi backend PHP
-            'bukti_denda' => $buktiPath, // Eksekusi instruksi backend PHP
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'message' => 'Bukti pembayaran denda berhasil diunggah dan menunggu verifikasi Admin.', // jalankan perintah PHP ini
+            'bukti_denda' => $buktiPath, // jalankan perintah PHP ini
         ]);
     }
 
     // 7. Admin memverifikasi pembayaran denda -> selesaikan pesanan & kembalikan stok
-    if ($action === 'verifikasi_denda') { // Pengecekan kondisi logika endpoint
-        if ($user['role'] !== 'admin') { // Pengecekan kondisi logika endpoint
-            jsonError('Hanya Admin yang dapat memverifikasi pembayaran denda.', 403); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'verifikasi_denda') { // cek kondisi sebelum lanjut
+        if ($user['role'] !== 'admin') { // cek kondisi sebelum lanjut
+            jsonError('Hanya Admin yang dapat memverifikasi pembayaran denda.', 403); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // Eksekusi instruksi backend PHP
+        $idTransaksi = (int)($in['id_transaksi'] ?? 0); // olah isi variabel $idTransaksi
         $keputusan = trim((string)($in['keputusan'] ?? 'setujui')); // 'setujui' | 'tolak'
 
-        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $chk->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-        $tx = $chk->fetch(); // Ambil baris hasil query dari database MySQL
-        if (!$tx) { // Pengecekan kondisi logika endpoint
-            jsonError('Transaksi tidak ditemukan.', 404); // Kirim pesan error berformat JSON ke aplikasi
+        $chk = $pdo->prepare('SELECT * FROM transaksi_sewa WHERE id_transaksi = ? LIMIT 1'); // siapkan perintah SQL ke database
+        $chk->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+        $tx = $chk->fetch(); // ambil hasil datanya dari database
+        if (!$tx) { // cek kondisi sebelum lanjut
+            jsonError('Transaksi tidak ditemukan.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        if ($keputusan === 'tolak') { // Pengecekan kondisi logika endpoint
-            $pdo->prepare('UPDATE transaksi_sewa SET status = "menunggu_denda" WHERE id_transaksi = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                ->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'message' => 'Pembayaran denda ditolak. Penyewa diminta mengunggah bukti pembayaran denda yang valid.', // Eksekusi instruksi backend PHP
+        if ($keputusan === 'tolak') { // cek kondisi sebelum lanjut
+            $pdo->prepare('UPDATE transaksi_sewa SET status = "menunggu_denda" WHERE id_transaksi = ?') // siapkan perintah SQL ke database
+                ->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'message' => 'Pembayaran denda ditolak. Penyewa diminta mengunggah bukti pembayaran denda yang valid.', // jalankan perintah PHP ini
             ]);
-        } else { // Eksekusi instruksi backend PHP
-            $pdo->beginTransaction(); // Mulai transaksi database agar perubahan bersifat atomik
-            try { // Blok eksekusi aman untuk menangkap error server
-                $pdo->prepare('UPDATE transaksi_sewa SET status = "dikembalikan" WHERE id_transaksi = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    ->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-                $dets = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ? AND id_alat IS NOT NULL'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                $dets->execute([$idTransaksi]); // Jalankan query SQL dengan parameter yang diikat
-                foreach ($dets->fetchAll() as $d) { // Ambil baris hasil query dari database MySQL
-                    $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                        ->execute([(int)$d['jumlah'], (int)$d['id_alat']]); // Jalankan query SQL dengan parameter yang diikat
+        } else { // jalankan perintah PHP ini
+            $pdo->beginTransaction(); // mulai transaksi database biar aman kalau gagal di tengah
+            try { // coba jalankan perintah di bawah ini
+                $pdo->prepare('UPDATE transaksi_sewa SET status = "dikembalikan" WHERE id_transaksi = ?') // siapkan perintah SQL ke database
+                    ->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+                $dets = $pdo->prepare('SELECT id_alat, jumlah FROM detail_transaksi WHERE id_transaksi = ? AND id_alat IS NOT NULL'); // siapkan perintah SQL ke database
+                $dets->execute([$idTransaksi]); // jalankan perintah SQL tadi dengan datanya
+                foreach ($dets->fetchAll() as $d) { // ambil hasil datanya dari database
+                    $pdo->prepare('UPDATE alat SET stok = stok + ? WHERE id_alat = ?') // siapkan perintah SQL ke database
+                        ->execute([(int)$d['jumlah'], (int)$d['id_alat']]); // jalankan perintah SQL tadi dengan datanya
                 }
-                $pdo->commit(); // Simpan permanen seluruh perubahan transaksi database
-                jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                    'ok' => true, // Eksekusi instruksi backend PHP
-                    'message' => 'Pembayaran denda disetujui. Pesanan selesai dan stok alat telah dikembalikan.', // Eksekusi instruksi backend PHP
+                $pdo->commit(); // simpan permanen semua perubahan ke database
+                jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                    'ok' => true, // jalankan perintah PHP ini
+                    'message' => 'Pembayaran denda disetujui. Pesanan selesai dan stok alat telah dikembalikan.', // jalankan perintah PHP ini
                 ]);
-            } catch (Throwable $err) { // Tangani error dan kembalikan respon JSON error
-                if ($pdo->inTransaction()) { // Pengecekan kondisi logika endpoint
-                    $pdo->rollBack(); // Batalkan perubahan database jika terjadi kegagalan
+            } catch (Throwable $err) { // kalau ada error, kirim pesan gagalnya
+                if ($pdo->inTransaction()) { // cek kondisi sebelum lanjut
+                    $pdo->rollBack(); // batalkan semua perubahan kalau ada yang gagal
                 }
-                jsonError('Gagal menyelesaikan verifikasi denda: ' . $err->getMessage(), 500); // Kirim pesan error berformat JSON ke aplikasi
+                jsonError('Gagal menyelesaikan verifikasi denda: ' . $err->getMessage(), 500); // kirim pesan error ke aplikasi dalam bentuk JSON
             }
         }
     }
 
-    jsonError('Aksi transaksi tidak dikenali.', 404); // Kirim pesan error berformat JSON ke aplikasi
-} catch (Throwable $e) { // Tangani error dan kembalikan respon JSON error
-    jsonError('Kesalahan server transaksi: ' . $e->getMessage(), 500); // Kirim pesan error berformat JSON ke aplikasi
+    jsonError('Aksi transaksi tidak dikenali.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
+} catch (Throwable $e) { // kalau ada error, kirim pesan gagalnya
+    jsonError('Kesalahan server transaksi: ' . $e->getMessage(), 500); // kirim pesan error ke aplikasi dalam bentuk JSON
 }

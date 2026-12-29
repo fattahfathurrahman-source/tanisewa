@@ -1,179 +1,179 @@
 <?php
-declare(strict_types=1); // Aktifkan mode tipe data ketat di PHP
-require_once __DIR__ . '/config.php'; // Muat file konfigurasi dan helper utama API
+declare(strict_types=1); // aktifkan aturan tipe data ketat di PHP
+require_once __DIR__ . '/config.php'; // panggil file pengaturan koneksi database
 
-try { // Blok eksekusi aman untuk menangkap error server
-    $pdo = getPdo(); // Buka koneksi PDO ke database MySQL
+try { // coba jalankan perintah di bawah ini
+    $pdo = getPdo(); // buka sambungan ke database MySQL
 
-    if ($_SERVER['REQUEST_METHOD'] === 'GET') { // Pengecekan kondisi logika endpoint
-        $kategori = $pdo->query('SELECT id_kategori, nama_kategori FROM kategori_alat ORDER BY id_kategori ASC')->fetchAll(); // Ambil baris hasil query dari database MySQL
-        foreach ($kategori as &$kat) { // Perulangan memproses setiap baris data
-            $kat['id_kategori'] = (int)$kat['id_kategori']; // Eksekusi instruksi backend PHP
+    if ($_SERVER['REQUEST_METHOD'] === 'GET') { // cek kondisi sebelum lanjut
+        $kategori = $pdo->query('SELECT id_kategori, nama_kategori FROM kategori_alat ORDER BY id_kategori ASC')->fetchAll(); // ambil hasil datanya dari database
+        foreach ($kategori as &$kat) { // ulang untuk setiap baris data
+            $kat['id_kategori'] = (int)$kat['id_kategori']; // olah isi variabel $kat['id_kategori']
         }
 
-        $alatRows = $pdo->query( // Eksekusi instruksi backend PHP
+        $alatRows = $pdo->query( // olah isi variabel $alatRows
             'SELECT a.id_alat, a.id_kategori, k.nama_kategori, a.nama_alat, a.harga_sewa, a.stok, a.gambar, a.deskripsi
              FROM alat a
              JOIN kategori_alat k ON k.id_kategori = a.id_kategori
              ORDER BY a.id_alat DESC'
-        )->fetchAll(); // Ambil baris hasil query dari database MySQL
-        foreach ($alatRows as &$a) { // Perulangan memproses setiap baris data
-            $a['id_alat'] = (int)$a['id_alat']; // Eksekusi instruksi backend PHP
-            $a['id_kategori'] = (int)$a['id_kategori']; // Eksekusi instruksi backend PHP
-            $a['harga_sewa'] = (float)$a['harga_sewa']; // Eksekusi instruksi backend PHP
-            $a['stok'] = (int)$a['stok']; // Eksekusi instruksi backend PHP
+        )->fetchAll(); // ambil hasil datanya dari database
+        foreach ($alatRows as &$a) { // ulang untuk setiap baris data
+            $a['id_alat'] = (int)$a['id_alat']; // olah isi variabel $a['id_alat']
+            $a['id_kategori'] = (int)$a['id_kategori']; // olah isi variabel $a['id_kategori']
+            $a['harga_sewa'] = (float)$a['harga_sewa']; // olah isi variabel $a['harga_sewa']
+            $a['stok'] = (int)$a['stok']; // olah isi variabel $a['stok']
         }
 
-        $paketRows = $pdo->query( // Eksekusi instruksi backend PHP
+        $paketRows = $pdo->query( // olah isi variabel $paketRows
             'SELECT p.id_paket, p.id_kategori, COALESCE(k.nama_kategori, "Umum") AS nama_kategori,
                     p.nama_paket, p.durasi_hari, p.harga_paket, p.gambar, p.deskripsi
              FROM paket_sewa p
              LEFT JOIN kategori_alat k ON k.id_kategori = p.id_kategori
              ORDER BY p.id_paket DESC'
-        )->fetchAll(); // Ambil baris hasil query dari database MySQL
-        foreach ($paketRows as &$p) { // Perulangan memproses setiap baris data
-            $p['id_paket'] = (int)$p['id_paket']; // Eksekusi instruksi backend PHP
-            $p['id_kategori'] = $p['id_kategori'] !== null ? (int)$p['id_kategori'] : null; // Eksekusi instruksi backend PHP
-            $p['durasi_hari'] = (int)$p['durasi_hari']; // Eksekusi instruksi backend PHP
-            $p['harga_paket'] = (float)$p['harga_paket']; // Eksekusi instruksi backend PHP
+        )->fetchAll(); // ambil hasil datanya dari database
+        foreach ($paketRows as &$p) { // ulang untuk setiap baris data
+            $p['id_paket'] = (int)$p['id_paket']; // olah isi variabel $p['id_paket']
+            $p['id_kategori'] = $p['id_kategori'] !== null ? (int)$p['id_kategori'] : null; // olah isi variabel $p['id_kategori']
+            $p['durasi_hari'] = (int)$p['durasi_hari']; // olah isi variabel $p['durasi_hari']
+            $p['harga_paket'] = (float)$p['harga_paket']; // olah isi variabel $p['harga_paket']
         }
 
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'kategori' => $kategori, // Eksekusi instruksi backend PHP
-            'alat' => $alatRows, // Eksekusi instruksi backend PHP
-            'paket' => $paketRows, // Eksekusi instruksi backend PHP
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'kategori' => $kategori, // jalankan perintah PHP ini
+            'alat' => $alatRows, // jalankan perintah PHP ini
+            'paket' => $paketRows, // jalankan perintah PHP ini
         ]);
     }
 
     // Mutating master data requires Admin role
-    requireAuth($pdo, 'admin'); // Verifikasi token login user yang sedang mengakses API
-    $action = $_GET['action'] ?? ''; // Eksekusi instruksi backend PHP
-    $in = readJsonInput(); // Baca dan parse data JSON yang dikirim dari aplikasi
+    requireAuth($pdo, 'admin'); // pastikan user sudah login dan tokennya sah
+    $action = $_GET['action'] ?? ''; // olah isi variabel $action
+    $in = readJsonInput(); // ambil data JSON yang dikirim dari aplikasi
 
-    if ($action === 'save_alat') { // Pengecekan kondisi logika endpoint
-        $idAlat = isset($in['id_alat']) && (int)$in['id_alat'] > 0 ? (int)$in['id_alat'] : null; // Eksekusi instruksi backend PHP
-        $idKategori = (int)($in['id_kategori'] ?? 1); // Eksekusi instruksi backend PHP
-        $namaAlat = trim((string)($in['nama_alat'] ?? '')); // Eksekusi instruksi backend PHP
-        $hargaSewa = (float)($in['harga_sewa'] ?? 0); // Eksekusi instruksi backend PHP
-        $stok = max(0, (int)($in['stok'] ?? 0)); // Eksekusi instruksi backend PHP
-        $deskripsi = trim((string)($in['deskripsi'] ?? '')); // Eksekusi instruksi backend PHP
-        $gambarInput = trim((string)($in['gambar'] ?? '')); // Eksekusi instruksi backend PHP
+    if ($action === 'save_alat') { // cek kondisi sebelum lanjut
+        $idAlat = isset($in['id_alat']) && (int)$in['id_alat'] > 0 ? (int)$in['id_alat'] : null; // olah isi variabel $idAlat
+        $idKategori = (int)($in['id_kategori'] ?? 1); // olah isi variabel $idKategori
+        $namaAlat = trim((string)($in['nama_alat'] ?? '')); // olah isi variabel $namaAlat
+        $hargaSewa = (float)($in['harga_sewa'] ?? 0); // olah isi variabel $hargaSewa
+        $stok = max(0, (int)($in['stok'] ?? 0)); // olah isi variabel $stok
+        $deskripsi = trim((string)($in['deskripsi'] ?? '')); // olah isi variabel $deskripsi
+        $gambarInput = trim((string)($in['gambar'] ?? '')); // olah isi variabel $gambarInput
 
-        if ($namaAlat === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Nama alat wajib diisi.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($namaAlat === '') { // cek kondisi sebelum lanjut
+            jsonError('Nama alat wajib diisi.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($hargaSewa <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('Harga sewa harus lebih dari Rp 0.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($hargaSewa <= 0) { // cek kondisi sebelum lanjut
+            jsonError('Harga sewa harus lebih dari Rp 0.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $gambarPath = $gambarInput !== '' ? saveBase64Image($gambarInput, 'master', 'alat') : null; // Simpan gambar Base64 dari aplikasi ke folder uploads/
+        $gambarPath = $gambarInput !== '' ? saveBase64Image($gambarInput, 'master', 'alat') : null; // simpan foto kiriman aplikasi ke folder uploads
 
-        if ($idAlat !== null) { // Pengecekan kondisi logika endpoint
-            if ($gambarPath !== null) { // Pengecekan kondisi logika endpoint
-                $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    'UPDATE alat SET id_kategori = ?, nama_alat = ?, harga_sewa = ?, stok = ?, gambar = ?, deskripsi = ? WHERE id_alat = ?' // Eksekusi instruksi backend PHP
+        if ($idAlat !== null) { // cek kondisi sebelum lanjut
+            if ($gambarPath !== null) { // cek kondisi sebelum lanjut
+                $stmt = $pdo->prepare( // siapkan perintah SQL ke database
+                    'UPDATE alat SET id_kategori = ?, nama_alat = ?, harga_sewa = ?, stok = ?, gambar = ?, deskripsi = ? WHERE id_alat = ?' // jalankan perintah PHP ini
                 );
-                $stmt->execute([$idKategori, $namaAlat, $hargaSewa, $stok, $gambarPath, $deskripsi, $idAlat]); // Jalankan query SQL dengan parameter yang diikat
-            } else { // Eksekusi instruksi backend PHP
-                $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    'UPDATE alat SET id_kategori = ?, nama_alat = ?, harga_sewa = ?, stok = ?, deskripsi = ? WHERE id_alat = ?' // Eksekusi instruksi backend PHP
+                $stmt->execute([$idKategori, $namaAlat, $hargaSewa, $stok, $gambarPath, $deskripsi, $idAlat]); // jalankan perintah SQL tadi dengan datanya
+            } else { // jalankan perintah PHP ini
+                $stmt = $pdo->prepare( // siapkan perintah SQL ke database
+                    'UPDATE alat SET id_kategori = ?, nama_alat = ?, harga_sewa = ?, stok = ?, deskripsi = ? WHERE id_alat = ?' // jalankan perintah PHP ini
                 );
-                $stmt->execute([$idKategori, $namaAlat, $hargaSewa, $stok, $deskripsi, $idAlat]); // Jalankan query SQL dengan parameter yang diikat
+                $stmt->execute([$idKategori, $namaAlat, $hargaSewa, $stok, $deskripsi, $idAlat]); // jalankan perintah SQL tadi dengan datanya
             }
-            jsonResponse(['ok' => true, 'message' => 'Data alat berhasil diperbarui.', 'id_alat' => $idAlat]); // Kirim hasil respon sukses berformat JSON ke aplikasi
-        } else { // Eksekusi instruksi backend PHP
-            $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                'INSERT INTO alat (id_kategori, nama_alat, harga_sewa, stok, gambar, deskripsi) VALUES (?, ?, ?, ?, ?, ?)' // Eksekusi instruksi backend PHP
+            jsonResponse(['ok' => true, 'message' => 'Data alat berhasil diperbarui.', 'id_alat' => $idAlat]); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+        } else { // jalankan perintah PHP ini
+            $stmt = $pdo->prepare( // siapkan perintah SQL ke database
+                'INSERT INTO alat (id_kategori, nama_alat, harga_sewa, stok, gambar, deskripsi) VALUES (?, ?, ?, ?, ?, ?)' // jalankan perintah PHP ini
             );
-            $stmt->execute([$idKategori, $namaAlat, $hargaSewa, $stok, $gambarPath, $deskripsi]); // Jalankan query SQL dengan parameter yang diikat
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'message' => 'Master alat baru berhasil ditambahkan.', // Eksekusi instruksi backend PHP
-                'id_alat' => (int)$pdo->lastInsertId(), // Eksekusi instruksi backend PHP
-            ], 201); // Eksekusi instruksi backend PHP
+            $stmt->execute([$idKategori, $namaAlat, $hargaSewa, $stok, $gambarPath, $deskripsi]); // jalankan perintah SQL tadi dengan datanya
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'message' => 'Master alat baru berhasil ditambahkan.', // jalankan perintah PHP ini
+                'id_alat' => (int)$pdo->lastInsertId(), // jalankan perintah PHP ini
+            ], 201); // jalankan perintah PHP ini
         }
     }
 
-    if ($action === 'delete_alat') { // Pengecekan kondisi logika endpoint
-        $idAlat = (int)($in['id_alat'] ?? ($_GET['id_alat'] ?? 0)); // Eksekusi instruksi backend PHP
-        if ($idAlat <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('ID alat tidak valid.'); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'delete_alat') { // cek kondisi sebelum lanjut
+        $idAlat = (int)($in['id_alat'] ?? ($_GET['id_alat'] ?? 0)); // olah isi variabel $idAlat
+        if ($idAlat <= 0) { // cek kondisi sebelum lanjut
+            jsonError('ID alat tidak valid.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        $stmt = $pdo->prepare('DELETE FROM alat WHERE id_alat = ?'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $stmt->execute([$idAlat]); // Jalankan query SQL dengan parameter yang diikat
-        jsonResponse(['ok' => true, 'message' => 'Data alat berhasil dihapus.']); // Kirim hasil respon sukses berformat JSON ke aplikasi
+        $stmt = $pdo->prepare('DELETE FROM alat WHERE id_alat = ?'); // siapkan perintah SQL ke database
+        $stmt->execute([$idAlat]); // jalankan perintah SQL tadi dengan datanya
+        jsonResponse(['ok' => true, 'message' => 'Data alat berhasil dihapus.']); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
     }
 
-    if ($action === 'save_paket') { // Pengecekan kondisi logika endpoint
-        $idPaket = isset($in['id_paket']) && (int)$in['id_paket'] > 0 ? (int)$in['id_paket'] : null; // Eksekusi instruksi backend PHP
-        $idKategori = isset($in['id_kategori']) && (int)$in['id_kategori'] > 0 ? (int)$in['id_kategori'] : null; // Eksekusi instruksi backend PHP
-        $namaPaket = trim((string)($in['nama_paket'] ?? '')); // Eksekusi instruksi backend PHP
-        $durasiHari = max(1, (int)($in['durasi_hari'] ?? 1)); // Eksekusi instruksi backend PHP
-        $hargaPaket = (float)($in['harga_paket'] ?? 0); // Eksekusi instruksi backend PHP
-        $deskripsi = trim((string)($in['deskripsi'] ?? '')); // Eksekusi instruksi backend PHP
-        $gambarInput = trim((string)($in['gambar'] ?? '')); // Eksekusi instruksi backend PHP
+    if ($action === 'save_paket') { // cek kondisi sebelum lanjut
+        $idPaket = isset($in['id_paket']) && (int)$in['id_paket'] > 0 ? (int)$in['id_paket'] : null; // olah isi variabel $idPaket
+        $idKategori = isset($in['id_kategori']) && (int)$in['id_kategori'] > 0 ? (int)$in['id_kategori'] : null; // olah isi variabel $idKategori
+        $namaPaket = trim((string)($in['nama_paket'] ?? '')); // olah isi variabel $namaPaket
+        $durasiHari = max(1, (int)($in['durasi_hari'] ?? 1)); // olah isi variabel $durasiHari
+        $hargaPaket = (float)($in['harga_paket'] ?? 0); // olah isi variabel $hargaPaket
+        $deskripsi = trim((string)($in['deskripsi'] ?? '')); // olah isi variabel $deskripsi
+        $gambarInput = trim((string)($in['gambar'] ?? '')); // olah isi variabel $gambarInput
 
-        if ($namaPaket === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Nama paket sewa wajib diisi.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($namaPaket === '') { // cek kondisi sebelum lanjut
+            jsonError('Nama paket sewa wajib diisi.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        if ($hargaPaket <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('Harga paket harus lebih dari Rp 0.'); // Kirim pesan error berformat JSON ke aplikasi
+        if ($hargaPaket <= 0) { // cek kondisi sebelum lanjut
+            jsonError('Harga paket harus lebih dari Rp 0.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
 
-        $gambarPath = $gambarInput !== '' ? saveBase64Image($gambarInput, 'master', 'paket') : null; // Simpan gambar Base64 dari aplikasi ke folder uploads/
+        $gambarPath = $gambarInput !== '' ? saveBase64Image($gambarInput, 'master', 'paket') : null; // simpan foto kiriman aplikasi ke folder uploads
 
-        if ($idPaket !== null) { // Pengecekan kondisi logika endpoint
-            if ($gambarPath !== null) { // Pengecekan kondisi logika endpoint
-                $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    'UPDATE paket_sewa SET id_kategori = ?, nama_paket = ?, durasi_hari = ?, harga_paket = ?, gambar = ?, deskripsi = ? WHERE id_paket = ?' // Eksekusi instruksi backend PHP
+        if ($idPaket !== null) { // cek kondisi sebelum lanjut
+            if ($gambarPath !== null) { // cek kondisi sebelum lanjut
+                $stmt = $pdo->prepare( // siapkan perintah SQL ke database
+                    'UPDATE paket_sewa SET id_kategori = ?, nama_paket = ?, durasi_hari = ?, harga_paket = ?, gambar = ?, deskripsi = ? WHERE id_paket = ?' // jalankan perintah PHP ini
                 );
-                $stmt->execute([$idKategori, $namaPaket, $durasiHari, $hargaPaket, $gambarPath, $deskripsi, $idPaket]); // Jalankan query SQL dengan parameter yang diikat
-            } else { // Eksekusi instruksi backend PHP
-                $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                    'UPDATE paket_sewa SET id_kategori = ?, nama_paket = ?, durasi_hari = ?, harga_paket = ?, deskripsi = ? WHERE id_paket = ?' // Eksekusi instruksi backend PHP
+                $stmt->execute([$idKategori, $namaPaket, $durasiHari, $hargaPaket, $gambarPath, $deskripsi, $idPaket]); // jalankan perintah SQL tadi dengan datanya
+            } else { // jalankan perintah PHP ini
+                $stmt = $pdo->prepare( // siapkan perintah SQL ke database
+                    'UPDATE paket_sewa SET id_kategori = ?, nama_paket = ?, durasi_hari = ?, harga_paket = ?, deskripsi = ? WHERE id_paket = ?' // jalankan perintah PHP ini
                 );
-                $stmt->execute([$idKategori, $namaPaket, $durasiHari, $hargaPaket, $deskripsi, $idPaket]); // Jalankan query SQL dengan parameter yang diikat
+                $stmt->execute([$idKategori, $namaPaket, $durasiHari, $hargaPaket, $deskripsi, $idPaket]); // jalankan perintah SQL tadi dengan datanya
             }
-            jsonResponse(['ok' => true, 'message' => 'Data paket sewa berhasil diperbarui.', 'id_paket' => $idPaket]); // Kirim hasil respon sukses berformat JSON ke aplikasi
-        } else { // Eksekusi instruksi backend PHP
-            $stmt = $pdo->prepare( // Siapkan query SQL aman (prepared statement) anti SQL Injection
-                'INSERT INTO paket_sewa (id_kategori, nama_paket, durasi_hari, harga_paket, gambar, deskripsi) VALUES (?, ?, ?, ?, ?, ?)' // Eksekusi instruksi backend PHP
+            jsonResponse(['ok' => true, 'message' => 'Data paket sewa berhasil diperbarui.', 'id_paket' => $idPaket]); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+        } else { // jalankan perintah PHP ini
+            $stmt = $pdo->prepare( // siapkan perintah SQL ke database
+                'INSERT INTO paket_sewa (id_kategori, nama_paket, durasi_hari, harga_paket, gambar, deskripsi) VALUES (?, ?, ?, ?, ?, ?)' // jalankan perintah PHP ini
             );
-            $stmt->execute([$idKategori, $namaPaket, $durasiHari, $hargaPaket, $gambarPath, $deskripsi]); // Jalankan query SQL dengan parameter yang diikat
-            jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-                'ok' => true, // Eksekusi instruksi backend PHP
-                'message' => 'Master paket baru berhasil ditambahkan.', // Eksekusi instruksi backend PHP
-                'id_paket' => (int)$pdo->lastInsertId(), // Eksekusi instruksi backend PHP
-            ], 201); // Eksekusi instruksi backend PHP
+            $stmt->execute([$idKategori, $namaPaket, $durasiHari, $hargaPaket, $gambarPath, $deskripsi]); // jalankan perintah SQL tadi dengan datanya
+            jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+                'ok' => true, // jalankan perintah PHP ini
+                'message' => 'Master paket baru berhasil ditambahkan.', // jalankan perintah PHP ini
+                'id_paket' => (int)$pdo->lastInsertId(), // jalankan perintah PHP ini
+            ], 201); // jalankan perintah PHP ini
         }
     }
 
-    if ($action === 'delete_paket') { // Pengecekan kondisi logika endpoint
-        $idPaket = (int)($in['id_paket'] ?? ($_GET['id_paket'] ?? 0)); // Eksekusi instruksi backend PHP
-        if ($idPaket <= 0) { // Pengecekan kondisi logika endpoint
-            jsonError('ID paket tidak valid.'); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'delete_paket') { // cek kondisi sebelum lanjut
+        $idPaket = (int)($in['id_paket'] ?? ($_GET['id_paket'] ?? 0)); // olah isi variabel $idPaket
+        if ($idPaket <= 0) { // cek kondisi sebelum lanjut
+            jsonError('ID paket tidak valid.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        $stmt = $pdo->prepare('DELETE FROM paket_sewa WHERE id_paket = ?'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $stmt->execute([$idPaket]); // Jalankan query SQL dengan parameter yang diikat
-        jsonResponse(['ok' => true, 'message' => 'Data paket sewa berhasil dihapus.']); // Kirim hasil respon sukses berformat JSON ke aplikasi
+        $stmt = $pdo->prepare('DELETE FROM paket_sewa WHERE id_paket = ?'); // siapkan perintah SQL ke database
+        $stmt->execute([$idPaket]); // jalankan perintah SQL tadi dengan datanya
+        jsonResponse(['ok' => true, 'message' => 'Data paket sewa berhasil dihapus.']); // kirim jawaban sukses ke aplikasi dalam bentuk JSON
     }
 
-    if ($action === 'save_kategori') { // Pengecekan kondisi logika endpoint
-        $namaKat = trim((string)($in['nama_kategori'] ?? '')); // Eksekusi instruksi backend PHP
-        if ($namaKat === '') { // Pengecekan kondisi logika endpoint
-            jsonError('Nama kategori wajib diisi.'); // Kirim pesan error berformat JSON ke aplikasi
+    if ($action === 'save_kategori') { // cek kondisi sebelum lanjut
+        $namaKat = trim((string)($in['nama_kategori'] ?? '')); // olah isi variabel $namaKat
+        if ($namaKat === '') { // cek kondisi sebelum lanjut
+            jsonError('Nama kategori wajib diisi.'); // kirim pesan error ke aplikasi dalam bentuk JSON
         }
-        $stmt = $pdo->prepare('INSERT INTO kategori_alat (nama_kategori) VALUES (?)'); // Siapkan query SQL aman (prepared statement) anti SQL Injection
-        $stmt->execute([$namaKat]); // Jalankan query SQL dengan parameter yang diikat
-        jsonResponse([ // Kirim hasil respon sukses berformat JSON ke aplikasi
-            'ok' => true, // Eksekusi instruksi backend PHP
-            'id_kategori' => (int)$pdo->lastInsertId(), // Eksekusi instruksi backend PHP
-            'nama_kategori' => $namaKat, // Eksekusi instruksi backend PHP
-        ], 201); // Eksekusi instruksi backend PHP
+        $stmt = $pdo->prepare('INSERT INTO kategori_alat (nama_kategori) VALUES (?)'); // siapkan perintah SQL ke database
+        $stmt->execute([$namaKat]); // jalankan perintah SQL tadi dengan datanya
+        jsonResponse([ // kirim jawaban sukses ke aplikasi dalam bentuk JSON
+            'ok' => true, // jalankan perintah PHP ini
+            'id_kategori' => (int)$pdo->lastInsertId(), // jalankan perintah PHP ini
+            'nama_kategori' => $namaKat, // jalankan perintah PHP ini
+        ], 201); // jalankan perintah PHP ini
     }
 
-    jsonError('Aksi katalog tidak dikenali.', 404); // Kirim pesan error berformat JSON ke aplikasi
-} catch (Throwable $e) { // Tangani error dan kembalikan respon JSON error
-    jsonError('Kesalahan server katalog: ' . $e->getMessage(), 500); // Kirim pesan error berformat JSON ke aplikasi
+    jsonError('Aksi katalog tidak dikenali.', 404); // kirim pesan error ke aplikasi dalam bentuk JSON
+} catch (Throwable $e) { // kalau ada error, kirim pesan gagalnya
+    jsonError('Kesalahan server katalog: ' . $e->getMessage(), 500); // kirim pesan error ke aplikasi dalam bentuk JSON
 }

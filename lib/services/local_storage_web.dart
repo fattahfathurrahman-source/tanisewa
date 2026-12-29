@@ -1,30 +1,30 @@
-import 'package:web/web.dart' as web; // Import pustaka/modul package:web/web.dart
+import 'package:web/web.dart' as web; // ambil modul web.dart
 
-import 'local_storage.dart'; // Import pustaka/modul local_storage.dart
+import 'local_storage.dart'; // ambil modul local_storage.dart
 
-class WebStorageAdapter implements LocalStorageAdapter { // Definisi class WebStorageAdapter
-  @override // Menimpa (override) method bawaan class induk
-  Future<String?> read(String key) async { // Fungsi asynchronous yang mengembalikan Future
-    try { // Blok eksekusi yang dijaga agar error bisa ditangani
-      return web.window.localStorage.getItem(key); // Kembalikan hasil widget/nilai dari fungsi ini
-    } catch (_) { // Tangani error jika proses di dalam try gagal
-      return null; // Kembalikan hasil widget/nilai dari fungsi ini
+class WebStorageAdapter implements LocalStorageAdapter { // cetakan data WebStorageAdapter
+  @override // ubah fungsi bawaan
+  Future<String?> read(String key) async { // proses yang menunggu hasil dari server atau perangkat
+    try { // coba jalankan proses berikut
+      return web.window.localStorage.getItem(key); // kirim hasil baliknya
+    } catch (_) { // tangkap pesan gagalnya kalau error
+      return null; // kirim hasil baliknya
     }
   }
 
-  @override // Menimpa (override) method bawaan class induk
-  Future<void> write(String key, String value) async { // Fungsi asynchronous yang mengembalikan Future
-    try { // Blok eksekusi yang dijaga agar error bisa ditangani
-      web.window.localStorage.setItem(key, value); // Eksekusi pernyataan/properti program
-    } catch (_) {} // Tangani error jika proses di dalam try gagal
+  @override // ubah fungsi bawaan
+  Future<void> write(String key, String value) async { // proses yang menunggu hasil dari server atau perangkat
+    try { // coba jalankan proses berikut
+      web.window.localStorage.setItem(key, value); // jalankan perintah ini
+    } catch (_) {} // tangkap pesan gagalnya kalau error
   }
 
-  @override // Menimpa (override) method bawaan class induk
-  Future<void> delete(String key) async { // Fungsi asynchronous yang mengembalikan Future
-    try { // Blok eksekusi yang dijaga agar error bisa ditangani
-      web.window.localStorage.removeItem(key); // Eksekusi pernyataan/properti program
-    } catch (_) {} // Tangani error jika proses di dalam try gagal
+  @override // ubah fungsi bawaan
+  Future<void> delete(String key) async { // proses yang menunggu hasil dari server atau perangkat
+    try { // coba jalankan proses berikut
+      web.window.localStorage.removeItem(key); // jalankan perintah ini
+    } catch (_) {} // tangkap pesan gagalnya kalau error
   }
 }
 
-LocalStorageAdapter createPlatformStorage() => WebStorageAdapter(); // Eksekusi pernyataan/properti program
+LocalStorageAdapter createPlatformStorage() => WebStorageAdapter(); // jalankan perintah ini

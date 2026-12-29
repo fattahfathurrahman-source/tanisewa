@@ -1,75 +1,75 @@
-import 'package:flutter/material.dart'; // Import pustaka/modul package:flutter/material.dart
+import 'package:flutter/material.dart'; // ambil modul material.dart
 
-import 'models/tanisewa_models.dart'; // Import pustaka/modul models/tanisewa_models.dart
-import 'routes/tanisewa_routes.dart'; // Import pustaka/modul routes/tanisewa_routes.dart
-import 'screens/admin/admin_screens.dart'; // Import pustaka/modul screens/admin/admin_screens.dart
-import 'screens/admin/laporan_screen.dart'; // Import pustaka/modul screens/admin/laporan_screen.dart
-import 'screens/auth/auth_screens.dart'; // Import pustaka/modul screens/auth/auth_screens.dart
-import 'screens/auth/profil_screen.dart'; // Import pustaka/modul screens/auth/profil_screen.dart
-import 'screens/penyewa/katalog_screen.dart'; // Import pustaka/modul screens/penyewa/katalog_screen.dart
-import 'screens/penyewa/keranjang_checkout_screens.dart'; // Import pustaka/modul screens/penyewa/keranjang_checkout_screens.dart
-import 'screens/penyewa/riwayat_chat_screens.dart'; // Import pustaka/modul screens/penyewa/riwayat_chat_screens.dart
-import 'state/tanisewa_state.dart'; // Import pustaka/modul state/tanisewa_state.dart
-import 'theme/tanisewa_theme.dart'; // Import pustaka/modul theme/tanisewa_theme.dart
+import 'models/tanisewa_models.dart'; // ambil modul tanisewa_models.dart
+import 'routes/tanisewa_routes.dart'; // ambil modul tanisewa_routes.dart
+import 'screens/admin/admin_screens.dart'; // ambil modul admin_screens.dart
+import 'screens/admin/laporan_screen.dart'; // ambil modul laporan_screen.dart
+import 'screens/auth/auth_screens.dart'; // ambil modul auth_screens.dart
+import 'screens/auth/profil_screen.dart'; // ambil modul profil_screen.dart
+import 'screens/penyewa/katalog_screen.dart'; // ambil modul katalog_screen.dart
+import 'screens/penyewa/keranjang_checkout_screens.dart'; // ambil modul keranjang_checkout_screens.dart
+import 'screens/penyewa/riwayat_chat_screens.dart'; // ambil modul riwayat_chat_screens.dart
+import 'state/tanisewa_state.dart'; // ambil modul tanisewa_state.dart
+import 'theme/tanisewa_theme.dart'; // ambil modul tanisewa_theme.dart
 
-Future<void> main() async { // Fungsi asynchronous yang mengembalikan Future
+Future<void> main() async { // proses yang menunggu hasil dari server atau perangkat
   WidgetsFlutterBinding.ensureInitialized(); // Siapkan binding Flutter sebelum akses penyimpanan lokal
   final state = TaniSewaState(); // Buat instance state global aplikasi
   await state.initialize(); // Muat sesi login & URL server yang tersimpan
   runApp(TaniSewaApp(state: state)); // Jalankan widget root TaniSewaApp
 }
 
-class TaniSewaApp extends StatelessWidget { // Definisi class TaniSewaApp
-  final TaniSewaState state; // Inisialisasi nilai variabel
+class TaniSewaApp extends StatelessWidget { // cetakan data TaniSewaApp
+  final TaniSewaState state; // siapkan variabel data
 
-  const TaniSewaApp({super.key, required this.state}); // Inisialisasi nilai variabel
+  const TaniSewaApp({super.key, required this.state}); // siapkan variabel data
 
-  String get _initialRoute { // Eksekusi pernyataan/properti program
+  String get _initialRoute { // jalankan perintah ini
     final user = state.currentUser; // Cek apakah sudah ada user yang login
     if (user == null) return TaniSewaRoutes.login; // Jika belum login, buka halaman Login
     return user.role == UserRole.admin // Arahkan halaman awal sesuai role (Admin atau Penyewa)
-        ? TaniSewaRoutes.admin // Eksekusi pernyataan/properti program
-        : TaniSewaRoutes.katalog; // Eksekusi pernyataan/properti program
+        ? TaniSewaRoutes.admin // jalankan perintah ini
+        : TaniSewaRoutes.katalog; // jalankan perintah ini
   }
 
-  @override // Menimpa (override) method bawaan class induk
-  Widget build(BuildContext context) { // Membangun tampilan antarmuka (UI) widget ini
+  @override // ubah fungsi bawaan
+  Widget build(BuildContext context) { // susun tampilan halaman ini
     return TaniSewaScope( // Sebarkan TaniSewaState ke seluruh halaman di bawahnya
-      state: state, // Eksekusi pernyataan/properti program
-      child: MaterialApp( // Widget anak di dalam pembungkus ini
+      state: state, // isi nilai untuk state
+      child: MaterialApp( // komponen tunggal di dalamnya
         title: 'TaniSewa — Penyewaan Alat Pertanian', // Judul aplikasi
         debugShowCheckedModeBanner: false, // Hilangkan pita DEBUG di pojok kanan atas
         theme: TaniSewaTheme.light(), // Pakai tema terang TaniSewa
         initialRoute: _initialRoute, // Tentukan rute halaman pertama saat aplikasi dibuka
-            routes: { // Eksekusi pernyataan/properti program
+            routes: { // isi nilai untuk routes
               // Auth & Profile
-              TaniSewaRoutes.login: (_) => const LoginScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.register: (_) => const RegisterScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.profil: (_) => const ProfilScreen(), // Eksekusi pernyataan/properti program
+              TaniSewaRoutes.login: (_) => const LoginScreen(), // isi nilai untuk TaniSewaRoutes.login
+              TaniSewaRoutes.register: (_) => const RegisterScreen(), // isi nilai untuk TaniSewaRoutes.register
+              TaniSewaRoutes.profil: (_) => const ProfilScreen(), // isi nilai untuk TaniSewaRoutes.profil
 
               // Penyewa
-              TaniSewaRoutes.katalog: (_) => const KatalogScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.detail: (_) => const DetailAlatScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.keranjang: (_) => const KeranjangScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.ajukanSewa: (_) => const AjukanSewaScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.pembayaran: (_) => const PembayaranScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.pembayaranSukses: (_) => // Eksekusi pernyataan/properti program
-                  const PembayaranBerhasilScreen(), // Inisialisasi nilai variabel
-              TaniSewaRoutes.riwayat: (_) => const RiwayatScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.riwayatDetail: (_) => const DetailPesananScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.chat: (_) => const ChatAdminScreen(), // Eksekusi pernyataan/properti program
+              TaniSewaRoutes.katalog: (_) => const KatalogScreen(), // isi nilai untuk TaniSewaRoutes.katalog
+              TaniSewaRoutes.detail: (_) => const DetailAlatScreen(), // isi nilai untuk TaniSewaRoutes.detail
+              TaniSewaRoutes.keranjang: (_) => const KeranjangScreen(), // isi nilai untuk TaniSewaRoutes.keranjang
+              TaniSewaRoutes.ajukanSewa: (_) => const AjukanSewaScreen(), // isi nilai untuk TaniSewaRoutes.ajukanSewa
+              TaniSewaRoutes.pembayaran: (_) => const PembayaranScreen(), // isi nilai untuk TaniSewaRoutes.pembayaran
+              TaniSewaRoutes.pembayaranSukses: (_) => // isi nilai untuk TaniSewaRoutes.pembayaranSukses
+                  const PembayaranBerhasilScreen(), // siapkan variabel data
+              TaniSewaRoutes.riwayat: (_) => const RiwayatScreen(), // isi nilai untuk TaniSewaRoutes.riwayat
+              TaniSewaRoutes.riwayatDetail: (_) => const DetailPesananScreen(), // isi nilai untuk TaniSewaRoutes.riwayatDetail
+              TaniSewaRoutes.chat: (_) => const ChatAdminScreen(), // isi nilai untuk TaniSewaRoutes.chat
 
               // Admin
-              TaniSewaRoutes.admin: (_) => const RingkasanAdminScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.adminMaster: (_) => const MasterDataScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.adminMasterForm: (_) => // Eksekusi pernyataan/properti program
-                  const FormMasterDataScreen(), // Inisialisasi nilai variabel
-              TaniSewaRoutes.adminVerifikasi: (_) => // Eksekusi pernyataan/properti program
-                  const VerifikasiFotoScreen(), // Inisialisasi nilai variabel
-              TaniSewaRoutes.adminTransaksiDetail: (_) => // Eksekusi pernyataan/properti program
-                  const AdminDetailTransaksiScreen(), // Inisialisasi nilai variabel
-              TaniSewaRoutes.adminKamera: (_) => const KameraUbahStatusScreen(), // Eksekusi pernyataan/properti program
-              TaniSewaRoutes.adminLaporan: (_) => const LaporanAdminScreen(), // Eksekusi pernyataan/properti program
+              TaniSewaRoutes.admin: (_) => const RingkasanAdminScreen(), // isi nilai untuk TaniSewaRoutes.admin
+              TaniSewaRoutes.adminMaster: (_) => const MasterDataScreen(), // isi nilai untuk TaniSewaRoutes.adminMaster
+              TaniSewaRoutes.adminMasterForm: (_) => // isi nilai untuk TaniSewaRoutes.adminMasterForm
+                  const FormMasterDataScreen(), // siapkan variabel data
+              TaniSewaRoutes.adminVerifikasi: (_) => // isi nilai untuk TaniSewaRoutes.adminVerifikasi
+                  const VerifikasiFotoScreen(), // siapkan variabel data
+              TaniSewaRoutes.adminTransaksiDetail: (_) => // isi nilai untuk TaniSewaRoutes.adminTransaksiDetail
+                  const AdminDetailTransaksiScreen(), // siapkan variabel data
+              TaniSewaRoutes.adminKamera: (_) => const KameraUbahStatusScreen(), // isi nilai untuk TaniSewaRoutes.adminKamera
+              TaniSewaRoutes.adminLaporan: (_) => const LaporanAdminScreen(), // isi nilai untuk TaniSewaRoutes.adminLaporan
             },
       ),
     );
